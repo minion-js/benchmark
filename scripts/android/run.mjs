@@ -47,7 +47,7 @@ const apps = [
     })),
     {
         name: 'react-native',
-        pkg: 'dev.minionbench.rn',
+        pkg: arg('--rn-id', 'dev.minionbench.rn'),
         activity: 'dev.minionbench.rn.MainActivity',
         apk: 'rn/android/app/build/outputs/apk/release/app-release.apk',
     },
@@ -67,10 +67,11 @@ const flings =
     'for i in 1 2 3 4 5 6 7 8; do input swipe 540 1900 540 500 80; sleep 0.9; done; ' +
     'for i in 1 2 3 4; do input swipe 540 600 540 2000 80; sleep 0.9; done';
 
+let since;
 function launch(app, scenario) {
     shell(`am force-stop ${app.pkg}`);
     execFileSync('powershell', ['-NoProfile', '-Command', 'Start-Sleep -Milliseconds 800']);
-    adb('logcat', '-c');
+    since = shell('date +%s.%3N').trim();
     const result = shell(
         `am start -W -a android.intent.action.VIEW -d bench://${scenario} -n ${app.pkg}/${app.activity}`,
     );
@@ -82,14 +83,15 @@ async function waitForLog(pattern, timeoutMs) {
     const deadline = Date.now() + timeoutMs;
 
     while (Date.now() < deadline) {
-        const log = adb('logcat', '-d', '-v', 'epoch');
+        const log = adb('logcat', '-t', since, '-v', 'epoch');
         const match = log.split('\n').find((line) => pattern.test(line));
 
         if (match) return { line: match, log };
         await sleep(250);
     }
 
-    return { line: null, log: adb('logcat', '-d', '-v', 'epoch') };
+    if (pattern.source.startsWith('BENCH_READY')) throw Error('App not ready');
+    return { line: null, log: adb('logcat', '-t', since, '-v', 'epoch') };
 }
 
 const epoch = (line) => Number(/^\s*(\d+\.\d+)/.exec(line)?.[1] ?? NaN);
@@ -241,10 +243,13 @@ results.device = {
 
 for (const app of apps) {
     const apk = path.resolve(root, app.apk);
-    adb('install', '-r', apk);
+    if (!process.argv.includes('--installed')) adb('install', '-r', apk);
+    const remote = shell('pm path ' + app.pkg).split('package:')[1]?.trim();
+    const digest = createHash('sha256').update(readFileSync(apk)).digest('hex');
+    if (!remote || !shell('sha256sum ' + remote).startsWith(digest)) throw Error('APK mismatch for ' + app.name);
     results.apps[app.name] = {
         apkBytes: statSync(apk).size,
-        apkSha256: createHash('sha256').update(readFileSync(apk)).digest('hex'),
+        apkSha256: digest,
         start: [],
         scroll: [],
         anim: [],
@@ -256,10 +261,10 @@ for (const app of apps) {
 }
 
 const latencies = (pattern) =>
-    [...adb('logcat', '-d').matchAll(pattern)].map((match) => Number(match[1]));
+    [...adb('logcat', '-t', since).matchAll(pattern)].map((match) => Number(match[1]));
 
 shell('input keyevent KEYCODE_WAKEUP');
-shell('wm dismiss-keyguard');
+
 
 // Cold starts, interleaved across apps to spread thermal effects.
 for (let r = 0; r < rounds.start; r++) {
@@ -381,5 +386,5 @@ for (let r = 0; r < rounds.images; r++) {
 
 for (const app of apps) shell(`am force-stop ${app.pkg}`);
 results.device.thermalEnd = thermalStatus();
-writeFileSync(path.join(out, `${outputName}.json`), JSON.stringify(results, null, 2));
+writeFileSync(path.join(out, `${outputName}.json`), JSON.stringify(results, (key, value) => key === 'layer' ? undefined : value, 2));
 console.log(`Saved ${path.join(out, `${outputName}.json`)}`);

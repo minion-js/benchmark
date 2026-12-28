@@ -1,4 +1,4 @@
-"""Combine the December 28 sessions on the same phone."""
+"""Render the interleaved Android session."""
 
 from statistics import median
 from pathlib import Path
@@ -10,27 +10,16 @@ sys.path.insert(0, str(root / "scripts"))
 from tables import update
 
 
-def read(name):
-    path = root / "results/android" / f"{name}-2026-12-28.json"
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-core = read("react-native-flutter")
-minion = read("minion-5da8c3a6")
-nitro = read("nitro-ui-0.8.0")
-for key in ("model", "soc", "android"):
-    assert core["device"][key] == nitro["device"][key] == minion["device"][key], key
-assert core["device"]["model"] == "2107113SR"
-assert set(nitro["apps"]) == {"nitro-ui"}
-assert set(core["apps"]) == {"react-native", "flutter"}
-assert set(minion["apps"]) == {"minion-khr", "minion-ahb"}
+session = json.loads((root / "results/android/session-2026-12-28.json").read_text())
+apps = session["apps"]
+assert session["device"]["model"] == "2107113SR"
+assert set(apps) == {"minion-khr", "minion-ahb", "react-native", "flutter", "nitro-ui"}
 hashes = dict(
     line.split()[::-1]
     for line in (root / "results/SHA256SUMS").read_text().splitlines()
 )
-for app, data in minion["apps"].items():
-    assert data["apkSha256"] == hashes[app + ".apk"]
-apps = {**minion["apps"], **core["apps"], **nitro["apps"]}
+for app in ("minion-khr", "minion-ahb"):
+    assert apps[app]["apkSha256"] == hashes[app + ".apk"]
 labels = {
     "minion-khr": "Minion KHR",
     "minion-ahb": "Minion AHB",
@@ -42,7 +31,8 @@ assert set(apps) == set(labels)
 
 
 def metrics(a):
-    assert len(a["start"]) == 3 and len(a["mount"]) == 2
+    mounts = [x["latency"] for x in a["mount"] if x["latency"] is not None]
+    assert len(a["start"]) == 3 and len(mounts) == 2
     assert len(a["tap"][0]["latencies"]) == 20
     assert len(a["nav"][0]["latencies"]) == 8
     rows = {
@@ -64,7 +54,7 @@ def metrics(a):
     return rows, {
         "Cold start (ms)": str(median(x["contentMs"] for x in a["start"])),
         "Page open (ms)": f"{median(a['nav'][0]['latencies']):.1f}",
-        "600 rows (ms)": f"{median(x['latency'] for x in a['mount']):.1f}",
+        "600 rows (ms)": f"{median(mounts):.1f}",
         "Counter tap (ms)": f"{median(a['tap'][0]['latencies']):.1f}",
     }
 

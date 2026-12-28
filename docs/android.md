@@ -3,25 +3,25 @@
 December 28, 2026 · Xiaomi 2107113SR · Snapdragon 888 (SM8350) · Android 14
 · 1080 × 2400 at 120 Hz. Both tables use the same phone and ARM64 release builds.
 
-- Minion 0.0.4 (`5da8c3a6`) with React 19.3.1, Hermes, Impeller minion.9 and R8.
+- Minion 0.0.4 (`5a21197b`) with React 19.3.1, Hermes, Impeller minion.9 and R8.
   KHR uses a Vulkan swapchain. AHB passes Android Hardware Buffers to the compositor.
 - React Native 0.88.1 with React 19.3.0, New Architecture and Hermes.
 - Flutter 3.50.4 with Dart 3.14.4.
 - NitroUI 0.8.0 with React 19.3.0.
 
-[NitroUI](../results/android/nitro-ui-0.8.0-2026-12-28.json),
-[React Native and Flutter](../results/android/react-native-flutter-2026-12-28.json)
-and [Minion](../results/android/minion-5da8c3a6-2026-12-28.json) ran in that
-order on the same phone with the same workloads. These were three sessions.
-The middle session also included an earlier Minion build, excluded here.
-Thermal status was 0 at each session boundary. Each column uses three cold starts, two mounts, eight page opens, twenty
-taps and one run per motion workload. Idle PSS and app timings are medians.
+[Raw data](../results/android/session-2026-12-28.json) covers a single session.
+The driver iterated through all five builds for each workload, checking each
+installed APK against the local SHA-256 digest before starting.
+Android reported thermal status 0 at both ends of the run. Each column uses
+three cold starts, two valid mounts, eight page opens, twenty
+taps and one run per motion workload. Flutter missed the first mount signal.
+The raw data retains that null and one retry after the main run. Only the two
+valid mount samples contribute to the median. Idle PSS and app timings are medians.
 The nominal refresh rate was 120 Hz. Shorter measured frame intervals can
 produce slightly higher FPS. Stutter uses a fixed 12.5 ms threshold.
 
 Idle PSS was sampled on the 1,000-row text list, 2.5 seconds after the
-runner detected each app's own `BENCH_READY list` signal. NitroUI's three
-samples were 62,713, 70,230 and 77,300 KiB (median 68.6 MiB). All builds
+runner detected each app's own `BENCH_READY list` signal. All builds
 use `dumpsys meminfo` total PSS, including whatever graphics memory Android
 attributes to that total. The logs contain no graphics breakdown, so they
 cannot establish full GPU memory coverage.
@@ -29,22 +29,22 @@ cannot establish full GPU memory coverage.
 <!-- android -->
 | Metric | Minion KHR | Minion AHB | React Native | Flutter | NitroUI |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| ARM64 APK (MiB) | 17.59 | 17.59 | 23.36 | 15.34 | 22.98 |
-| Idle PSS (MiB) | 120.2 | 117.8 | 123.9 | 122.4 | 68.6 |
-| Text FPS / stutter | 120.8 / 0.1% | 120.9 / 0.2% | 120.6 / 0.2% | 121.1 / 0.1% | 120.6 / 0.2% |
-| Text CPU (one core) | 32% | 32% | 67% | 27% | 28% |
-| Text p95 (ms) | 8.28 | 8.27 | 8.27 | 8.27 | 8.27 |
-| Text PSS (MiB) | 151.1 | 150.0 | 190.5 | 121.0 | 105.4 |
-| Photos FPS / stutter | 120.7 / 0.1% | 120.8 / 0.2% | 120.7 / 0.3% | 121.1 / 0.1% | 120.7 / 0.3% |
-| Photos CPU (one core) | 18% | 17% | 55% | 20% | 27% |
-| Photos p95 (ms) | 8.28 | 8.27 | 8.27 | 8.27 | 8.27 |
-| Photos PSS (MiB) | 132.8 | 129.8 | 187.1 | 108.8 | 111.5 |
-| Boxes FPS / stutter | 121.1 / 0.2% | 121.0 / 0.2% | 103.4 / 17.0% | 121.2 / 0.1% | 121.2 / 0.1% |
-| Boxes CPU (one core) | 108% | 118% | 162% | 43% | 75% |
-| Boxes p95 (ms) | 8.52 | 8.53 | 16.52 | 8.55 | 8.55 |
-| Boxes PSS (MiB) | 135.7 | 122.9 | 270.3 | 106.5 | 112.8 |
-| Transitions FPS / stutter | 121.1 / 0.2% | 120.5 / 0.3% | 120.4 / 0.5% | 121.1 / 0.1% | 120.5 / 0.7% |
-| Transitions CPU (one core) | 6% | 6% | 24% | 8% | 9% |
+| ARM64 APK (MiB) | 17.60 | 17.60 | 23.36 | 15.34 | 22.98 |
+| Idle PSS (MiB) | 115.6 | 111.2 | 120.3 | 103.4 | 66.2 |
+| Text FPS / stutter | 121.0 / 0.1% | 120.9 / 0.2% | 120.7 / 0.2% | 121.2 / 0.1% | 120.9 / 0.2% |
+| Text CPU (one core) | 33% | 33% | 68% | 27% | 30% |
+| Text p95 (ms) | 8.28 | 8.27 | 8.28 | 8.27 | 8.27 |
+| Text PSS (MiB) | 141.0 | 151.2 | 182.2 | 106.4 | 86.6 |
+| Photos FPS / stutter | 120.6 / 0.2% | 120.8 / 0.2% | 120.3 / 0.2% | 121.0 / 0.2% | 120.7 / 0.4% |
+| Photos CPU (one core) | 18% | 18% | 56% | 21% | 27% |
+| Photos p95 (ms) | 8.28 | 8.28 | 8.27 | 8.28 | 8.27 |
+| Photos PSS (MiB) | 141.4 | 130.9 | 176.5 | 109.6 | 97.1 |
+| Boxes FPS / stutter | 120.9 / 0.2% | 121.1 / 0.1% | 101.5 / 19.1% | 121.3 / 0.0% | 121.3 / 0.0% |
+| Boxes CPU (one core) | 76% | 76% | 161% | 44% | 76% |
+| Boxes p95 (ms) | 8.54 | 8.54 | 16.53 | 8.54 | 8.55 |
+| Boxes PSS (MiB) | 133.8 | 133.8 | 259.7 | 103.5 | 100.2 |
+| Transitions FPS / stutter | 120.7 / 0.3% | 119.8 / 1.0% | 120.6 / 0.1% | 120.9 / 0.2% | 121.3 / 0.0% |
+| Transitions CPU (one core) | 6% | 6% | 25% | 8% | 9% |
 
 ### App timing · same December 28 builds
 
@@ -52,10 +52,10 @@ cannot establish full GPU memory coverage.
 
 | Metric | Minion KHR | Minion AHB | React Native | Flutter | NitroUI |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Cold start (ms) | 292 | 294 | 373 | 288 | 529 |
-| Page open (ms) | 10.1 | 10.7 | 98.2 | 17.4 | 71.2 |
-| 600 rows (ms) | 90.5 | 91.0 | 713.2 | 91.2 | 468.3 |
-| Counter tap (ms) | 7.1 | 7.1 | 8.9 | 13.6 | 13.6 |
+| Cold start (ms) | 249 | 345 | 328 | 296 | 259 |
+| Page open (ms) | 10.6 | 9.9 | 96.2 | 16.0 | 71.7 |
+| 600 rows (ms) | 90.2 | 92.8 | 739.9 | 95.2 | 480.8 |
+| Counter tap (ms) | 7.1 | 7.2 | 9.1 | 13.5 | 13.6 |
 <!-- /android -->
 
 ## Build and run
@@ -63,6 +63,8 @@ cannot establish full GPU memory coverage.
 The test used a separate application ID
 (`dev.minionbench.rn.dec28`) for React Native to preserve an installed app
 signed with a different key. The activity and workload were unchanged.
+Use `--rn-id` for an alternate application ID and `--installed` to verify
+already-installed builds. Unlock the phone before running the driver.
 
 Install the GitHub CLI for downloads. Use Windows, JDK 17, Android SDK tools with ANDROID_HOME set, Node, npm, Bun,
 Flutter and one authorized ARM64 phone. Install the SDK platforms and NDKs

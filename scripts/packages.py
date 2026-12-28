@@ -31,11 +31,7 @@ with TemporaryDirectory() as tmp:
                     "gh",
                     "release",
                     "download",
-                    (
-                        "bench-2026-12"
-                        if args.platform == "windows"
-                        else "android-5da8c3a6"
-                    ),
+                    "bench-5a21197b",
                     "--repo",
                     "minion-js/benchmark",
                     "--pattern",

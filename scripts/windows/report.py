@@ -176,14 +176,14 @@ for app, label in apps.items():
 
 details = [
     "## Windows results",
-    "60 captured warm launches and 15 clicks per action per app. Resource and animation metrics use the original five runs. Each cell gives the median (minimum–maximum). A single number means all readings were identical. Empty cells mean a measurement was unavailable. See the [protocol](method.md) for timing boundaries and limitations.",
-    "### Opening and interaction · Minion ca4bbe3a",
+    "60 captured warm launches and 15 clicks per action per app. Resource and animation metrics use five shuffled runs per app. Each cell gives the median (minimum–maximum). A single number means all readings were identical. Empty cells mean a measurement was unavailable. See the [protocol](method.md) for timing boundaries and limitations.",
+    "### Opening and interaction · Minion 5a21197b",
     chr(10).join(attempts),
     table(opening),
     "\n".join(tie_rows),
 ]
 details.extend(
-    ["### Resources · Minion 6a25e5ad", table([("Portable folder (MiB)", "mib")])]
+    ["### Resources · Minion 5a21197b", table([("Portable folder (MiB)", "mib")])]
 )
 for scene, label in scenes.items():
     metrics = [

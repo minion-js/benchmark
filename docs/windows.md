@@ -1,150 +1,150 @@
 # Windows
 
-December 27–28, 2026. Windows 11 26H2 build 26320.10270, Core Ultra 7 265KF
+December 28, 2026. Windows 11 26H2 build 26320.10270, Core Ultra 7 265KF
 (20 logical processors), 32 GB RAM, one NVIDIA RTX 5070. 960 × 640 client, Segoe UI.
 Timing used display 2 exclusively, 1920 × 1080 at 165 Hz and 100% scale.
 
 All tables use Electron 45.8.2, Flutter 3.50.4 (Dart 3.14.4), GPUI 0.3.0,
 Slint 1.19.1 and Minion 0.0.4 with React 19.3.1, Hermes and Impeller 15 on ANGLE.
-Timing, reliability and ties use Minion `ca4bbe3a` on December 28.
-All size, resource and motion tables use `6a25e5ad` (Minion December 28,
-others December 27). [Timing](../results/windows/secondary.json) · [Resources](../results/windows/raw)
+All measurements use Minion `5a21197b` with the Windows x64 Hermes minion.5 build
+(ThinLTO and PGO). All five frameworks ran in the same session.
+[Timing](../results/windows/secondary.json) · [Resources](../results/windows/raw)
 
 <!-- windows -->
 ## Windows results
 
-60 captured warm launches and 15 clicks per action per app. Resource and animation metrics use the original five runs. Each cell gives the median (minimum–maximum). A single number means all readings were identical. Empty cells mean a measurement was unavailable. See the [protocol](method.md) for timing boundaries and limitations.
+60 captured warm launches and 15 clicks per action per app. Resource and animation metrics use five shuffled runs per app. Each cell gives the median (minimum–maximum). A single number means all readings were identical. Empty cells mean a measurement was unavailable. See the [protocol](method.md) for timing boundaries and limitations.
 
-### Opening and interaction · Minion ca4bbe3a
+### Opening and interaction · Minion 5a21197b
 
 | Framework | Valid measured launches | Marker errors / other rejected attempts | Coalesced runs repeated |
 | --- | ---: | ---: | ---: |
-| Minion | 100 | 0 | 4 |
+| Minion | 100 | 4 | 11 |
 | Electron | 60 | 0 | 0 |
 | Flutter | 60 | 0 | 0 |
-| GPUI | 60 | 0 | 1 |
-| Slint | 60 | 0 | 0 |
+| GPUI | 60 | 0 | 7 |
+| Slint | 60 | 3 | 2 |
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Launch to first frame marker (ms) | 341.7 (330.8–388.6) | 287.6 (275.5–334.4) | 566.8 (516.4–698.6) | 340.9 (326.1–398.5) | 332.3 (321.3–374.9) |
-| Counter click (ms) | 6.81 (5.85–14.38) | 6.13 (3.50–12.87) | 19.48 (12.37–35.28) | 9.66 (5.44–12.90) | 6.35 (4.12–9.37) |
-| Open text list (ms) | 11.43 (6.13–12.72) | 16.33 (14.04–20.05) | 55.10 (35.82–91.81) | 13.56 (11.62–18.60) | 12.65 (11.32–17.22) |
-| Open photo list (ms) | 6.94 (5.73–12.06) | 12.76 (10.69–14.01) | 34.91 (16.05–72.94) | 24.22 (20.78–25.05) | 30.16 (27.01–31.99) |
-| Show 600 rows (ms) | 60.91 (60.12–67.76) | 26.00 (24.37–32.01) | 72.44 (57.50–116.0) | 29.60 (24.29–36.22) | 24.61 (20.82–30.33) |
+| Launch to first frame marker (ms) | 235.9 (227.5–725.7) | 293.6 (283.7–316.3) | 566.3 (529.6–1032.6) | 360.9 (352.7–402.2) | 380.5 (349.4–939.8) |
+| Counter click (ms) | 6.84 (6.12–7.62) | 4.57 (3.27–15.07) | 18.28 (11.91–31.16) | 6.87 (6.21–13.16) | 6.34 (5.29–9.97) |
+| Open text list (ms) | 6.74 (5.99–12.86) | 14.45 (13.60–18.94) | 42.26 (30.55–55.40) | 11.98 (6.50–13.27) | 12.64 (12.05–13.31) |
+| Open photo list (ms) | 6.80 (5.97–7.51) | 10.83 (9.83–13.67) | 25.16 (18.64–49.02) | 24.82 (23.72–25.57) | 25.04 (24.02–30.88) |
+| Show 600 rows (ms) | 55.24 (54.12–55.88) | 25.41 (24.25–28.18) | 72.55 (60.51–97.42) | 25.76 (25.01–37.01) | 25.09 (24.29–25.72) |
 
 | Test | Pairwise ties (median gap below 6.06 ms) |
 | --- | --- |
-| Launch to first frame marker (ms) | Minion / GPUI |
+| Launch to first frame marker (ms) | None |
 | Counter click (ms) | Minion / Electron, Minion / GPUI, Minion / Slint, Electron / GPUI, Electron / Slint, GPUI / Slint |
-| Open text list (ms) | Minion / Electron, Minion / GPUI, Minion / Slint, Electron / GPUI, Electron / Slint, GPUI / Slint |
-| Open photo list (ms) | Minion / Electron, Flutter / Slint, GPUI / Slint |
+| Open text list (ms) | Minion / GPUI, Minion / Slint, Electron / GPUI, Electron / Slint, GPUI / Slint |
+| Open photo list (ms) | Minion / Electron, Flutter / GPUI, Flutter / Slint, GPUI / Slint |
 | Show 600 rows (ms) | Electron / GPUI, Electron / Slint, GPUI / Slint |
 
-### Resources · Minion 6a25e5ad
+### Resources · Minion 5a21197b
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Portable folder (MiB) | 33.09 | 358.1 | 24.33 | 15.34 | 12.87 |
+| Portable folder (MiB) | 33.36 | 358.1 | 24.33 | 15.34 | 12.87 |
 
 ### Empty window
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Private working set (MiB) | 29.11 (29.05–29.55) | 69.55 (69.28–69.66) | 50.99 (49.56–51.89) | 16.59 (16.36–16.98) | 33.97 (33.73–34.02) |
-| Private bytes (MiB) | 135.7 (135.7–135.8) | 140.4 (139.0–140.5) | 169.4 (168.9–173.9) | 65.74 (65.41–65.98) | 68.69 (68.58–69.25) |
-| Dedicated GPU (MiB) | 65.79 | 17.55 | 69.74 (69.74–69.74) | 16.55 | 16.98 |
-| Shared GPU (MiB) | 1.92 (1.92–2.04) | 1.85 | 4.87 (4.87–5.85) | 0.77 | 4.67 |
-| CPU (%) | 0.00 | 0.00 | 2.50 (1.88–2.81) | 0.00 (0.00–0.10) | 0.00 |
-| Busiest GPU engine (%) | 0.00 | 0.03 (0.02–0.03) | 0.00 | 0.00 | 0.00 |
+| Private working set (MiB) | 29.13 (28.62–29.47) | 69.57 (68.72–69.80) | 50.47 (50.33–53.81) | 16.74 (16.59–16.89) | 33.97 (33.82–34.17) |
+| Private bytes (MiB) | 134.9 (131.2–135.7) | 140.2 (138.1–140.8) | 173.6 (169.4–177.7) | 65.89 (65.68–66.64) | 68.50 (68.26–69.26) |
+| Dedicated GPU (MiB) | 65.79 (35.29–65.79) | 17.55 | 69.74 (69.74–69.74) | 16.55 | 16.98 |
+| Shared GPU (MiB) | 2.04 (1.88–2.04) | 1.85 | 4.87 (4.87–5.85) | 0.77 | 4.67 |
+| CPU (%) | 0.00 | 0.00 | 2.39 (1.87–2.71) | 0.00 (0.00–0.10) | 0.00 |
+| Busiest GPU engine (%) | 0.00 | 0.04 (0.03–0.04) | 0.00 | 0.00 | 0.00 |
 
 ### Text list, idle
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Private working set (MiB) | 33.48 (33.38–33.65) | 72.41 (72.31–72.72) | 58.93 (58.66–60.66) | 17.70 (17.61–17.81) | 41.82 (41.65–41.90) |
-| Private bytes (MiB) | 140.6 (139.6–140.8) | 151.1 (149.8–152.3) | 183.2 (182.0–185.1) | 72.17 (72.06–72.27) | 78.97 (78.78–79.21) |
-| Dedicated GPU (MiB) | 67.17 | 24.39 | 75.14 | 25.30 (22.93–25.30) | 19.31 |
-| Shared GPU (MiB) | 3.26 (3.14–3.26) | 2.06 (1.93–2.06) | 10.95 (10.88–11.87) | 1.22 (1.15–1.22) | 10.67 |
-| CPU (%) | 0.00 (0.00–0.10) | 0.00 (0.00–0.21) | 0.00 (0.00–0.10) | 0.00 (0.00–0.10) | 0.00 |
-| Busiest GPU engine (%) | 0.00 | 0.01 (0.01–0.01) | 0.00 | 0.00 | 0.00 |
+| Private working set (MiB) | 33.52 (33.34–33.86) | 71.81 (71.41–72.68) | 60.07 (58.90–60.95) | 18.15 (17.93–18.27) | 41.81 (41.71–42.55) |
+| Private bytes (MiB) | 139.5 (108.9–140.9) | 151.5 (149.7–152.1) | 184.9 (183.5–186.6) | 72.67 (72.42–73.25) | 79.19 (78.78–79.64) |
+| Dedicated GPU (MiB) | 67.17 (37.18–67.17) | 24.39 | 75.14 | 25.30 | 19.31 |
+| Shared GPU (MiB) | 3.14 (3.12–3.26) | 2.06 | 11.87 (10.88–11.93) | 1.22 (1.20–1.22) | 10.67 |
+| CPU (%) | 0.00 (0.00–0.10) | 0.00 (0.00–0.10) | 0.00 (0.00–0.10) | 0.00 | 0.00 |
+| Busiest GPU engine (%) | 0.00 | 0.01 (0.01–0.03) | 0.00 | 0.00 | 0.00 |
 
 ### Text list, scrolling
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Private working set (MiB) | 43.80 (43.33–44.13) | 75.74 (75.45–76.19) | 65.81 (65.49–66.50) | 19.52 (19.29–19.85) | 44.07 (43.88–45.09) |
-| Private bytes (MiB) | 174.8 (173.8–175.1) | 156.3 (154.9–160.2) | 191.5 (189.8–192.9) | 74.19 (73.99–74.57) | 83.49 (83.01–84.37) |
-| Dedicated GPU (MiB) | 91.81 | 26.20 (26.20–29.02) | 75.15 (75.15–75.15) | 25.26 | 21.32 |
-| Shared GPU (MiB) | 7.05 (6.93–7.05) | 2.96 (2.96–3.03) | 14.64 | 1.43 (1.10–1.45) | 13.16 |
-| CPU (%) | 0.85 (0.83–0.93) | 1.54 (1.39–1.64) | 0.85 (0.73–1.03) | 0.46 (0.41–0.68) | 0.44 (0.39–0.54) |
-| Busiest GPU engine (%) | 1.24 (1.02–1.30) | 1.39 (1.37–1.42) | 1.17 (1.02–1.26) | 1.25 (1.18–1.35) | 1.12 (1.04–1.14) |
-| App updates/s | 165.0 (164.9–165.1) | 165.0 (165.0–165.0) | 166.1 (165.0–167.2) | 165.0 (164.9–165.0) | 158.0 (157.2–158.3) |
+| Private working set (MiB) | 43.98 (43.88–44.28) | 75.17 (74.67–75.82) | 66.68 (65.85–66.78) | 19.68 (19.34–20.17) | 44.99 (44.01–45.78) |
+| Private bytes (MiB) | 173.9 (145.1–175.3) | 156.3 (154.7–157.1) | 192.8 (191.6–193.6) | 74.43 (73.98–75.49) | 84.44 (83.47–84.95) |
+| Dedicated GPU (MiB) | 91.81 (61.80–91.81) | 26.20 | 75.15 (75.15–75.15) | 25.26 | 21.32 |
+| Shared GPU (MiB) | 6.93 (6.91–7.05) | 2.96 (2.96–3.08) | 14.64 | 1.12 (1.10–1.45) | 13.16 |
+| CPU (%) | 0.81 (0.71–0.88) | 1.42 (1.37–1.56) | 0.85 (0.61–1.03) | 0.42 (0.34–0.68) | 0.49 (0.46–0.68) |
+| Busiest GPU engine (%) | 1.43 (1.39–1.49) | 1.34 (1.31–1.48) | 1.16 (1.11–1.19) | 1.33 (1.24–1.34) | 1.12 (1.06–1.24) |
+| App updates/s | 165.0 (165.0–165.1) | 165.0 (165.0–165.0) | 165.0 (164.9–165.0) | 165.0 (164.7–165.1) | 158.1 (157.6–158.7) |
 | Long intervals (%) | 0.00 | 0.00 | 0.00 | 0.00 (0.00–0.19) | 0.00 |
-| Interval p95 (ms) | 7.20 (7.16–7.41) | 6.20 | 7.10 (7.02–7.20) | 7.05 (6.88–7.15) | 6.67 (6.61–6.68) |
+| Interval p95 (ms) | 7.25 (7.15–7.44) | 6.20 | 7.05 (7.02–7.08) | 7.07 (6.89–7.13) | 6.69 (6.63–6.71) |
 | Displayed FPS |  |  |  |  |  |
 
 ### Photo list, idle
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Private working set (MiB) | 33.00 (32.60–33.10) | 75.81 (74.82–76.64) | 63.86 (63.09–65.32) | 38.45 (38.34–38.49) | 67.62 (67.53–67.78) |
-| Private bytes (MiB) | 141.9 (141.5–142.1) | 157.8 (156.8–160.5) | 199.6 (198.2–200.1) | 104.2 (104.1–104.4) | 115.2 (114.9–115.4) |
-| Dedicated GPU (MiB) | 68.56 (68.55–68.56) | 26.91 (25.97–27.86) | 86.19 (86.17–86.20) | 33.32 | 29.72 |
-| Shared GPU (MiB) | 3.90 (3.53–4.03) | 2.94 (2.66–3.00) | 14.43 (13.76–16.21) | 6.42 (6.41–6.42) | 21.67 |
-| CPU (%) | 0.00 (0.00–0.10) | 0.00 (0.00–0.10) | 0.00 (0.00–0.10) | 0.00 (0.00–0.10) | 0.00 (0.00–0.10) |
-| Busiest GPU engine (%) | 0.00 | 0.01 (0.01–0.02) | 0.00 | 0.00 | 0.00 |
+| Private working set (MiB) | 33.08 (32.96–33.99) | 75.61 (75.21–76.04) | 63.02 (62.08–64.81) | 38.69 (38.43–38.75) | 67.73 (67.64–67.75) |
+| Private bytes (MiB) | 141.9 (110.4–142.1) | 157.3 (156.8–158.2) | 198.0 (197.4–200.2) | 104.5 (104.2–104.6) | 114.9 (114.5–115.6) |
+| Dedicated GPU (MiB) | 68.56 (38.55–68.56) | 26.91 | 86.19 (86.18–86.20) | 33.32 | 29.72 |
+| Shared GPU (MiB) | 3.78 (3.78–4.03) | 2.94 | 14.43 (13.76–16.21) | 6.42 (6.41–6.44) | 21.67 |
+| CPU (%) | 0.00 | 0.00 | 0.00 | 0.00 (0.00–0.21) | 0.00 |
+| Busiest GPU engine (%) | 0.00 | 0.01 (0.01–0.03) | 0.00 | 0.00 | 0.00 |
 
 ### Photo list, scrolling
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Private working set (MiB) | 42.76 (42.13–43.05) | 80.08 (79.47–80.26) | 70.80 (69.84–71.18) | 35.79 (35.73–35.85) | 69.87 (69.76–70.01) |
-| Private bytes (MiB) | 178.6 (177.9–179.0) | 163.8 (162.3–165.4) | 207.5 (206.4–207.8) | 119.0 (118.9–119.0) | 120.9 (120.3–121.3) |
-| Dedicated GPU (MiB) | 94.82 (94.82–94.82) | 27.96 (27.96–28.91) | 86.21 (86.19–86.22) | 49.28 | 31.73 |
-| Shared GPU (MiB) | 7.57 (7.20–7.82) | 2.11 (2.11–2.23) | 18.41 (17.61–19.08) | 1.98 (1.96–1.98) | 24.66 |
-| CPU (%) | 0.68 (0.46–0.85) | 1.83 (1.54–1.93) | 0.63 (0.46–0.71) | 0.32 (0.22–0.51) | 0.51 (0.29–0.61) |
-| Busiest GPU engine (%) | 1.17 (0.96–1.30) | 1.47 (1.39–1.54) | 1.17 (1.05–1.21) | 1.25 (1.22–1.34) | 1.27 (1.20–1.32) |
-| App updates/s | 165.0 (165.0–165.1) | 165.0 (165.0–165.0) | 166.6 (165.3–169.5) | 165.0 (165.0–165.0) | 157.8 (157.5–158.2) |
-| Long intervals (%) | 0.00 (0.00–0.19) | 0.00 | 0.00 | 0.00 | 0.20 (0.00–0.20) |
-| Interval p95 (ms) | 7.15 (7.07–7.22) | 6.20 | 7.11 (7.04–7.11) | 7.03 (6.87–7.21) | 7.34 (7.25–7.35) |
+| Private working set (MiB) | 42.65 (42.32–43.56) | 79.57 (78.63–80.62) | 69.84 (68.95–70.46) | 35.96 (35.54–40.60) | 69.93 (69.79–70.04) |
+| Private bytes (MiB) | 178.3 (146.9–178.6) | 162.5 (161.8–164.8) | 205.9 (205.4–207.3) | 119.2 (118.7–123.8) | 121.7 (119.9–121.9) |
+| Dedicated GPU (MiB) | 94.82 (64.82–94.83) | 27.97 | 86.20 (86.19–86.21) | 49.28 | 31.73 |
+| Shared GPU (MiB) | 7.57 (7.32–7.70) | 2.11 (2.11–2.12) | 18.16 (17.61–18.99) | 1.98 (1.96–1.98) | 24.66 |
+| CPU (%) | 0.56 (0.39–0.83) | 1.66 (1.51–1.81) | 0.71 (0.59–0.90) | 0.41 (0.37–0.51) | 0.49 (0.42–0.85) |
+| Busiest GPU engine (%) | 1.46 (1.43–1.46) | 1.43 (1.39–1.79) | 1.19 (1.15–1.20) | 1.35 (1.34–1.42) | 1.33 (1.28–1.43) |
+| App updates/s | 165.0 (165.0–165.1) | 165.0 (165.0–165.0) | 165.0 (165.0–165.0) | 165.0 (164.7–165.0) | 157.8 (157.4–158.1) |
+| Long intervals (%) | 0.00 | 0.00 | 0.00 | 0.00 (0.00–0.19) | 0.00 (0.00–0.20) |
+| Interval p95 (ms) | 7.14 (7.08–7.24) | 6.20 | 7.05 (7.03–7.11) | 7.11 (7.04–7.18) | 7.33 (7.30–7.39) |
 | Displayed FPS |  |  |  |  |  |
 
 ### 600 rows
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Private working set (MiB) | 51.12 (50.62–51.61) | 84.09 (83.34–84.61) | 95.39 (94.64–96.79) | 33.77 (33.65–35.14) | 51.16 (51.00–51.25) |
-| Private bytes (MiB) | 159.4 (158.8–159.4) | 163.0 (161.7–164.6) | 221.3 (220.5–223.6) | 88.42 (88.14–90.28) | 88.16 (87.64–88.69) |
-| Dedicated GPU (MiB) | 67.17 (67.17–67.17) | 24.39 | 75.14 | 25.30 | 19.31 |
-| Shared GPU (MiB) | 3.01 (3.01–3.14) | 2.04 | 10.95 (10.95–11.93) | 1.21 (1.21–1.31) | 10.67 |
-| CPU (%) | 0.00 | 0.00 | 0.00 | 0.00 (0.00–0.10) | 0.00 |
-| Busiest GPU engine (%) | 0.00 | 0.01 (0.01–0.03) | 0.00 | 0.00 | 0.00 |
+| Private working set (MiB) | 50.46 (49.90–51.34) | 83.53 (83.34–84.10) | 95.93 (94.95–97.28) | 34.05 (33.61–35.31) | 51.28 (51.12–51.30) |
+| Private bytes (MiB) | 126.8 (126.7–159.6) | 162.6 (161.1–164.3) | 222.4 (221.7–225.5) | 88.71 (88.16–90.31) | 88.56 (88.09–88.83) |
+| Dedicated GPU (MiB) | 37.17 (37.17–67.17) | 24.39 (24.36–24.39) | 75.14 | 25.30 (22.93–25.30) | 19.31 |
+| Shared GPU (MiB) | 3.00 (3.00–3.01) | 2.04 | 10.95 (10.88–10.95) | 1.21 (1.18–1.31) | 10.67 |
+| CPU (%) | 0.00 | 0.00 | 0.00 | 0.10 (0.00–0.21) | 0.00 |
+| Busiest GPU engine (%) | 0.00 | 0.01 (0.01–0.02) | 0.00 | 0.00 | 0.00 |
 
 ### Counter after click
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Private working set (MiB) | 30.68 (30.31–30.78) | 71.03 (70.69–71.10) | 57.39 (57.21–58.57) | 18.05 (17.86–18.12) | 39.12 (38.92–39.16) |
-| Private bytes (MiB) | 138.6 (138.5–138.8) | 149.5 (148.9–151.1) | 181.2 (179.7–181.4) | 72.86 (72.68–73.02) | 76.23 (75.93–76.75) |
-| Dedicated GPU (MiB) | 67.17 (67.17–67.17) | 24.36 | 75.14 | 25.30 | 19.31 |
-| Shared GPU (MiB) | 2.95 (2.95–3.08) | 1.87 | 10.89 | 1.14 (1.14–1.16) | 8.67 |
-| CPU (%) | 0.00 | 0.00 | 0.00 | 0.00 (0.00–0.10) | 0.00 (0.00–0.10) |
-| Busiest GPU engine (%) | 0.00 | 0.01 (0.01–0.01) | 0.00 | 0.00 | 0.00 |
+| Private working set (MiB) | 30.66 (30.40–30.79) | 70.62 (70.34–71.52) | 58.58 (57.15–60.06) | 18.17 (18.09–18.46) | 39.11 (39.10–39.20) |
+| Private bytes (MiB) | 107.5 (106.8–139.1) | 149.7 (147.9–150.7) | 182.9 (181.1–184.5) | 73.22 (72.98–73.41) | 76.40 (75.81–76.76) |
+| Dedicated GPU (MiB) | 37.17 (37.17–67.17) | 24.36 | 75.14 | 25.30 | 19.31 |
+| Shared GPU (MiB) | 2.94 (2.94–2.95) | 1.90 (1.87–2.03) | 10.89 (10.89–11.87) | 1.14 (1.05–1.16) | 8.67 |
+| CPU (%) | 0.00 | 0.00 (0.00–0.31) | 0.00 | 0.00 (0.00–0.10) | 0.00 |
+| Busiest GPU engine (%) | 0.00 | 0.01 (0.01–0.02) | 0.00 | 0.00 | 0.00 |
 
 ### 300 moving boxes
 
 | Test | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Private working set (MiB) | 41.83 (41.78–41.98) | 105.3 (105.0–105.6) | 62.40 (61.59–64.09) | 21.93 (21.72–22.05) | 41.72 (41.57–42.18) |
-| Private bytes (MiB) | 146.3 (146.2–146.6) | 181.7 (180.4–182.4) | 182.1 (180.2–182.6) | 71.17 (71.14–71.41) | 78.27 (77.69–79.03) |
-| Dedicated GPU (MiB) | 65.80 | 22.20 (22.19–22.20) | 69.76 (69.75–69.76) | 21.26 | 18.51 |
-| Shared GPU (MiB) | 4.56 (4.43–4.56) | 3.10 (2.97–3.10) | 9.59 (9.41–9.72) | 1.65 | 10.66 |
-| CPU (%) | 3.71 (3.71–4.62) | 2.05 (1.81–2.17) | 1.51 (1.34–1.66) | 0.63 (0.46–0.76) | 0.95 (0.85–1.17) |
-| Busiest GPU engine (%) | 1.04 (0.83–1.17) | 1.51 (1.44–1.55) | 1.26 (1.12–1.31) | 1.35 (1.28–1.40) | 1.37 (1.26–1.44) |
-| App updates/s | 165.0 (164.9–165.1) | 165.0 (165.0–165.0) | 166.2 (165.0–168.4) | 165.0 (165.0–165.1) | 156.6 (156.1–156.8) |
+| Private working set (MiB) | 41.62 (41.32–41.72) | 104.8 (103.4–105.2) | 62.64 (62.41–63.43) | 22.26 (22.03–22.40) | 43.06 (42.11–43.07) |
+| Private bytes (MiB) | 114.8 (114.4–145.6) | 179.5 (179.3–181.6) | 182.4 (182.1–182.5) | 71.53 (71.37–71.73) | 79.68 (78.24–81.27) |
+| Dedicated GPU (MiB) | 35.80 (35.80–65.80) | 22.19 | 69.76 (69.75–69.76) | 21.26 | 18.51 |
+| Shared GPU (MiB) | 4.43 (4.42–4.54) | 2.97 (2.95–2.97) | 9.72 (9.41–9.72) | 1.65 | 10.66 |
+| CPU (%) | 1.95 (1.80–2.03) | 1.90 (1.81–2.12) | 1.46 (1.32–1.76) | 0.56 (0.51–0.71) | 0.88 (0.78–0.93) |
+| Busiest GPU engine (%) | 1.24 (1.22–1.32) | 1.38 (1.32–1.41) | 1.18 (1.14–1.23) | 1.45 (1.37–1.48) | 1.39 (1.26–1.50) |
+| App updates/s | 165.0 (165.0–165.1) | 165.0 | 165.0 (165.0–165.1) | 165.0 (165.0–165.0) | 156.4 (154.6–156.5) |
 | Long intervals (%) | 0.00 (0.00–0.19) | 0.00 | 0.00 | 0.00 | 0.00 |
-| Interval p95 (ms) | 7.67 (7.46–7.89) | 6.20 | 6.06 | 7.05 (6.86–7.21) | 6.76 (6.72–6.79) |
+| Interval p95 (ms) | 7.16 (7.09–7.39) | 6.20 | 6.06 | 7.05 (6.97–7.14) | 6.76 (6.74–6.82) |
 | Displayed FPS |  |  |  |  |  |
 <!-- /windows -->
 
@@ -168,8 +168,7 @@ The timing script opens real windows and temporarily sets the benchmark placemen
 It expects the secondary display left of the primary at (−1920, 0). Keep it clear.
 The resource driver uses a separate process per scene. Use an isolated desktop
 for that driver as described in [method](method.md). Outputs go under `apps/windows/runs`.
-The release provides the timing build. The historical resource snapshot uses
-a different Minion revision.
+The release provides the same Minion executable for both drivers.
 
 Screenshots show [Electron text](screens/electron.png), [Minion photos](screens/minion.png)
 and [Flutter rows](screens/flutter.png).
