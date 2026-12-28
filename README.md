@@ -50,6 +50,10 @@ Flutter 3.48.0-1.0.pre-729 and NitroUI 0.4.0.
 | Boxes CPU (one core) | 145% | 142% | 172% | 103% | 116% |
 <!-- /android -->
 
+Both Minion columns show the same UI rendered with Vulkan. **KHR** uses a
+standard Vulkan swapchain to display frames. **AHB** uses Android Hardware
+Buffers to send frames to the Android system compositor.
+
 PSS apportions shared pages. CPU uses one core as 100%. App-specific latency
 measurements appear only in [Android details](docs/android.md). [Data](results/android)
 
