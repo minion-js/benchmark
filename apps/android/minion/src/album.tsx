@@ -1,8 +1,9 @@
+import { useAnimatedStyle, useSharedValue, withTiming } from 'minion-js/motion';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Anchor, Image, ScrollView, Text, View, VirtualizedList, Zoomable, measureInWindow, useAnchor,
-    useAnimatedStyle, useSharedValue, useSystemMetrics, useWindowDimensions, useZoomController,
-    withTiming, type WindowRect,
+    useSystemMetrics, useWindowDimensions, useZoomController,
+    type WindowRect,
 } from 'minion-js';
 import { useBackHandler } from 'minion-js/back-handler';
 import { getPlugin } from 'minion-js/plugins';

@@ -1,0 +1,276 @@
+{
+  "device": {
+    "model": "2107113SR",
+    "android": "14",
+    "soc": "SM8350",
+    "time": "2026-12-28T00:46:17.215Z",
+    "thermalStart": 0,
+    "thermalEnd": 0
+  },
+  "apps": {
+    "react-native": {
+      "apkBytes": 24497145,
+      "apkSha256": "3639963f6b14e4c0b0181b83db345365f6c1737848eb8f2842a0c7ba912c9c19",
+      "start": [
+        {
+          "totalTime": 289,
+          "contentMs": 373,
+          "idlePssKb": 132327
+        },
+        {
+          "totalTime": 309,
+          "contentMs": 416,
+          "idlePssKb": 126758
+        },
+        {
+          "totalTime": 239,
+          "contentMs": 296,
+          "idlePssKb": 126846
+        }
+      ],
+      "scroll": [
+        {
+          "frames": 1759,
+          "fps": 120.6,
+          "jankyFrames": 4,
+          "jankPct": 0.2,
+          "p50Ms": 8.24,
+          "p95Ms": 8.27,
+          "p99Ms": 8.38,
+          "maxMs": 65.93,
+          "gapsOver100Ms": 4,
+          "vsyncMs": 8.33,
+          "cpuPct": 67,
+          "pssAfterKb": 195111
+        }
+      ],
+      "anim": [
+        {
+          "frames": 1122,
+          "fps": 103.4,
+          "jankyFrames": 191,
+          "jankPct": 17,
+          "p50Ms": 8.25,
+          "p95Ms": 16.52,
+          "p99Ms": 16.75,
+          "maxMs": 41.21,
+          "gapsOver100Ms": 0,
+          "activeJankPct": 17.1,
+          "activeMaxMs": 16.83,
+          "vsyncMs": 8.33,
+          "cpuPct": 162,
+          "ticks": 1262,
+          "updatesPerSec": 105.1,
+          "pssKb": 276779
+        }
+      ],
+      "nav": [
+        {
+          "frames": 934,
+          "fps": 120.4,
+          "jankyFrames": 5,
+          "jankPct": 0.5,
+          "p50Ms": 8.24,
+          "p95Ms": 8.57,
+          "p99Ms": 8.77,
+          "maxMs": 32.94,
+          "gapsOver100Ms": 17,
+          "vsyncMs": 8.33,
+          "cpuPct": 24,
+          "latencies": [
+            98.5,
+            113.41,
+            115.48,
+            107.2,
+            95.26,
+            89.57,
+            97.91,
+            95.4
+          ]
+        }
+      ],
+      "mount": [
+        {
+          "latency": 769.68
+        },
+        {
+          "latency": 656.73
+        }
+      ],
+      "tap": [
+        {
+          "latencies": [
+            8.59,
+            17.8,
+            9.79,
+            8.47,
+            8.68,
+            8.51,
+            8.81,
+            9.58,
+            8.72,
+            9.14,
+            8.05,
+            9.01,
+            9.52,
+            7.89,
+            9.36,
+            8.44,
+            8.56,
+            9.02,
+            8.99,
+            9.19
+          ]
+        }
+      ],
+      "images": [
+        {
+          "frames": 1764,
+          "fps": 120.7,
+          "jankyFrames": 5,
+          "jankPct": 0.3,
+          "p50Ms": 8.25,
+          "p95Ms": 8.27,
+          "p99Ms": 8.43,
+          "maxMs": 32.93,
+          "gapsOver100Ms": 4,
+          "vsyncMs": 8.33,
+          "cpuPct": 55,
+          "pssAfterKb": 191580
+        }
+      ]
+    },
+    "flutter": {
+      "apkBytes": 16082990,
+      "apkSha256": "6a329dd13ed33626aab16ea616fabcf004f9e84f3e7e7de774a9c9af38220d7e",
+      "start": [
+        {
+          "totalTime": 366,
+          "contentMs": 283,
+          "idlePssKb": 125298
+        },
+        {
+          "totalTime": 360,
+          "contentMs": 313,
+          "idlePssKb": 128920
+        },
+        {
+          "totalTime": 339,
+          "contentMs": 288,
+          "idlePssKb": 122925
+        }
+      ],
+      "scroll": [
+        {
+          "frames": 1575,
+          "fps": 121.1,
+          "jankyFrames": 2,
+          "jankPct": 0.1,
+          "p50Ms": 8.24,
+          "p95Ms": 8.27,
+          "p99Ms": 8.31,
+          "maxMs": 16.53,
+          "gapsOver100Ms": 1,
+          "vsyncMs": 8.33,
+          "cpuPct": 27,
+          "pssAfterKb": 123881
+        }
+      ],
+      "anim": [
+        {
+          "frames": 1284,
+          "fps": 121.2,
+          "jankyFrames": 1,
+          "jankPct": 0.1,
+          "p50Ms": 8.25,
+          "p95Ms": 8.55,
+          "p99Ms": 8.72,
+          "maxMs": 16.48,
+          "gapsOver100Ms": 0,
+          "activeJankPct": 0,
+          "activeMaxMs": 9.03,
+          "vsyncMs": 8.33,
+          "cpuPct": 43,
+          "ticks": 1449,
+          "updatesPerSec": 120.7,
+          "pssKb": 109032
+        }
+      ],
+      "nav": [
+        {
+          "frames": 893,
+          "fps": 121.1,
+          "jankyFrames": 1,
+          "jankPct": 0.1,
+          "p50Ms": 8.24,
+          "p95Ms": 8.63,
+          "p99Ms": 8.86,
+          "maxMs": 16.85,
+          "gapsOver100Ms": 16,
+          "vsyncMs": 8.33,
+          "cpuPct": 8,
+          "latencies": [
+            19.74,
+            13.88,
+            16.94,
+            18.24,
+            12.27,
+            11.09,
+            18.69,
+            17.85
+          ]
+        }
+      ],
+      "mount": [
+        {
+          "latency": 97.73
+        },
+        {
+          "latency": 84.77
+        }
+      ],
+      "tap": [
+        {
+          "latencies": [
+            14.7,
+            15.49,
+            13.6,
+            14.64,
+            14.45,
+            14.67,
+            11.96,
+            11.48,
+            12.53,
+            13.61,
+            12.15,
+            15.28,
+            12.3,
+            13.11,
+            13.67,
+            13.07,
+            12.54,
+            13.76,
+            14.64,
+            14.63
+          ]
+        }
+      ],
+      "images": [
+        {
+          "frames": 1453,
+          "fps": 121.1,
+          "jankyFrames": 1,
+          "jankPct": 0.1,
+          "p50Ms": 8.25,
+          "p95Ms": 8.27,
+          "p99Ms": 8.47,
+          "maxMs": 24.61,
+          "gapsOver100Ms": 3,
+          "vsyncMs": 8.33,
+          "cpuPct": 20,
+          "pssAfterKb": 111395
+        }
+      ]
+    }
+  }
+}

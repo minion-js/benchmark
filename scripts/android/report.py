@@ -1,4 +1,4 @@
-"""December 8 core suite. Only the complete eight-marker navigation run is used."""
+"""Combine the December 28 sessions on the same phone."""
 
 from statistics import median
 from pathlib import Path
@@ -11,14 +11,26 @@ from tables import update
 
 
 def read(name):
-    path = root / "results/android" / f"raw-nitro-ui-{name}-2026-12-08.json"
-    return json.loads(path.read_text())["apps"]
+    path = root / "results/android" / f"{name}-2026-12-28.json"
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-apps = read("core")
-retry = read("khr-nav-retry")["minion-khr"]
-assert retry["apkSha256"] == apps["minion-khr"]["apkSha256"]
-apps["minion-khr"]["nav"] = retry["nav"]
+core = read("react-native-flutter")
+minion = read("minion-5da8c3a6")
+nitro = read("nitro-ui-0.8.0")
+for key in ("model", "soc", "android"):
+    assert core["device"][key] == nitro["device"][key] == minion["device"][key], key
+assert core["device"]["model"] == "2107113SR"
+assert set(nitro["apps"]) == {"nitro-ui"}
+assert set(core["apps"]) == {"react-native", "flutter"}
+assert set(minion["apps"]) == {"minion-khr", "minion-ahb"}
+hashes = dict(
+    line.split()[::-1]
+    for line in (root / "results/SHA256SUMS").read_text().splitlines()
+)
+for app, data in minion["apps"].items():
+    assert data["apkSha256"] == hashes[app + ".apk"]
+apps = {**minion["apps"], **core["apps"], **nitro["apps"]}
 labels = {
     "minion-khr": "Minion KHR",
     "minion-ahb": "Minion AHB",
@@ -31,6 +43,7 @@ assert set(apps) == set(labels)
 
 def metrics(a):
     assert len(a["start"]) == 3 and len(a["mount"]) == 2
+    assert len(a["tap"][0]["latencies"]) == 20
     assert len(a["nav"][0]["latencies"]) == 8
     rows = {
         "ARM64 APK (MiB)": f"{a['apkBytes']/2**20:.2f}",
@@ -57,24 +70,16 @@ def metrics(a):
 
 
 cols = [metrics(apps[k]) for k in labels]
-standalone = json.loads(
-    (root / "results/android/nitro-ui-0.8.0-2026-12-28.json").read_text()
-)
-assert standalone["device"]["model"] == "2107113SR"
-nitro = standalone["apps"]["nitro-ui"]
-assert len(nitro["tap"][0]["latencies"]) == 20
-extra = metrics(nitro)
 
 
-def table(i, fields=None, headings=labels.values(), columns=cols):
+def table(index, fields=None):
     rows = [
-        "| Metric | " + " | ".join(headings) + " |",
-        "| --- |" + " ---: |" * len(headings),
+        "| Metric | " + " | ".join(labels.values()) + " |",
+        "| --- |" + " ---: |" * len(labels),
     ]
-    for name in fields or columns[0][i]:
-        rows.append(
-            "| " + name + " | " + " | ".join(c[i][name] for c in columns) + " |"
-        )
+    for name in fields or cols[0][index]:
+        values = " | ".join(column[index][name] for column in cols)
+        rows.append(f"| {name} | {values} |")
     return "\n".join(rows)
 
 
@@ -85,24 +90,22 @@ summary = table(
         "Idle PSS (MiB)",
         "Text FPS / stutter",
         "Text CPU (one core)",
+        "Text PSS (MiB)",
         "Photos FPS / stutter",
         "Photos CPU (one core)",
+        "Photos PSS (MiB)",
         "Boxes FPS / stutter",
         "Boxes CPU (one core)",
+        "Boxes PSS (MiB)",
+        "Transitions FPS / stutter",
+        "Transitions CPU (one core)",
     ],
 )
 update(
     "android",
     summary,
     table(0)
-    + "\n\n### App timing · same December 8 builds\n\n**measured inside each app, not directly comparable**\n\n"
-    + table(1)
-    + "\n\n## NitroUI 0.8.0 on Android 14\n\n"
-    + "December 28, 2026 · Xiaomi 2107113SR · SM8350 · 1080 × 2400 · 120 Hz. "
-    + "This standalone run used the same workloads on a different phone. "
-    + "It cannot establish a speedup over 0.4.0. The median presentation interval was about 8.24 ms during scrolling, so observed FPS can exceed the nominal 120 Hz. Thermal status was 0 at both boundaries. "
-    + "[Raw results](../results/android/nitro-ui-0.8.0-2026-12-28.json)\n\n"
-    + table(0, headings=["NitroUI 0.8.0"], columns=[extra])
-    + "\n\n**measured inside each app, not directly comparable**\n\n"
-    + table(1, headings=["NitroUI 0.8.0"], columns=[extra]),
+    + "\n\n### App timing · same December 28 builds\n\n"
+    + "**measured inside each app, not directly comparable**\n\n"
+    + table(1),
 )

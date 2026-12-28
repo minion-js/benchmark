@@ -33,29 +33,32 @@ CPU is a percentage of the whole PC. [Ranges, ties and setup](docs/windows.md) �
 
 ## Android
 
-December 8, 2026 · one Xiaomi 23117RA68G · Android 16 · 120 Hz.
-Minion 0.0.4 (`2bd66236`, Vulkan KHR and AHB), React Native 0.88.1,
-Flutter 3.48.0-1.0.pre-729 and NitroUI 0.4.0.
+December 28, 2026 · Xiaomi 2107113SR · Android 14 · 120 Hz.
+Minion 0.0.4 (`5da8c3a6`, Vulkan KHR and AHB), React Native 0.88.1,
+Flutter 3.50.4 and NitroUI 0.8.0. All five builds ran on the same phone.
+The tests spanned three sessions that day.
 
 <!-- android -->
 | Metric | Minion KHR | Minion AHB | React Native | Flutter | NitroUI |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| ARM64 APK (MiB) | 17.20 | 17.20 | 23.36 | 15.77 | 27.57 |
-| Idle PSS (MiB) | 143.1 | 144.1 | 117.1 | 105.0 | 117.7 |
-| Text FPS / stutter | 118.5 / 0.4% | 118.5 / 0.2% | 112.8 / 5.3% | 100.1 / 18.6% | 117.7 / 0.8% |
-| Text CPU (one core) | 49% | 44% | 95% | 52% | 38% |
-| Photos FPS / stutter | 117.7 / 0.5% | 117.7 / 0.5% | 116.4 / 2.0% | 116.6 / 1.4% | 116.4 / 1.1% |
-| Photos CPU (one core) | 24% | 22% | 73% | 44% | 35% |
-| Boxes FPS / stutter | 117.4 / 0.9% | 117.2 / 0.9% | 65.2 / 73.2% | 94.1 / 26.0% | 117.4 / 1.0% |
-| Boxes CPU (one core) | 145% | 142% | 172% | 103% | 116% |
+| ARM64 APK (MiB) | 17.59 | 17.59 | 23.36 | 15.34 | 22.98 |
+| Idle PSS (MiB) | 120.2 | 117.8 | 123.9 | 122.4 | 68.6 |
+| Text FPS / stutter | 120.8 / 0.1% | 120.9 / 0.2% | 120.6 / 0.2% | 121.1 / 0.1% | 120.6 / 0.2% |
+| Text CPU (one core) | 32% | 32% | 67% | 27% | 28% |
+| Text PSS (MiB) | 151.1 | 150.0 | 190.5 | 121.0 | 105.4 |
+| Photos FPS / stutter | 120.7 / 0.1% | 120.8 / 0.2% | 120.7 / 0.3% | 121.1 / 0.1% | 120.7 / 0.3% |
+| Photos CPU (one core) | 18% | 17% | 55% | 20% | 27% |
+| Photos PSS (MiB) | 132.8 | 129.8 | 187.1 | 108.8 | 111.5 |
+| Boxes FPS / stutter | 121.1 / 0.2% | 121.0 / 0.2% | 103.4 / 17.0% | 121.2 / 0.1% | 121.2 / 0.1% |
+| Boxes CPU (one core) | 108% | 118% | 162% | 43% | 75% |
+| Boxes PSS (MiB) | 135.7 | 122.9 | 270.3 | 106.5 | 112.8 |
+| Transitions FPS / stutter | 121.1 / 0.2% | 120.5 / 0.3% | 120.4 / 0.5% | 121.1 / 0.1% | 120.5 / 0.7% |
+| Transitions CPU (one core) | 6% | 6% | 24% | 8% | 9% |
 <!-- /android -->
 
 Both Minion columns show the same UI rendered with Vulkan. **KHR** uses a
 standard Vulkan swapchain to display frames. **AHB** uses Android Hardware
 Buffers to send frames to the Android system compositor.
-
-[NitroUI 0.8.0 results](docs/android.md#nitroui-080-on-android-14) are separate
-because that run used a different phone. The table above uses 0.4.0.
 
 PSS apportions shared pages. CPU uses one core as 100%. App-specific latency
 measurements appear only in [Android details](docs/android.md). [Data](results/android)
@@ -66,9 +69,10 @@ measurements appear only in [Android details](docs/android.md). [Data](results/a
 - Photo opening was a tie for Minion and Electron (5.82 ms apart). On the counter
   and text list, Electron, GPUI, Minion and Slint all tied.
 - Slint, Electron and GPUI tied on 600 Windows rows. Minion took about 61 ms.
-- Both Minion builds used more idle Android memory than all three alternatives.
-- Android text scrolling had less than 1% stutter for Minion and NitroUI.
-  Moving 300 boxes used more CPU in Minion than in Flutter or NitroUI.
+- Android text scrolling was a tie at 8.27–8.28 ms per frame (p95).
+  CPU usage ranged from 27% of one core in Flutter to 67% in React Native.
+- NitroUI used 68.6 MiB of idle PSS. The other four Android builds used
+  between 117.8 and 123.9 MiB.
 
 ## Scope and reproduction
 
@@ -77,8 +81,9 @@ Windows update callbacks can differ from displayed frames. Photo markers can
 precede image decoding. See [method and limitations](docs/method.md).
 
 Minion's runtime source is still private. The benchmark app code is here.
-Configs use the current TypeScript API. The release preserves the recorded settings.
-Use the [release packages](https://github.com/minion-js/benchmark/releases/tag/bench-2026-12) and their
+Configs use the current TypeScript API. The APK hashes match the Android measurements.
+Use the [Android APKs](https://github.com/minion-js/benchmark/releases/tag/android-5da8c3a6),
+[Windows package](https://github.com/minion-js/benchmark/releases/tag/bench-2026-12) and their
 [SHA-256 checksums](results/SHA256SUMS) for Minion. Build the other apps from source.
 
 1. Regenerate both tables with `python scripts/report.py` (Python 3.12+).
