@@ -1,8 +1,8 @@
 {
   "dependencies": {
-    "nitro-ui-renderer": "0.4.0",
-    "nitro-ui-navigation": "0.4.0",
-    "nitro-ui-cli": "0.4.0",
+    "nitro-ui-renderer": "0.8.0",
+    "nitro-ui-navigation": "0.8.0",
+    "nitro-ui-cli": "0.8.0",
     "react": "19.3.0",
     "app-benchmarklaunch": "workspace:*"
   },

@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-    AnimationCurve, createListDataSource, GestureRecognizerState, Image, List,
+    AnimationCurve, ListDataSource, GestureRecognizerState, Image, List,
     PanGestureRecognizer, TapGestureRecognizer, Text, useRootContext, useSafeAreaInsets, View,
     type Animator, type ListRenderers, type ScrollEvent, type ViewRef,
 } from 'nitro-ui-renderer';
@@ -211,7 +211,7 @@ export function Album({ bench = false }: { bench?: boolean }) {
     const [selection, setSelection] = useState<Selection>();
     const request = useRef<AbortController | null>(null);
     const next = useRef<number | null>(1);
-    const [source] = useState(() => createListDataSource<{ row: Photo[] }>());
+    const [source] = useState(() => new ListDataSource<{ row: Photo[] }>());
 
     const { width, height } = size;
     const side = Math.max(1, (width - padding * 2 - gap * 2) / 3);

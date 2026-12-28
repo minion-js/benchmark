@@ -57,15 +57,24 @@ def metrics(a):
 
 
 cols = [metrics(apps[k]) for k in labels]
+standalone = json.loads(
+    (root / "results/android/nitro-ui-0.8.0-2026-12-28.json").read_text()
+)
+assert standalone["device"]["model"] == "2107113SR"
+nitro = standalone["apps"]["nitro-ui"]
+assert len(nitro["tap"][0]["latencies"]) == 20
+extra = metrics(nitro)
 
 
-def table(i, fields=None):
+def table(i, fields=None, headings=labels.values(), columns=cols):
     rows = [
-        "| Metric | " + " | ".join(labels.values()) + " |",
-        "| --- |" + " ---: |" * len(labels),
+        "| Metric | " + " | ".join(headings) + " |",
+        "| --- |" + " ---: |" * len(headings),
     ]
-    for name in fields or cols[0][i]:
-        rows.append("| " + name + " | " + " | ".join(c[i][name] for c in cols) + " |")
+    for name in fields or columns[0][i]:
+        rows.append(
+            "| " + name + " | " + " | ".join(c[i][name] for c in columns) + " |"
+        )
     return "\n".join(rows)
 
 
@@ -87,5 +96,13 @@ update(
     summary,
     table(0)
     + "\n\n### App timing · same December 8 builds\n\n**measured inside each app, not directly comparable**\n\n"
-    + table(1),
+    + table(1)
+    + "\n\n## NitroUI 0.8.0 on Android 14\n\n"
+    + "December 28, 2026 · Xiaomi 2107113SR · SM8350 · 1080 × 2400 · 120 Hz. "
+    + "This standalone run used the same workloads on a different phone. "
+    + "It cannot establish a speedup over 0.4.0. The median presentation interval was about 8.24 ms during scrolling, so observed FPS can exceed the nominal 120 Hz. Thermal status was 0 at both boundaries. "
+    + "[Raw results](../results/android/nitro-ui-0.8.0-2026-12-28.json)\n\n"
+    + table(0, headings=["NitroUI 0.8.0"], columns=[extra])
+    + "\n\n**measured inside each app, not directly comparable**\n\n"
+    + table(1, headings=["NitroUI 0.8.0"], columns=[extra]),
 )

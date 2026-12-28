@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createStackNavigator, NavigationContainer, useNavigation, type StackNavigationProp } from 'nitro-ui-navigation';
-import { createListDataSource, Image, List, ScrollView, ScrollViewContent, TapGestureRecognizer, Text, View } from 'nitro-ui-renderer';
+import { ListDataSource, Image, List, ScrollView, ScrollViewContent, TapGestureRecognizer, Text, View } from 'nitro-ui-renderer';
 
 import { BenchmarkLaunch } from 'app-benchmarklaunch';
 import { MarketStress, RanksStress } from './Stress';
@@ -91,7 +91,7 @@ const imageRenderers = { row: ({ item }: { item: { data: number } }) => <ImageRo
 
 function BenchmarkList({ images = false }: { images?: boolean }) {
     const dataSource = useMemo(() => {
-        const source = createListDataSource<{ row: number }>();
+        const source = new ListDataSource<{ row: number }>();
         source.replaceData(Array.from({ length: images ? 300 : 1000 }, (_, i) => ({
             key: String(i), type: 'row', height: images ? 88 : 72, data: i,
         })));

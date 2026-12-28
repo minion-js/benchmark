@@ -54,6 +54,9 @@ Both Minion columns show the same UI rendered with Vulkan. **KHR** uses a
 standard Vulkan swapchain to display frames. **AHB** uses Android Hardware
 Buffers to send frames to the Android system compositor.
 
+[NitroUI 0.8.0 results](docs/android.md#nitroui-080-on-android-14) are separate
+because that run used a different phone. The table above uses 0.4.0.
+
 PSS apportions shared pages. CPU uses one core as 100%. App-specific latency
 measurements appear only in [Android details](docs/android.md). [Data](results/android)
 
@@ -69,7 +72,7 @@ measurements appear only in [Android details](docs/android.md). [Data](results/a
 
 ## Scope and reproduction
 
-These results describe two devices. The Android motion tests have one run each.
+The two comparison tables cover one PC and one phone. The Android motion tests have one run each.
 Windows update callbacks can differ from displayed frames. Photo markers can
 precede image decoding. See [method and limitations](docs/method.md).
 

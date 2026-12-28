@@ -1,6 +1,6 @@
 # Android
 
-All tables use December 8, 2026 data from one Xiaomi 23117RA68G, MT6789,
+The cross-framework tables use December 8, 2026 data from one Xiaomi 23117RA68G, MT6789,
 Android 16, 1080 × 2400 at up to 120 Hz. Thermal status was 2 at both boundaries.
 ARM64 release builds use Minion 0.0.4 (`2bd66236`, React 19.3.1, Hermes,
 Impeller minion.7, R8, Vulkan KHR or AHB), React Native 0.88.1 (New Architecture,
@@ -42,9 +42,45 @@ workload, eight page opens and twenty taps per app. Timing and idle PSS use medi
 | Page open (ms) | 20.1 | 20.3 | 158.0 | 23.4 | 166.6 |
 | 600 rows (ms) | 179.3 | 174.6 | 1898.7 | 261.3 | 1850.7 |
 | Counter tap (ms) | 7.3 | 6.9 | 9.1 | 14.1 | 14.1 |
+
+## NitroUI 0.8.0 on Android 14
+
+December 28, 2026 · Xiaomi 2107113SR · SM8350 · 1080 × 2400 · 120 Hz. This standalone run used the same workloads on a different phone. It cannot establish a speedup over 0.4.0. The median presentation interval was about 8.24 ms during scrolling, so observed FPS can exceed the nominal 120 Hz. Thermal status was 0 at both boundaries. [Raw results](../results/android/nitro-ui-0.8.0-2026-12-28.json)
+
+| Metric | NitroUI 0.8.0 |
+| --- | ---: |
+| ARM64 APK (MiB) | 22.98 |
+| Idle PSS (MiB) | 68.6 |
+| Text FPS / stutter | 120.6 / 0.2% |
+| Text CPU (one core) | 28% |
+| Text p95 (ms) | 8.27 |
+| Text PSS (MiB) | 105.4 |
+| Photos FPS / stutter | 120.7 / 0.3% |
+| Photos CPU (one core) | 27% |
+| Photos p95 (ms) | 8.27 |
+| Photos PSS (MiB) | 111.5 |
+| Boxes FPS / stutter | 121.2 / 0.1% |
+| Boxes CPU (one core) | 75% |
+| Boxes p95 (ms) | 8.55 |
+| Boxes PSS (MiB) | 112.8 |
+| Transitions FPS / stutter | 120.5 / 0.7% |
+| Transitions CPU (one core) | 9% |
+
+**measured inside each app, not directly comparable**
+
+| Metric | NitroUI 0.8.0 |
+| --- | ---: |
+| Cold start (ms) | 529 |
+| Page open (ms) | 71.2 |
+| 600 rows (ms) | 468.3 |
+| Counter tap (ms) | 13.6 |
 <!-- /android -->
 
 ## Build and run
+
+The current NitroUI sources target 0.8.0. Use a short checkout path for Ninja. If a generated callback exceeds the Windows path limit, stage the NitroUI and sibling rn/assets directories directly under a short build root. For the December 8 workload source
+with NitroUI 0.4.0, use commit `1955d94`. To run just the current NitroUI app,
+build it after preparing the photos and add `--only nitro-ui` to the command below.
 
 Install the GitHub CLI for downloads. Use Windows, JDK 17, Android SDK tools with ANDROID_HOME set, Node, npm, Bun,
 Flutter and one authorized ARM64 phone. Install the SDK platforms and NDKs
