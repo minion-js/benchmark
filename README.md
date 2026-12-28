@@ -71,6 +71,9 @@ measurements appear only in [Android details](docs/android.md). [Data](results/a
 - Slint, Electron and GPUI tied on 600 Windows rows. Minion took about 61 ms.
 - Android text scrolling was a tie at 8.27–8.28 ms per frame (p95).
   CPU usage ranged from 27% of one core in Flutter to 67% in React Native.
+- On Android, 300 moving boxes used 108–118% of one CPU core in Minion
+  (KHR 108%, AHB 118%), 43% in Flutter and 75% in NitroUI. Each motion
+  workload ran once per build.
 - NitroUI used 68.6 MiB of idle PSS. The other four Android builds used
   between 117.8 and 123.9 MiB.
 

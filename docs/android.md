@@ -19,6 +19,13 @@ taps and one run per motion workload. Idle PSS and app timings are medians.
 The nominal refresh rate was 120 Hz. Shorter measured frame intervals can
 produce slightly higher FPS. Stutter uses a fixed 12.5 ms threshold.
 
+Idle PSS was sampled on the 1,000-row text list, 2.5 seconds after the
+runner detected each app's own `BENCH_READY list` signal. NitroUI's three
+samples were 62,713, 70,230 and 77,300 KiB (median 68.6 MiB). All builds
+use `dumpsys meminfo` total PSS, including whatever graphics memory Android
+attributes to that total. The logs contain no graphics breakdown, so they
+cannot establish full GPU memory coverage.
+
 <!-- android -->
 | Metric | Minion KHR | Minion AHB | React Native | Flutter | NitroUI |
 | --- | ---: | ---: | ---: | ---: | ---: |
