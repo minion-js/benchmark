@@ -1,0 +1,12 @@
+[package]
+name="benchgp"
+version="0.1.0"
+edition="2024"
+[dependencies]
+gpui={version="=0.3.0",default-features=false}
+gpui_platform={version="=0.3.0",default-features=false}
+image={version="0.25",default-features=false,features=["jpeg"]}
+[profile.release]
+opt-level=3
+debug=0
+codegen-units=16

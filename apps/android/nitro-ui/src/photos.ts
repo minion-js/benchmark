@@ -1,0 +1,26 @@
+import photo0 from '../../rn/assets/img_0.jpg';
+import photo1 from '../../rn/assets/img_1.jpg';
+import photo2 from '../../rn/assets/img_2.jpg';
+import photo3 from '../../rn/assets/img_3.jpg';
+import photo4 from '../../rn/assets/img_4.jpg';
+import photo5 from '../../rn/assets/img_5.jpg';
+import photo6 from '../../rn/assets/img_6.jpg';
+import photo7 from '../../rn/assets/img_7.jpg';
+import photo8 from '../../rn/assets/img_8.jpg';
+import photo9 from '../../rn/assets/img_9.jpg';
+import photo10 from '../../rn/assets/img_10.jpg';
+import photo11 from '../../rn/assets/img_11.jpg';
+import photo12 from '../../rn/assets/img_12.jpg';
+import photo13 from '../../rn/assets/img_13.jpg';
+import photo14 from '../../rn/assets/img_14.jpg';
+import photo15 from '../../rn/assets/img_15.jpg';
+import photo16 from '../../rn/assets/img_16.jpg';
+import photo17 from '../../rn/assets/img_17.jpg';
+import photo18 from '../../rn/assets/img_18.jpg';
+import photo19 from '../../rn/assets/img_19.jpg';
+import photo20 from '../../rn/assets/img_20.jpg';
+import photo21 from '../../rn/assets/img_21.jpg';
+import photo22 from '../../rn/assets/img_22.jpg';
+import photo23 from '../../rn/assets/img_23.jpg';
+
+export const photos = [photo0, photo1, photo2, photo3, photo4, photo5, photo6, photo7, photo8, photo9, photo10, photo11, photo12, photo13, photo14, photo15, photo16, photo17, photo18, photo19, photo20, photo21, photo22, photo23];

@@ -1,0 +1,69 @@
+<!doctype html><meta charset="utf-8" /><style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    font: 16px "Segoe UI";
+    color: #19232d;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  i {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  }
+  b,
+  small {
+    display: block;
+  }
+  small,
+  span {
+    font-size: 14px;
+  }
+  small {
+    color: #5b6672;
+  }
+  span {
+    margin-left: auto;
+  }
+  img {
+    width: 96px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .compact i {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .compact b {
+    font-size: 15px;
+  }
+  .compact small {
+    font-size: 12px;
+  }
+  .count {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    font-size: 32px;
+  }
+  #stage {
+    position: absolute;
+    inset: 0;
+  }
+  #flag {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+  }
+</style>
+<div id="stage"></div>
+<div id="flag"></div>
+<script src="data.js"></script>
+<script src="bench.js"></script>

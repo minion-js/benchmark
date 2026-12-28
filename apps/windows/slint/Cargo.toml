@@ -1,0 +1,6 @@
+[package]
+name="benchsl"
+version="0.1.0"
+edition="2024"
+[dependencies]
+slint={version="=1.19.1",default-features=false,features=["backend-winit","renderer-femtovg","compat-1-2","unstable-winit-030"]}

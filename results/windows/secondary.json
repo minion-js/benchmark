@@ -1,0 +1,9607 @@
+{
+  "hz": 165,
+  "dpi": 96,
+  "calibration": {
+    "sent": 165,
+    "seen": 165,
+    "missed": [],
+    "hz": 165.01,
+    "median": 6.0626,
+    "p95": 7.0583,
+    "intervals": [
+      6.0246,
+      6.0757,
+      6.1077,
+      6.7696,
+      5.4631,
+      6.0019,
+      6.2053,
+      5.9965,
+      6.004,
+      6.8182,
+      5.1833,
+      6.2922,
+      5.8572,
+      5.8113,
+      6.4702,
+      7.0251,
+      4.876,
+      6.2336,
+      6.0481,
+      5.772,
+      6.1771,
+      7.167,
+      5.0939,
+      5.9595,
+      6.6127,
+      5.3309,
+      6.0834,
+      6.1375,
+      6.1284,
+      6.2626,
+      6.7167,
+      5.4125,
+      5.8733,
+      6.0809,
+      6.5808,
+      5.6594,
+      6.7368,
+      5.2428,
+      6.0394,
+      6.2331,
+      6.0026,
+      5.9057,
+      7.088,
+      5.1048,
+      6.1254,
+      6.1434,
+      5.8224,
+      6.0012,
+      7.1362,
+      5.1645,
+      6.3294,
+      5.7908,
+      5.9537,
+      6.1679,
+      6.9454,
+      5.3894,
+      5.6875,
+      6.7435,
+      5.3803,
+      6.2887,
+      5.9957,
+      6.0768,
+      6.2097,
+      6.7583,
+      5.0903,
+      6.1002,
+      6.0885,
+      6.0497,
+      5.9983,
+      7.0583,
+      5.1569,
+      6.2443,
+      6.167,
+      5.9521,
+      5.8074,
+      7.072,
+      5.1486,
+      6.1768,
+      5.9513,
+      5.8829,
+      6.1303,
+      7.0448,
+      5.1377,
+      6.1553,
+      6.0753,
+      5.7379,
+      6.4324,
+      6.8101,
+      5.2269,
+      6.3337,
+      6.4801,
+      5.4518,
+      5.9289,
+      5.9714,
+      6.1799,
+      5.9986,
+      7.0915,
+      4.8947,
+      5.9843,
+      6.4605,
+      5.9331,
+      5.942,
+      7.1874,
+      5.0325,
+      6.094,
+      6.2476,
+      5.7639,
+      5.8893,
+      7.1498,
+      5.0952,
+      6.0513,
+      6.2234,
+      5.8816,
+      6.1755,
+      6.9773,
+      4.9976,
+      6.1536,
+      6.1188,
+      5.855,
+      6.2053,
+      6.8466,
+      5.5799,
+      5.9203,
+      6.5992,
+      5.3694,
+      6.0491,
+      6.0471,
+      6.2456,
+      5.8964,
+      6.9049,
+      5.097,
+      6.1118,
+      6.3794,
+      5.8827,
+      6.1765,
+      6.918,
+      5.0468,
+      6.2341,
+      6.002,
+      6.1118,
+      5.9959,
+      7.0177,
+      4.9956,
+      6.3445,
+      5.8254,
+      5.9561,
+      6.2856,
+      6.6654,
+      5.4663,
+      6.0235,
+      5.9486,
+      5.9434,
+      5.9034,
+      7.4681,
+      4.928,
+      6.1091,
+      6.4028,
+      5.4876,
+      6.2266,
+      6.0108,
+      6.0886,
+      6.0739,
+      6.748,
+      5.3027
+    ]
+  },
+  "runs": [
+    {
+      "block": 0,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 585.063,
+          "rgb": [
+            209,
+            70,
+            70
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 0,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 346.489,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 0,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 331.955,
+          "rgb": [
+            209,
+            70,
+            70
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 0,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 335.316,
+          "rgb": [
+            190,
+            82,
+            83
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 0,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 293.456,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 337.57,
+          "rgb": [
+            172,
+            93,
+            94
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 7.266,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 327.99,
+          "rgb": [
+            172,
+            91,
+            93
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 30.264,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 275.517,
+          "rgb": [
+            189,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 12.692,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 335.513,
+          "rgb": [
+            188,
+            82,
+            83
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.499,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 627.906,
+          "rgb": [
+            181,
+            85,
+            86
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 66.339,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 576.82,
+          "rgb": [
+            187,
+            83,
+            84
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 54.746,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.882,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 343.131,
+          "rgb": [
+            191,
+            81,
+            81
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.102,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.404,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 339.163,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.843,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.217,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 329.241,
+          "rgb": [
+            195,
+            78,
+            79
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.407,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 7.07,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 288.381,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 9.164,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.486,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 331.575,
+          "rgb": [
+            178,
+            89,
+            90
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.914,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 347.138,
+          "rgb": [
+            205,
+            72,
+            72
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 11.62,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 335.065,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 6.126,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 566.16,
+          "rgb": [
+            184,
+            85,
+            86
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 43.02,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 289.416,
+          "rgb": [
+            211,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 17.088,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 338.127,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.654,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 330.289,
+          "rgb": [
+            208,
+            71,
+            71
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.292,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 339.771,
+          "rgb": [
+            192,
+            79,
+            80
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.422,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 285.628,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.162,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 572.901,
+          "rgb": [
+            175,
+            89,
+            90
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 102.743,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 358.097,
+          "rgb": [
+            187,
+            83,
+            84
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.486,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 354.724,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 7.356,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 517.707,
+          "rgb": [
+            182,
+            86,
+            87
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 72.937,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 329.841,
+          "rgb": [
+            187,
+            83,
+            84
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 30.357,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 294.022,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 12.404,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 329.195,
+          "rgb": [
+            201,
+            73,
+            74
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.072,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.364,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 293.799,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 13.175,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 8.952,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 332.214,
+          "rgb": [
+            185,
+            85,
+            85
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 13.276,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 11.755,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 577.524,
+          "rgb": [
+            188,
+            82,
+            82
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 31.152,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 13.143,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 335.213,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 13.557,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 11.673,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 332.433,
+          "rgb": [
+            170,
+            95,
+            96
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 61.406,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 554.126,
+          "rgb": [
+            181,
+            86,
+            87
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.702,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 285.062,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 27.285,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 358.639,
+          "rgb": [
+            191,
+            80,
+            81
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 35.461,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 329.603,
+          "rgb": [
+            201,
+            75,
+            75
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.221,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 345.698,
+          "rgb": [
+            191,
+            81,
+            81
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 17.372,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 570.985,
+          "rgb": [
+            193,
+            79,
+            80
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 73.313,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 282.302,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 14.745,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 333.491,
+          "rgb": [
+            199,
+            76,
+            76
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 11.682,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 333.718,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 11.932,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 280.748,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 13.036,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 550.306,
+          "rgb": [
+            182,
+            85,
+            86
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 34.909,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 347.924,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.07,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 330.881,
+          "rgb": [
+            195,
+            78,
+            79
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 29.782,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 332.532,
+          "rgb": [
+            195,
+            79,
+            79
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.135,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 345.493,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 61.615,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 516.49,
+          "rgb": [
+            180,
+            87,
+            88
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 78.688,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 334.471,
+          "rgb": [
+            207,
+            71,
+            71
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 30.982,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 327.079,
+          "rgb": [
+            187,
+            83,
+            84
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.234,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 283.774,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.133,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 339.708,
+          "rgb": [
+            172,
+            92,
+            93
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.922,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 523.06,
+          "rgb": [
+            185,
+            84,
+            85
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 79.153,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 324.212,
+          "rgb": [
+            206,
+            71,
+            72
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.571,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 285.984,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 20.048,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 346.448,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 6.74,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 337.71,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.397,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.11,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 325.214,
+          "rgb": [
+            199,
+            76,
+            76
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.676,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.748,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 522.712,
+          "rgb": [
+            179,
+            88,
+            89
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 67.056,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 13.292,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 282.424,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.041,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.127,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 393.866,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 7.541,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.096,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 288.259,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 11.537,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 335.346,
+          "rgb": [
+            200,
+            75,
+            76
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.472,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 327.547,
+          "rgb": [
+            189,
+            83,
+            83
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 30.971,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 340.82,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 5.729,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 578.688,
+          "rgb": [
+            196,
+            78,
+            79
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 18.627,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 292.833,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 8.146,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 5.078,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 563.822,
+          "rgb": [
+            187,
+            82,
+            83
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 42.606,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 24.622,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 341.082,
+          "rgb": [
+            187,
+            83,
+            84
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 6.417,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.694,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 346.229,
+          "rgb": [
+            195,
+            78,
+            79
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.779,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.312,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 381.139,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.701,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.542,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 345.26,
+          "rgb": [
+            198,
+            77,
+            77
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 31.346,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 334.05,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 66.469,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 552.453,
+          "rgb": [
+            179,
+            87,
+            88
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 61.097,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 281.146,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.916,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 321.376,
+          "rgb": [
+            185,
+            83,
+            84
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.106,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 286.956,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 14.536,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 581.943,
+          "rgb": [
+            187,
+            83,
+            84
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 72.939,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 334.836,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 6.41,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 335.308,
+          "rgb": [
+            184,
+            85,
+            86
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 13.21,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 334.546,
+          "rgb": [
+            190,
+            82,
+            83
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 13.556,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 339.654,
+          "rgb": [
+            196,
+            78,
+            79
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.415,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 5.961,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 656.501,
+          "rgb": [
+            179,
+            88,
+            88
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 43.065,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 24.584,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 347.582,
+          "rgb": [
+            195,
+            79,
+            79
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.408,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.553,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 286.403,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.855,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 11.77,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 335.788,
+          "rgb": [
+            179,
+            88,
+            89
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.159,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.596,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 337.145,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 11.876,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 552.712,
+          "rgb": [
+            187,
+            83,
+            84
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 54.618,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 327.839,
+          "rgb": [
+            203,
+            73,
+            73
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.343,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 281.702,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 16.086,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 329.951,
+          "rgb": [
+            211,
+            68,
+            68
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.726,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 334.093,
+          "rgb": [
+            196,
+            78,
+            79
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.29,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 328.619,
+          "rgb": [
+            183,
+            85,
+            86
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.529,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 569.907,
+          "rgb": [
+            175,
+            90,
+            91
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 77.755,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 341.876,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.66,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 280.681,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.46,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 333.714,
+          "rgb": [
+            192,
+            79,
+            80
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 29.649,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 331.753,
+          "rgb": [
+            201,
+            73,
+            74
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.431,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 345.657,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 11.593,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 578.881,
+          "rgb": [
+            176,
+            89,
+            90
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 31.052,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 5,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 278.86,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 13.077,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 328.334,
+          "rgb": [
+            192,
+            79,
+            80
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 30.77,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 545.722,
+          "rgb": [
+            186,
+            84,
+            85
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 36.525,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 335.237,
+          "rgb": [
+            198,
+            77,
+            77
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.038,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 339.354,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 12.059,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 292.965,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 12.72,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 280.373,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 17.333,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 339.558,
+          "rgb": [
+            194,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 17.923,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 566.104,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 72.278,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 344.96,
+          "rgb": [
+            175,
+            61,
+            61
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.328,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 346.592,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.721,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 286.35,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 9.213,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 5.375,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 583.118,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 24.0,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 19.478,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 330.021,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.105,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 7.344,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 355.102,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.87,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 5.724,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 345.482,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 13.578,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 11.489,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 354.109,
+          "rgb": [
+            177,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 29.487,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 290.147,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 26.059,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 335.885,
+          "rgb": [
+            175,
+            61,
+            61
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.511,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 573.467,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 90.553,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 6,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 345.212,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.121,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 554.011,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 67.0,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 335.953,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.612,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 329.464,
+          "rgb": [
+            201,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 23.463,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 284.991,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.999,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 335.643,
+          "rgb": [
+            177,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 35.937,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 346.274,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 18.603,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 327.494,
+          "rgb": [
+            189,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 11.65,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 287.668,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 14.705,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 582.076,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 36.396,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 347.829,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.328,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 346.695,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.61,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.819,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 330.186,
+          "rgb": [
+            199,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 5.947,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 7.513,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 340.115,
+          "rgb": [
+            193,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.736,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.041,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 576.44,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 25.047,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 23.998,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 283.789,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.501,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.873,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 328.02,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 30.255,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 337.929,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 11.898,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 553.775,
+          "rgb": [
+            173,
+            61,
+            61
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 35.824,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 359.086,
+          "rgb": [
+            192,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.216,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 7,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 284.928,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 10.749,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 337.801,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.498,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 343.886,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.91,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 340.505,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 28.672,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 698.642,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 90.909,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 286.845,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 27.181,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 567.501,
+          "rgb": [
+            204,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 61.158,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.373,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 352.898,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 9.333,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 9.66,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 330.765,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.351,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.7,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 348.862,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.768,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 7.049,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 287.553,
+          "rgb": [
+            213,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.68,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.139,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 335.507,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 11.955,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 579.12,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 48.208,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 331.134,
+          "rgb": [
+            177,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 17.54,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 327.305,
+          "rgb": [
+            191,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 17.219,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 282.222,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 19.534,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 358.671,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 11.991,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 328.83,
+          "rgb": [
+            178,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 31.994,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 589.428,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.552,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 357.827,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.482,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 8,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 308.0,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 13.646,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 338.777,
+          "rgb": [
+            188,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.666,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 5.385,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 534.96,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 79.695,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 35.281,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 330.879,
+          "rgb": [
+            191,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 6.103,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.659,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 281.322,
+          "rgb": [
+            213,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.818,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 3.514,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 338.48,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 17.544,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.807,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 312.153,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.43,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 340.623,
+          "rgb": [
+            183,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.414,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 350.115,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.91,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 346.779,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 36.222,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 523.078,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 72.44,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 287.913,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 14.456,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 321.34,
+          "rgb": [
+            195,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.646,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 336.065,
+          "rgb": [
+            182,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.26,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 341.383,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.426,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 565.242,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 55.103,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 559.835,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.944,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 384.863,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.613,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 331.083,
+          "rgb": [
+            170,
+            61,
+            61
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 29.632,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 349.494,
+          "rgb": [
+            176,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.083,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 9,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 285.505,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 13.685,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 558.791,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 42.43,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 24.226,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 300.298,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 8.524,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 3.504,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 341.267,
+          "rgb": [
+            192,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 10.868,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 4.123,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 338.018,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.197,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.085,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 346.545,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 10.369,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 8.89,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 578.814,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.333,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 332.658,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 27.01,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 339.204,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 20.779,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 341.596,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.941,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 295.487,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 10.693,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 292.942,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 14.043,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 326.66,
+          "rgb": [
+            203,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.428,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 548.88,
+          "rgb": [
+            196,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 55.964,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 336.82,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 11.433,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 343.213,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 17.708,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 565.673,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 57.496,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 331.848,
+          "rgb": [
+            184,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.607,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 343.387,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 30.522,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 291.737,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 26.784,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 10,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 331.581,
+          "rgb": [
+            178,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 61.233,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 332.794,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.539,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.411,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 359.98,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 6.995,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.119,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 333.535,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 9.487,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 9.368,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 287.728,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 8.327,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 5.284,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 580.126,
+          "rgb": [
+            206,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 24.803,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 13.201,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 287.088,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 17.676,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 618.605,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 35.822,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 330.806,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 6.262,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 332.005,
+          "rgb": [
+            183,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 17.609,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 338.197,
+          "rgb": [
+            186,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.7,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 345.609,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.301,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 367.708,
+          "rgb": [
+            185,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 23.622,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 327.081,
+          "rgb": [
+            204,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 30.524,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 283.414,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 14.007,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 569.384,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 42.56,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 368.601,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 67.757,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 333.067,
+          "rgb": [
+            171,
+            61,
+            61
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.224,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 565.181,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 61.17,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 340.72,
+          "rgb": [
+            177,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 29.604,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 11,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 286.372,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 26.691,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 333.249,
+          "rgb": [
+            183,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.223,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.299,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 347.609,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.5,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 7.164,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 333.952,
+          "rgb": [
+            213,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.499,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 5.846,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 533.48,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 79.109,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 19.891,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 294.448,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.112,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 3.706,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 295.429,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 13.779,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 345.443,
+          "rgb": [
+            198,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 30.08,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 516.442,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 60.607,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 340.258,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.999,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 365.218,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 24.42,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 556.129,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 61.051,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 327.209,
+          "rgb": [
+            193,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.299,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 339.549,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.991,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 299.362,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.371,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 346.331,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.654,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 344.836,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.751,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 339.564,
+          "rgb": [
+            208,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.534,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 559.792,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 72.841,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 286.097,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 15.081,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 12,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 381.243,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 6.829,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 349.812,
+          "rgb": [
+            180,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.043,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 565.663,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 39.334,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 326.978,
+          "rgb": [
+            185,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.789,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 294.129,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 16.858,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 346.92,
+          "rgb": [
+            206,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 8.827,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 544.079,
+          "rgb": [
+            203,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 16.051,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 288.919,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 13.984,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 339.59,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 25.046,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 338.768,
+          "rgb": [
+            193,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 28.991,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 388.639,
+          "rgb": [
+            210,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.296,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 341.246,
+          "rgb": [
+            171,
+            61,
+            61
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 20.816,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 334.362,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 32.006,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 360.509,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.615,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 612.207,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 115.979,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 339.655,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 64.381,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 337.506,
+          "rgb": [
+            183,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 8.629,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 5.441,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 596.413,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 19.541,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 21.485,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 289.734,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.266,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 7.052,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 346.516,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 10.687,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 10.801,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 13,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 334.495,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 11.226,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.352,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 334.814,
+          "rgb": [
+            175,
+            61,
+            61
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 11.318,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 292.101,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 18.245,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 572.756,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 91.81,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 377.283,
+          "rgb": [
+            188,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 16.047,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 377.777,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 9.295,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 561.804,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 48.91,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 335.73,
+          "rgb": [
+            189,
+            63,
+            63
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 28.248,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 340.811,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.782,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 294.465,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 12.589,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 335.99,
+          "rgb": [
+            202,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 23.863,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 340.02,
+          "rgb": [
+            170,
+            61,
+            61
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.933,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 581.454,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 67.938,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 344.056,
+          "rgb": [
+            181,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 24.381,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 279.477,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 26.353,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 343.542,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.726,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 347.869,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.418,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 12.9,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 344.795,
+          "rgb": [
+            195,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.335,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.283,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 533.856,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 61.4,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 18.995,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 282.31,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 7.913,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 4.445,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 14,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 351.463,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.407,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.645,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 300.623,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 12.76,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 339.926,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.355,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 583.245,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 19.471,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 332.885,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 30.157,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 332.418,
+          "rgb": [
+            180,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 23.975,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 326.128,
+          "rgb": [
+            198,
+            64,
+            64
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 6.327,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.883,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 346.639,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 13.133,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 14.384,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 310.326,
+          "rgb": [
+            211,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 8.518,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 10.931,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 667.69,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 31.053,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 17.574,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 365.834,
+          "rgb": [
+            209,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 10.452,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.497,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 385.076,
+          "rgb": [
+            181,
+            62,
+            62
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.672,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 386.09,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.464,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 695.513,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 37.916,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 308.171,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 16.332,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 374.92,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 12.513,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 385.483,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 60.421,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 398.467,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 35.841,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "electron",
+      "samples": {
+        "empty": {
+          "ms": 318.837,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 25.631,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "slint",
+      "samples": {
+        "empty": {
+          "ms": 370.947,
+          "rgb": [
+            203,
+            65,
+            65
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 30.332,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 15,
+      "app": "flutter",
+      "samples": {
+        "empty": {
+          "ms": 658.45,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "mount": {
+          "ms": 72.599,
+          "rgb": [
+            66,
+            202,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 392.566,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 387.298,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 388.196,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 388.767,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 394.591,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 386.161,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 377.21,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 382.906,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 386.486,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 395.215,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 388.691,
+          "rgb": [
+            214,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 383.359,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 378.743,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 380.518,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 385.207,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 382.422,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 387.249,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 389.431,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 389.082,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 388.581,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 388.702,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 393.568,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 384.619,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 383.853,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 382.46,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 382.499,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 389.489,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 386.898,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 388.142,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 394.432,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 382.221,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 389.185,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 392.296,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 387.917,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 394.558,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 389.079,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 380.7,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 379.418,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 389.061,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "block": 16,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 388.779,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    }
+  ],
+  "coalesced": [
+    {
+      "index": 254,
+      "block": 13,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 336.877,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.905,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 2,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "index": 244,
+      "block": 12,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 350.238,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "text": {
+          "ms": 6.633,
+          "rgb": [
+            215,
+            158,
+            66
+          ],
+          "frames": 2,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "index": 64,
+      "block": 3,
+      "app": "gpui",
+      "samples": {
+        "empty": {
+          "ms": 356.748,
+          "rgb": [
+            202,
+            73,
+            74
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 6.734,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 2,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 6.415,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "index": 181,
+      "block": 9,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 346.358,
+          "rgb": [
+            215,
+            66,
+            66
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "photo": {
+          "ms": 6.263,
+          "rgb": [
+            88,
+            215,
+            66
+          ],
+          "frames": 2,
+          "raises": 0
+        }
+      }
+    },
+    {
+      "index": 74,
+      "block": 4,
+      "app": "minion",
+      "samples": {
+        "empty": {
+          "ms": 363.67,
+          "rgb": [
+            171,
+            95,
+            96
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "zero": {
+          "ms": 12.416,
+          "rgb": [
+            66,
+            110,
+            215
+          ],
+          "frames": 1,
+          "raises": 0
+        },
+        "counter": {
+          "ms": 7.634,
+          "rgb": [
+            113,
+            66,
+            215
+          ],
+          "frames": 2,
+          "raises": 0
+        }
+      }
+    }
+  ]
+}
