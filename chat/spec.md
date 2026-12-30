@@ -24,6 +24,10 @@ node scripts/chat/server.mjs D:/bench/chat     # http://127.0.0.1:8787
 | `avatars`, `photos`, `album`, `links`, `stickers`, `voice`, `video` | Media | `http://127.0.0.1:8787/<path>` |
 | `ws://127.0.0.1:8787/stream` | New messages for chat 1 | WebSocket, opened at launch |
 
+The generator makes simple test videos. `scripts/chat/bunny.mjs` replaces all of them with parts
+of Big Buck Bunny under the same names, sizes and lengths. Its first lines say where to get the
+film. Both kinds work for writing an app. Results are measured with the film.
+
 `stream.json`, `expected.json` and `manifest.json` are for the server and the driver.
 Never package them. On Android the driver runs `adb reverse tcp:8787 tcp:8787`, so the
 address is the same. Allow cleartext HTTP to 127.0.0.1 there.
@@ -49,7 +53,7 @@ Chats with a fixed purpose:
 | Chat | Content |
 | --- | --- |
 | 1 Everything | Group, 5,000 messages of every kind, last one "This is the last message." |
-| 2 Video club | 12 short videos (720p60, 10 s) between texts, last message is the film (1080p60, 60 s) |
+| 2 Video club | 12 different short videos (720p60, 10 s) between texts, last message is the film (1080p60, 60 s) |
 | 3 Photo album | 20 photos of 4032 × 3024 |
 | 4 Voice notes | 40 voice messages between texts |
 | 5–500 | 40 text messages each |

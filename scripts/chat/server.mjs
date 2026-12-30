@@ -23,6 +23,7 @@ const TYPES = {
     '.mp4': 'video/mp4',
     '.m4a': 'audio/mp4',
     '.json': 'application/json',
+    '.txt': 'text/plain; charset=utf-8',
 };
 
 const nextTurn = () => new Promise((resolve) => setImmediate(resolve));
@@ -56,7 +57,7 @@ const encodeFrame = (opcode, content) => {
 };
 
 export const startServer = (folder, port) => {
-    const files = JSON.parse(readFileSync(path.join(folder, 'manifest.json'), 'utf8'));
+    const { files } = JSON.parse(readFileSync(path.join(folder, 'manifest.json'), 'utf8'));
     const stream = JSON.parse(readFileSync(path.join(folder, 'stream.json'), 'utf8'));
     const sockets = new Set();
     let log = [];

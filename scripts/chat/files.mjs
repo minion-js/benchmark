@@ -22,7 +22,8 @@ export const runFfmpeg = async (options, frames = []) => {
     if (code) throw new Error(`ffmpeg ended with code ${code}`);
 };
 
-export const writeManifest = (folder) => {
+// videos: 'generated' or 'big-buck-bunny'
+export const writeManifest = (folder, videos) => {
     const names = readdirSync(folder, { recursive: true, withFileTypes: true })
         .filter((entry) => entry.isFile() && entry.name !== 'manifest.json')
         .map((entry) =>
@@ -42,5 +43,8 @@ export const writeManifest = (folder) => {
             ];
         }),
     );
-    writeFileSync(path.join(folder, 'manifest.json'), `${JSON.stringify(files, null, 1)}\n`);
+    writeFileSync(
+        path.join(folder, 'manifest.json'),
+        `${JSON.stringify({ videos, files }, null, 1)}\n`,
+    );
 };

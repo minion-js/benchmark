@@ -51,7 +51,8 @@ only appear in the details, like today.
 
 ## A run
 
-1. Start the server and compare `manifest.json` with the published one. Run `scripts/chat/check.mjs`.
+1. Start the server and compare `manifest.json` with the published one. Its `videos` must say
+   `big-buck-bunny`. Run `scripts/chat/check.mjs`.
 2. Run the DXGI calibration (W) or read the thermal status (A). Stop if either is off.
 3. Go through the check points of every version once and compare the screenshots. Nothing is
    measured before they match.
@@ -110,7 +111,9 @@ Report the median with the smallest and largest value. For keys and frames, also
 - **Real use differs.** The server is on the same PC. It polls for exact delays, so it can keep one
   processor busy while it sends. That can change the clock speed for the app. It is not part of the
   app's CPU time, and its own is saved. A version that loads more keeps it busy for longer. One PC and one phone do not stand for others.
-- **Generated video is easy to decode.** Test clips have flat colours. Published numbers use the
-  Big Buck Bunny minute for the film, prepared by `scripts/chat/bunny.mjs`.
+- **Generated video is easy to decode.** Its flat colours are only good for trying things out.
+  Numbers count only with the parts of Big Buck Bunny from `scripts/chat/bunny.mjs`, for the film
+  and the 12 short videos. The manifest says which kind a folder holds. The short videos are the
+  parts with the most motion, so they are harder to decode than an average minute.
 - **Different ffmpeg, different bytes.** Text data is the same everywhere. Media is the same only
   with the same ffmpeg version, so the measured files are published with a release.

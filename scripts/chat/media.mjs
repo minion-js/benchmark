@@ -19,6 +19,8 @@ const CODE_BITS = 12;
 const STICKER_SIZE = 320;
 const STICKER_FRAMES = 24;
 const SAMPLE_RATE = 48_000;
+// each keeps about two threads busy
+const ENCODERS = 5;
 // with a rate limit x264 is only repeatable on one thread
 const X264 = '-c:v libx264 -preset medium -threads 1 -pix_fmt yuv420p -g 60 -bf 2'.split(' ');
 const MP4 =
@@ -186,8 +188,9 @@ const codeFilter = (width, height) => {
         .join(',');
 };
 
-export const encodeVideo = async ({ input, output, width, height, seconds, bitrate, filter }) => {
+const encodeVideo = async ({ input, output, width, height, seconds, bitrate, filter }) => {
     await runFfmpeg([
+        ...'-filter_threads 1 -threads 1'.split(' '),
         ...input,
         '-t',
         `${seconds}`,
@@ -205,19 +208,31 @@ export const encodeVideo = async ({ input, output, width, height, seconds, bitra
     ]);
 };
 
-const createClip = async (folder, index) => {
-    await encodeVideo({
-        input: [
-            ...'-f lavfi -i testsrc2=s=1280x720:r=60'.split(' '),
-            ...`-f lavfi -i sine=f=${220 + index * 30}:r=48000`.split(' '),
-        ],
-        output: path.join(folder, fileName('video', index, 'mp4')),
-        width: 1280,
-        height: 720,
-        seconds: 10,
-        bitrate: '5M',
-        filter: `hue=h=${index * 30}`,
-    });
+// sources: one { input, filter } per clip, then one for the film
+export const encodeVideos = async (folder, sources) => {
+    const jobs = sources.map((source, index) =>
+        index < CLIP_COUNT
+            ? {
+                  ...source,
+                  output: path.join(folder, fileName('video', index, 'mp4')),
+                  width: 1280,
+                  height: 720,
+                  seconds: 10,
+                  bitrate: '5M',
+              }
+            : {
+                  ...source,
+                  output: path.join(folder, 'video/film.mp4'),
+                  width: 1920,
+                  height: 1080,
+                  seconds: 60,
+                  bitrate: '12M',
+              },
+    );
+    const work = async () => {
+        while (jobs.length) await encodeVideo(jobs.pop());
+    };
+    await Promise.all(Array.from({ length: ENCODERS }, work));
 };
 
 const createSticker = async (folder, index) => {
@@ -301,19 +316,19 @@ export const createMedia = async (folder, voices) => {
         );
     }
 
-    const clips = Array.from({ length: CLIP_COUNT }, (_, index) => createClip(folder, index));
-    const film = encodeVideo({
+    const clips = Array.from({ length: CLIP_COUNT }, (_, index) => ({
+        input: [
+            ...'-f lavfi -i testsrc2=s=1280x720:r=60'.split(' '),
+            ...`-f lavfi -i sine=f=${220 + index * 30}:r=48000`.split(' '),
+        ],
+        filter: `hue=h=${index * 30}`,
+    }));
+    const film = {
         input: [
             ...'-f lavfi -i testsrc2=s=1920x1080:r=60'.split(' '),
             ...'-f lavfi -i sine=f=330:r=48000'.split(' '),
         ],
-        output: path.join(folder, 'video/film.mp4'),
-        width: 1920,
-        height: 1080,
-        seconds: 60,
-        bitrate: '12M',
         filter: 'null',
-    });
-
-    await Promise.all([...clips, film]);
+    };
+    await encodeVideos(folder, [...clips, film]);
 };

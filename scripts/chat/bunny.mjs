@@ -1,20 +1,38 @@
-// Replaces the generated film with one minute of Big Buck Bunny. It downloads nothing.
+// Replaces the generated videos with parts of Big Buck Bunny. It downloads nothing.
 // Usage: node scripts/chat/bunny.mjs <mp4> <torrent> [folder]
 //
-// Big Buck Bunny, (c) 2008 Blender Foundation, www.bigbuckbunny.org, CC BY 3.0. 60 fps version of 2013.
+// Big Buck Bunny Copyright (C) 2008 Blender Foundation | www.bigbuckbunny.org
+// 60 fps version Copyright (C) 2013 Janus B. Kristensen | bbb3d.renderfarming.net
+// Both CC BY 3.0. Changed here: cut, scaled, encoded again, number cells added.
+//
 // mp4:     https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_60fps_normal.mp4.zip
-//          (355,019,001 bytes, extract it first)
+//          (extract it first)
 // torrent: http://distribution.bbb3d.renderfarming.net/video/mp4/bbb_sunflower_1080p_60fps_normal.mp4.torrent
 import { createHash } from 'node:crypto';
-import { createReadStream, readFileSync, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { constants, setPriority } from 'node:os';
 import path from 'node:path';
 
 import { writeManifest } from './files.mjs';
-import { encodeVideo } from './media.mjs';
+import { encodeVideos } from './media.mjs';
 
 const MOVIE_BYTES = 355_856_562;
-const START_SECONDS = 60;
+const FILM_START = 60;
+// parts with the most motion, away from the minute of the film, the titles and the credits
+const CLIP_STARTS = [183, 213, 248, 274, 317, 329, 343, 355, 407, 419, 431, 468];
 const HASH_BYTES = 20;
+const CREDITS = `The videos and their posters in this folder are parts of:
+
+Big Buck Bunny Copyright (C) 2008 Blender Foundation | www.bigbuckbunny.org
+60 fps version Copyright (C) 2013 Janus B. Kristensen | bbb3d.renderfarming.net
+
+Both are licensed under Creative Commons Attribution 3.0:
+https://creativecommons.org/licenses/by/3.0/
+
+Changes: cut into parts, scaled, encoded again, a row of black and white number
+cells added to every frame. The posters are the first frames of the videos.
+The authors of the film do not endorse this benchmark.
+`;
 
 const [movie, torrent, folder = 'chat/data'] = process.argv.slice(2);
 
@@ -47,13 +65,14 @@ const verifyMovie = async () => {
 };
 
 console.log(`SHA-256 ${await verifyMovie()}`);
-await encodeVideo({
-    input: ['-ss', `${START_SECONDS}`, '-i', movie],
-    output: path.join(folder, 'video/film.mp4'),
-    width: 1920,
-    height: 1080,
-    seconds: 60,
-    bitrate: '12M',
-    filter: 'scale=1920:1080',
-});
-writeManifest(folder);
+// ffmpeg inherits it
+setPriority(constants.priority.PRIORITY_LOW);
+await encodeVideos(folder, [
+    ...CLIP_STARTS.map((start) => ({
+        input: ['-ss', `${start}`, '-i', movie],
+        filter: 'scale=1280:720',
+    })),
+    { input: ['-ss', `${FILM_START}`, '-i', movie], filter: 'scale=1920:1080' },
+]);
+writeFileSync(path.join(folder, 'video/CREDITS.txt'), CREDITS);
+writeManifest(folder, 'big-buck-bunny');

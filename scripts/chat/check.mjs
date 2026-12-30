@@ -25,7 +25,7 @@ const checkData = () => {
     assert.equal(JSON.stringify(stream), read('stream.json').toString());
     assert.equal(JSON.stringify(expected), read('expected.json').toString());
 
-    const files = JSON.parse(read('manifest.json'));
+    const { videos, files } = JSON.parse(read('manifest.json'));
 
     for (const [id, messages] of conversations) {
         assert.equal(JSON.stringify(messages), read(`messages/${id}.json`).toString());
@@ -44,7 +44,8 @@ const checkData = () => {
         }
     }
 
-    passed('data matches a fresh run, every file it names exists');
+    assert.equal(Boolean(files['video/CREDITS.txt']), videos === 'big-buck-bunny');
+    passed(`data matches a fresh run, every file it names exists, videos: ${videos}`);
 
     if (!secondFolder) return;
 
@@ -90,7 +91,14 @@ const checkCodes = () => {
         assert.equal(readCode('video/film.mp4', frame, 1920, 1080), frame);
     }
 
-    assert.equal(readCode('video/007.mp4', 599, 1280, 720), 599);
+    for (let clip = 1; clip <= 12; clip++) {
+        const name = `video/${String(clip).padStart(3, '0')}`;
+
+        assert.equal(readCode(`${name}.mp4`, 599, 1280, 720), 599);
+        assert.equal(readCode(`${name}.jpg`, 0, 1280, 720), 0);
+    }
+
+    assert.equal(readCode('video/film.jpg', 0, 1920, 1080), 0);
     assert.equal(readCode('photos/400.jpg', 0, 1280, 960), 400);
     assert.equal(readCode('album/020.jpg', 0, 4032, 3024), 20);
     passed('frame and photo numbers are readable from the pixels');
