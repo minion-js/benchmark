@@ -63,7 +63,7 @@ export const MessageList = ({
     const [unseenCount, setUnseenCount] = useState(0);
     const [retainedId, setRetainedId] = useState<number>();
     const [videoPositions] = useState(() => new Map<number, number>());
-    const { playingId, handleMove, handleWheel, expand, collapse } = useVisibleVideo(area, mounted);
+    const { playingId, handleMove, expand, collapse } = useVisibleVideo(area, mounted);
     const isAtEnd = useRef(true);
     const appendedAt = useRef(-Infinity);
     const offset = useRef(0);
@@ -209,7 +209,6 @@ export const MessageList = ({
     return (
         <Anchor
             anchor={area}
-            onWheel={handleWheel}
             pointerEvents={covered ? 'none' : 'auto'}
             style={{ flex: 1, overflow: 'hidden', backgroundColor: colors.canvas }}
         >

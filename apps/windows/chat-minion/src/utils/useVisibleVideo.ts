@@ -18,7 +18,7 @@ export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, Mounted
     const [playingId, setPlayingId] = useState<number>();
     const isCovered = useContext(CoveredContext);
     const expandedId = useRef<number>(undefined);
-    // the video that came back from full screen plays on until the reader scrolls
+    // the video that came back from full screen plays on until it is out of view
     const keptId = useRef<number>(undefined);
     const canPlay = useRef(true);
     const restTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -37,6 +37,8 @@ export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, Mounted
 
             return;
         }
+
+        keptId.current = undefined;
 
         const center = areaRect.y + areaRect.height / 2;
         let nearest: { id: number; distance: number } | undefined;
@@ -69,7 +71,11 @@ export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, Mounted
         setPlayingId((id) => {
             const rect = id === undefined ? null : mounted.get(id)?.anchor.measureInWindow();
 
-            return rect && isVisible(rect, area.measureInWindow()!) ? id : undefined;
+            if (rect && isVisible(rect, area.measureInWindow()!)) return id;
+
+            keptId.current = undefined;
+
+            return undefined;
         });
     }, [area, mounted, restart]);
 
@@ -102,9 +108,5 @@ export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, Mounted
         restart();
     }, [restart]);
 
-    const handleWheel = useCallback(() => {
-        keptId.current = undefined;
-    }, []);
-
-    return { playingId, handleMove, handleWheel, expand, collapse };
+    return { playingId, handleMove, expand, collapse };
 };

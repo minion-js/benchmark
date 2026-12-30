@@ -45,7 +45,6 @@ const ChatRow = memo(({ chat, selected, unread, onOpen }: ChatRowProps) => {
                     flex: 1,
                     height: ROW_HEIGHT,
                     justifyContent: 'center',
-                    gap: 4,
                     paddingRight: 12,
                     borderBottomWidth: 1,
                     borderColor: colors.line,

@@ -12,11 +12,21 @@ const MAX_LEAD = 20;
 
 export type SearchResult = { message: Message; text: string };
 
+// starts at a word, at most MAX_LEAD characters before the first match
+const getExcerpt = (text: string, query: string) => {
+    const match = text.toLowerCase().indexOf(query);
+    const lead = match - MAX_LEAD;
+
+    if (lead <= 0) return text;
+
+    const wordOffset = text.slice(lead - 1, match + 1).search(/\s\S/);
+
+    return `…${text.slice(wordOffset === -1 ? match : lead + wordOffset)}`;
+};
+
 const Excerpt = ({ text, query }: { text: string; query: string }) => {
     const { colors } = useTheme();
-    const excerpt = text
-        .slice(Math.max(0, text.toLowerCase().indexOf(query) - MAX_LEAD))
-        .replaceAll('\n', ' ');
+    const excerpt = getExcerpt(text, query).replaceAll('\n', ' ');
     const lowerCased = excerpt.toLowerCase();
     const parts: ReactNode[] = [];
     let end = 0;
