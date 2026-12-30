@@ -1,0 +1,23 @@
+import { Palette } from "std-widgets.slint";
+
+export enum ThemeChoice { system, light, dark }
+
+export global Theme {
+    in-out property <ThemeChoice> choice: light;
+    out property <bool> dark: choice == ThemeChoice.dark || (choice == ThemeChoice.system && Palette.color-scheme == ColorScheme.dark);
+
+    out property <color> background: dark ? #15171a : #ffffff;
+    out property <color> canvas: dark ? #0d0f11 : #eef1f4;
+    out property <color> text: dark ? #f1f3f5 : #16181b;
+    out property <color> muted: dark ? #98a1ab : #69717a;
+    out property <color> line: dark ? #292d32 : #dde1e6;
+    out property <color> hover: dark ? #1e2125 : #f1f3f6;
+    out property <color> selected: dark ? #1d3357 : #dce9ff;
+    out property <color> accent: dark ? #4c8dff : #1f6feb;
+    out property <color> on-accent: #ffffff;
+    out property <color> incoming: dark ? #22262b : #ffffff;
+    out property <color> outgoing: dark ? #1c4480 : #cfe3ff;
+    out property <color> inset: dark ? #ffffff.with-alpha(8%) : #16181b.with-alpha(6%);
+    out property <color> placeholder: dark ? #2c3137 : #d5dae0;
+    out property <color> match: dark ? #7a5f00 : #ffe066;
+}

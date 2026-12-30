@@ -1,0 +1,223 @@
+import { Theme } from "theme.slint";
+import { Label } from "text.slint";
+import { Mover, Place } from "media.slint";
+
+component ControlButton inherits TouchArea {
+    in property <image> icon;
+
+    width: 40px;
+    height: 40px;
+
+    Image {
+        width: 20px;
+        height: 20px;
+        source: root.icon;
+        colorize: #ffffff;
+    }
+}
+
+component Slider inherits TouchArea {
+    in property <float> value;
+
+    callback changed-to(value: float);
+
+    height: 40px;
+
+    function report() {
+        root.changed-to(clamp(self.mouse-x / self.width, 0, 1));
+    }
+
+    pointer-event(event) => {
+        if event.kind == PointerEventKind.down {
+            root.report();
+        }
+    }
+    moved => { root.report(); }
+
+    Rectangle {
+        height: 4px;
+        border-radius: 2px;
+        clip: true;
+        background: #ffffff.with-alpha(30%);
+
+        Rectangle {
+            x: 0;
+            width: parent.width * root.value;
+            background: Theme.accent;
+        }
+    }
+}
+
+export component VideoStage inherits Rectangle {
+    in property <Place> source;
+    in property <float> ratio;
+    in property <image> frame;
+    in property <float> position;
+    in property <float> duration;
+    in property <string> position-text;
+    in property <string> duration-text;
+    in property <bool> paused;
+    in property <bool> muted;
+    in property <float> volume;
+
+    callback toggle-play();
+    callback skip(seconds: float);
+    callback seek(position: float);
+    callback set-volume(volume: float);
+    callback toggle-mute();
+    callback leaving();
+    callback closed();
+
+    property <float> progress: 0;
+    property <bool> closing;
+    property <bool> controls-visible;
+
+    background: #000000;
+
+    init => {
+        keys.focus();
+        root.progress = 1;
+    }
+
+    animate progress {
+        duration: 250ms;
+        easing: root.closing ? cubic-bezier(1, 0, 0.8, 1) : cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    function close() {
+        if !root.closing {
+            root.leaving();
+            root.controls-visible = false;
+            root.closing = true;
+            root.progress = 0;
+        }
+    }
+
+    Timer {
+        interval: 250ms;
+        running: root.closing;
+        triggered => { root.closed(); }
+    }
+
+    hide-timer := Timer {
+        interval: 2s;
+        running: false;
+        triggered => {
+            self.running = false;
+            root.controls-visible = false;
+        }
+    }
+
+    function show-controls() {
+        if !root.closing {
+            root.controls-visible = true;
+            hide-timer.restart();
+        }
+    }
+
+    mover := Mover {
+        from: root.source;
+        to-width: root.width;
+        to-height: root.height;
+        ratio: root.ratio;
+        progress: root.progress;
+    }
+
+    Image {
+        x: mover.place.x;
+        y: mover.place.y;
+        width: mover.place.width;
+        height: mover.place.height;
+        source: root.frame;
+        image-fit: fill;
+    }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.close();
+            } else if event.text == Key.Space {
+                root.toggle-play();
+            } else if event.text == Key.RightArrow {
+                root.skip(10);
+            } else if event.text == Key.LeftArrow {
+                root.skip(-10);
+            } else if event.text == Key.UpArrow {
+                root.set-volume(min(1, root.volume + 0.1));
+            } else if event.text == Key.DownArrow {
+                root.set-volume(max(0, root.volume - 0.1));
+            } else if event.text == "m" || event.text == "M" {
+                root.toggle-mute();
+            }
+            accept
+        }
+    }
+
+    TouchArea {
+        mouse-cursor: root.controls-visible ? default : none;
+        moved => { root.show-controls(); }
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down || event.kind == PointerEventKind.move {
+                root.show-controls();
+            }
+        }
+    }
+
+    if root.controls-visible: Rectangle {
+        y: parent.height - 72px;
+        height: 72px;
+        background: #000000.with-alpha(60%);
+
+        TouchArea {
+            pointer-event => { root.show-controls(); }
+        }
+
+        HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            spacing: 12px;
+            cross-axis-alignment: center;
+
+            ControlButton {
+                icon: root.paused ? @image-url("icons/play.svg") : @image-url("icons/pause.svg");
+                clicked => { root.toggle-play(); }
+            }
+
+            Label {
+                color: #ffffff;
+                font-size: 14px;
+                line-height: 20px;
+                text: root.position-text;
+            }
+
+            Slider {
+                horizontal-stretch: 1;
+                value: root.position / root.duration;
+                changed-to(value) => { root.seek(value * root.duration); }
+            }
+
+            Label {
+                color: #ffffff;
+                font-size: 14px;
+                line-height: 20px;
+                text: root.duration-text;
+            }
+
+            ControlButton {
+                icon: root.muted ? @image-url("icons/muted.svg") : @image-url("icons/sound.svg");
+                clicked => { root.toggle-mute(); }
+            }
+
+            Slider {
+                width: 96px;
+                value: root.muted ? 0 : root.volume;
+                changed-to(value) => { root.set-volume(value); }
+            }
+
+            ControlButton {
+                icon: @image-url("icons/exit.svg");
+                clicked => { root.close(); }
+            }
+        }
+    }
+}

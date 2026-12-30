@@ -1,0 +1,191 @@
+import { Theme } from "../theme.slint";
+import { Author, Body, Name, Small } from "../text.slint";
+import { Picture } from "../parts.slint";
+import { Media } from "../media.slint";
+import { Card, Quote } from "message-item.slint";
+
+export component QuoteBox inherits Rectangle {
+    in property <Quote> quote;
+
+    callback clicked <=> touch.clicked;
+
+    height: 44px;
+    border-radius: 6px;
+    clip: true;
+    background: Theme.inset;
+
+    touch := TouchArea { }
+
+    Rectangle {
+        x: 0;
+        width: 3px;
+        background: Theme.accent;
+    }
+
+    author := Author {
+        x: 11px;
+        y: 3px;
+        width: parent.width - 19px;
+        height: 18px;
+        text: root.quote.name;
+    }
+
+    line := Body {
+        x: 11px;
+        y: 21px;
+        width: parent.width - 19px;
+        height: 20px;
+        overflow: elide;
+        text: root.quote.text;
+    }
+}
+
+export component LinkCard inherits Rectangle {
+    in property <Card> card;
+
+    height: 88px;
+    border-radius: 8px;
+    background: Theme.inset;
+
+    Picture {
+        x: 8px;
+        width: 72px;
+        height: 72px;
+        radius: 6px;
+        source: root.card.image;
+    }
+
+    Name {
+        x: 88px;
+        y: 17px;
+        width: parent.width - 96px;
+        height: 20px;
+        text: root.card.title;
+    }
+
+    Body {
+        x: 88px;
+        y: 37px;
+        width: parent.width - 96px;
+        height: 20px;
+        color: Theme.muted;
+        overflow: elide;
+        text: root.card.description;
+    }
+
+    Small {
+        x: 88px;
+        y: 57px;
+        width: parent.width - 96px;
+        height: 14px;
+        overflow: elide;
+        text: root.card.site;
+    }
+}
+
+component Pill inherits Rectangle {
+    in property <string> text;
+    in property <bool> muted;
+
+    width: label.preferred-width + 16px + (root.muted ? 18px : 0px);
+    height: 20px;
+    border-radius: 10px;
+    background: #000000.with-alpha(50%);
+
+    label := Small {
+        x: 8px;
+        text: root.text;
+        color: #ffffff;
+    }
+
+    if root.muted: Image {
+        x: parent.width - 22px;
+        width: 14px;
+        height: 14px;
+        source: @image-url("../icons/muted.svg");
+        colorize: #ffffff;
+    }
+}
+
+export component MediaBox inherits Picture {
+    in property <string> time;
+    // empty for a photo
+    in property <string> duration;
+
+    radius: 14px;
+
+    if root.duration != "": Pill {
+        x: 8px;
+        y: parent.height - 28px;
+        text: root.duration;
+        muted: true;
+    }
+
+    Pill {
+        x: parent.width - self.width - 8px;
+        y: parent.height - 28px;
+        text: root.time;
+    }
+}
+
+component Wave inherits Rectangle {
+    in property <[length]> levels;
+    in property <color> bar-color;
+
+    for level[i] in root.levels: Rectangle {
+        x: i * 4px;
+        width: 2px;
+        height: level;
+        background: root.bar-color;
+    }
+}
+
+export component VoiceBox inherits Rectangle {
+    in property <int> index;
+    in property <[length]> wave;
+    in property <float> seconds;
+
+    property <bool> active: Media.voice-row == root.index;
+    property <float> share: root.active ? min(1, Media.voice-time / root.seconds) : 0;
+
+    height: 40px;
+
+    Rectangle {
+        x: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 20px;
+        background: Theme.accent;
+
+        Image {
+            width: 20px;
+            height: 20px;
+            source: root.active && Media.voice-running ? @image-url("../icons/pause.svg") : @image-url("../icons/play.svg");
+            colorize: Theme.on-accent;
+        }
+
+        TouchArea {
+            clicked => { Media.toggle-voice(root.index); }
+        }
+    }
+
+    Wave {
+        x: 52px;
+        width: 192px;
+        levels: root.wave;
+        bar-color: Theme.muted;
+    }
+
+    if root.active: Rectangle {
+        x: 52px;
+        width: 192px * root.share;
+        clip: true;
+
+        Wave {
+            x: 0;
+            width: 192px;
+            levels: root.wave;
+            bar-color: Theme.accent;
+        }
+    }
+}

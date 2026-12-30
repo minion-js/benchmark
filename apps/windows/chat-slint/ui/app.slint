@@ -1,0 +1,200 @@
+import { Theme, ThemeChoice } from "theme.slint";
+import { Body } from "text.slint";
+import { ChatItem, ChatList } from "chat-list.slint";
+import { Conversation, OpenChat } from "conversation.slint";
+import { ResultItem, ResultPart } from "search.slint";
+import { Settings } from "settings.slint";
+import { MessageMenu } from "menu.slint";
+import { Media, Place } from "media.slint";
+import { VideoStage } from "video-stage.slint";
+import { PhotoViewer, ViewerPhoto } from "photo-viewer.slint";
+import { MessageItem, MessageKind, Card, Quote } from "messages/message-item.slint";
+
+export { Theme, ThemeChoice, ChatItem, OpenChat, MessageItem, MessageKind, Card, Quote }
+export { ResultItem, ResultPart, Media, Place, ViewerPhoto }
+
+enum SettingsState { closed, open, closing }
+
+export component App inherits Window {
+    in property <[ChatItem]> chats;
+    // id 0 means that no chat is open
+    in property <OpenChat> open-chat;
+    in property <[MessageItem]> messages;
+    in-out property <int> new-count;
+    out property <bool> near-end;
+
+    callback open(id: int);
+    callback send(text: string);
+
+    // changes with every opened chat, so that its view starts anew
+    in property <[int]> conversations;
+    in-out property <int> end-request;
+
+    in property <[ResultItem]> results;
+    in property <int> result-count;
+    in property <string> typing;
+
+    callback search(query: string);
+    callback play-video(row: int);
+    callback copy(row: int);
+
+    // the row that the menu belongs to, -1 for none
+    property <int> menu-row: -1;
+    property <length> menu-x;
+    property <length> menu-y;
+    property <SettingsState> settings: closed;
+
+    in-out property <bool> video-open;
+    in property <Place> video-place;
+    in property <float> video-ratio;
+    in property <float> video-position;
+    in property <float> video-duration;
+    in property <string> video-position-text;
+    in property <string> video-duration-text;
+    in property <bool> video-paused;
+    in property <bool> video-muted;
+    in property <float> video-volume;
+
+    // number of the player, frame and position from the decoder
+    callback video-frame(number: int, frame: image, position: float);
+    callback voice-ended(number: int);
+    callback video-toggle();
+    callback video-skip(seconds: float);
+    callback video-seek(position: float);
+    callback video-set-volume(volume: float);
+    callback video-toggle-mute();
+    callback video-leaving();
+    callback video-closed();
+
+    in-out property <bool> photo-open;
+    in property <Place> photo-source;
+    in property <[ViewerPhoto]> photos;
+    in property <int> photo-index;
+    in property <int> photo-count;
+
+    callback photo-show(index: int);
+    callback photo-zoomed();
+    callback photo-leaving();
+
+    public function show-menu(row: int, x: length, y: length) {
+        root.menu-x = x;
+        root.menu-y = y;
+        root.menu-row = row;
+    }
+
+    title: "Chat";
+    preferred-width: 1200px;
+    preferred-height: 800px;
+    min-width: 720px;
+    min-height: 480px;
+    background: Theme.background;
+    default-font-family: "Segoe UI";
+    default-font-size: 14px;
+
+    ChatList {
+        x: 0;
+        width: 320px;
+        height: 100%;
+        chats: root.chats;
+        open-id: root.open-chat.id;
+        open(id) => {
+            root.open(id);
+            if root.settings == SettingsState.open {
+                root.settings = SettingsState.closing;
+            }
+        }
+        settings => {
+            root.settings = root.settings == SettingsState.open ? SettingsState.closing : SettingsState.open;
+        }
+    }
+
+    Rectangle {
+        x: 320px;
+        width: parent.width - 320px;
+        background: Theme.canvas;
+
+        if root.open-chat.id == 0: Body {
+            color: Theme.muted;
+            text: "Select a chat";
+        }
+
+        for id in root.conversations: conversation := Conversation {
+            property <int> request: root.end-request;
+            property <bool> is-near-end: self.near-end;
+
+            x: 1px;
+            width: parent.width - 1px;
+            height: 100%;
+            chat: root.open-chat;
+            messages: root.messages;
+            new-count <=> root.new-count;
+            results: root.results;
+            result-count: root.result-count;
+            typing: root.typing;
+            covered: root.settings != SettingsState.closed || root.minimized;
+            video-open: root.video-open;
+            search(query) => { root.search(query); }
+            play-video(row) => { root.play-video(row); }
+            send(text) => { root.send(text); }
+
+            init => {
+                self.show-end();
+                root.near-end = true;
+            }
+            changed request => { self.show-end(); }
+            changed is-near-end => { root.near-end = self.is-near-end; }
+        }
+
+        Rectangle {
+            x: 0;
+            width: 1px;
+            background: Theme.line;
+        }
+
+        if root.settings != SettingsState.closed: Settings {
+            x: 1px;
+            width: parent.width - 1px;
+            closing: root.settings == SettingsState.closing;
+            close => { root.settings = SettingsState.closing; }
+            closed => { root.settings = SettingsState.closed; }
+        }
+    }
+
+    if root.menu-row >= 0: MessageMenu {
+        pointer-x: root.menu-x;
+        pointer-y: root.menu-y;
+        copy => { root.copy(root.menu-row); }
+        closed => { root.menu-row = -1; }
+    }
+
+    if root.photo-open: PhotoViewer {
+        source: root.photo-source;
+        photos: root.photos;
+        index: root.photo-index;
+        count: root.photo-count;
+        show(index) => { root.photo-show(index); }
+        zoomed => { root.photo-zoomed(); }
+        leaving => { root.photo-leaving(); }
+        closed => { root.photo-open = false; }
+    }
+
+    if root.video-open: VideoStage {
+        source: root.video-place;
+        ratio: root.video-ratio;
+        frame: Media.video-frame;
+        position: root.video-position;
+        duration: root.video-duration;
+        position-text: root.video-position-text;
+        duration-text: root.video-duration-text;
+        paused: root.video-paused;
+        muted: root.video-muted;
+        volume: root.video-volume;
+        toggle-play => { root.video-toggle(); }
+        skip(seconds) => { root.video-skip(seconds); }
+        seek(position) => { root.video-seek(position); }
+        set-volume(volume) => { root.video-set-volume(volume); }
+        toggle-mute => { root.video-toggle-mute(); }
+        leaving => { root.video-leaving(); }
+        closed => { root.video-closed(); }
+    }
+}

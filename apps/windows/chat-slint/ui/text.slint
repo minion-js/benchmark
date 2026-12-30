@@ -1,0 +1,47 @@
+import { Theme } from "theme.slint";
+
+// Slint counts line heights in natural lines of the font, 1.33 em for Segoe UI, and rounds heights up
+export component Label inherits Text {
+    in property <length> line-height;
+
+    color: Theme.text;
+    line-height-factor: root.line-height / (root.font-size * 1.3301);
+}
+
+export component Title inherits Label {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    overflow: elide;
+}
+
+export component Name inherits Label {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    overflow: elide;
+}
+
+export component Body inherits Label {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+export component Author inherits Label {
+    color: Theme.accent;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    overflow: elide;
+}
+
+export component Small inherits Label {
+    color: Theme.muted;
+    font-size: 11px;
+    line-height: 14px;
+}
+
+export component LargeEmoji inherits Label {
+    font-size: 40px;
+    line-height: 48px;
+}

@@ -1,0 +1,129 @@
+import { Theme } from "theme.slint";
+import { Small, Title } from "text.slint";
+import { Header, IconButton, Picture } from "parts.slint";
+import { Composer } from "composer.slint";
+import { MessageList } from "message-list.slint";
+import { MessageItem } from "messages/message-item.slint";
+import { ResultItem, SearchField, SearchResults } from "search.slint";
+
+export struct OpenChat {
+    id: int,
+    title: string,
+    avatar: image,
+}
+
+component Typing inherits Rectangle {
+    in property <string> name;
+
+    height: 24px;
+    background: Theme.background;
+
+    label := Small {
+        x: 16px;
+        text: root.name + " is typing";
+    }
+
+    for i in 3: Rectangle {
+        // 0 to 1 and back in 1.2 s, each dot 150 ms after the one before it
+        property <float> turn: mod(animation-tick() / 1ms + 1200 - i * 150, 1200) / 600;
+        property <float> way: self.turn > 1 ? 2 - self.turn : self.turn;
+
+        x: label.x + label.width + 6px + i * 7px;
+        y: (parent.height - self.height) / 2 - 4px * (0.5 - 0.5 * cos(self.way * 180deg));
+        width: 4px;
+        height: 4px;
+        border-radius: 2px;
+        background: Theme.muted;
+    }
+}
+
+export component Conversation inherits Rectangle {
+    in property <OpenChat> chat;
+    in property <[MessageItem]> messages <=> list.messages;
+    in-out property <int> new-count <=> list.new-count;
+    out property <bool> near-end <=> list.near-end;
+
+    in property <[ResultItem]> results;
+    in property <int> result-count;
+    // empty while nobody types
+    in property <string> typing;
+    in property <bool> covered;
+    in property <bool> video-open <=> list.video-open;
+
+    callback send(text: string);
+    callback search(query: string);
+    callback play-video(row: int);
+
+    property <bool> searching;
+
+    public function show-end() { list.show-end(); }
+
+    background: Theme.canvas;
+
+    Header {
+        y: 0;
+
+        if !root.searching: Picture {
+            x: 16px;
+            y: 12px;
+            width: 32px;
+            height: 32px;
+            radius: 16px;
+            source: root.chat.avatar;
+        }
+
+        if !root.searching: Title {
+            x: 60px;
+            y: 17px;
+            width: parent.width - 120px;
+            text: root.chat.title;
+        }
+
+        if !root.searching: IconButton {
+            x: parent.width - 48px;
+            y: 8px;
+            icon: @image-url("icons/search.svg");
+            clicked => {
+                root.search("");
+                root.searching = true;
+            }
+        }
+
+        if root.searching: SearchField {
+            count: root.result-count;
+            edited(query) => { root.search(query); }
+            close => { root.searching = false; }
+        }
+    }
+
+    list := MessageList {
+        y: 56px;
+        width: 100%;
+        height: parent.height - 56px - composer.height - (root.typing != "" ? 24px : 0px);
+        covered: root.covered || root.searching;
+        play-video(row) => { root.play-video(row); }
+    }
+
+    if root.searching: SearchResults {
+        y: list.y;
+        width: 100%;
+        height: list.height;
+        results: root.results;
+        open(row) => {
+            root.searching = false;
+            list.show-message(row);
+        }
+    }
+
+    if root.typing != "": Typing {
+        y: composer.y - 24px;
+        width: 100%;
+        name: root.typing;
+    }
+
+    composer := Composer {
+        y: parent.height - self.height;
+        width: 100%;
+        send(text) => { root.send(text); }
+    }
+}

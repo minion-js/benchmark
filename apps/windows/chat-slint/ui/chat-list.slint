@@ -1,0 +1,110 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Body, Name, Small, Title } from "text.slint";
+import { Badge, Header, IconButton, Picture } from "parts.slint";
+
+export struct ChatItem {
+    id: int,
+    title: string,
+    preview: string,
+    time: string,
+    unread: int,
+    avatar: image,
+}
+
+component ChatRow inherits Rectangle {
+    in property <ChatItem> chat;
+    in property <bool> selected;
+
+    callback clicked <=> touch.clicked;
+
+    height: 72px;
+    background: root.selected ? Theme.selected : touch.has-hover ? Theme.hover : transparent;
+
+    touch := TouchArea { }
+
+    Picture {
+        x: 12px;
+        width: 48px;
+        height: 48px;
+        radius: 24px;
+        source: root.chat.avatar;
+    }
+
+    Name {
+        x: 72px;
+        y: 16px;
+        width: time.x - self.x - 8px;
+        height: 20px;
+        text: root.chat.title;
+    }
+
+    time := Small {
+        x: parent.width - self.width - 12px;
+        y: 19px;
+        text: root.chat.time;
+    }
+
+    Body {
+        x: 72px;
+        y: 36px;
+        width: parent.width - self.x - (root.chat.unread > 0 ? badge.width + 20px : 12px);
+        height: 20px;
+        color: Theme.muted;
+        overflow: elide;
+        text: root.chat.preview;
+    }
+
+    badge := Badge {
+        x: parent.width - self.width - 12px;
+        y: 36px;
+        visible: root.chat.unread > 0;
+        count: root.chat.unread;
+    }
+
+    Rectangle {
+        x: 72px;
+        y: 71px;
+        width: parent.width - 72px;
+        height: 1px;
+        background: Theme.line;
+    }
+}
+
+export component ChatList inherits Rectangle {
+    in property <[ChatItem]> chats;
+    in property <int> open-id;
+
+    callback open(id: int);
+    callback settings();
+
+    background: Theme.background;
+
+    Header {
+        y: 0;
+
+        Title {
+            x: 12px;
+            y: 17px;
+            text: "Chats";
+        }
+
+        IconButton {
+            x: parent.width - self.width - 8px;
+            y: 8px;
+            icon: @image-url("icons/settings.svg");
+            clicked => { root.settings(); }
+        }
+    }
+
+    ListView {
+        y: 56px;
+        height: parent.height - 56px;
+
+        for chat in root.chats: ChatRow {
+            chat: chat;
+            selected: chat.id == root.open-id;
+            clicked => { root.open(chat.id); }
+        }
+    }
+}

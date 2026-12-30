@@ -1,0 +1,181 @@
+import { Media, Mover, Place } from "media.slint";
+
+export struct ViewerPhoto {
+    // position among the photos of the chat, -1 for an empty place
+    index: int,
+    image: image,
+    ratio: float,
+}
+
+export component PhotoViewer inherits Rectangle {
+    in property <Place> source;
+    // the current photo and its neighbours, each stays in its place while it is one of them
+    in property <[ViewerPhoto]> photos;
+    in property <int> index;
+    in property <int> count;
+
+    callback show(index: int);
+    callback zoomed();
+    // the row of the current photo is asked for its place
+    callback leaving();
+    callback closed();
+
+    property <float> progress: 0;
+    property <bool> closing;
+    property <Place> from: root.source;
+    property <float> scale: 1;
+    property <length> shift-x;
+    property <length> shift-y;
+    property <bool> smooth;
+    property <length> strip: -root.index * root.width;
+    property <bool> paging;
+    property <float> ratio: 1;
+
+    background: #000000;
+    clip: true;
+
+    animate progress {
+        duration: 250ms;
+        easing: root.closing ? cubic-bezier(1, 0, 0.8, 1) : cubic-bezier(0.2, 0, 0, 1);
+    }
+    animate scale, shift-x, shift-y {
+        duration: root.smooth ? 250ms : 0ms;
+        easing: cubic-bezier(0.2, 0, 0, 1);
+    }
+    animate strip {
+        duration: root.paging ? 300ms : 0ms;
+        easing: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    init => {
+        keys.focus();
+        root.progress = 1;
+    }
+
+    function set-zoom(scale: float, x: length, y: length, smooth: bool) {
+        root.smooth = smooth;
+        root.scale = scale;
+        root.shift-x = clamp(x, -max(0px, (min(root.width, root.height * root.ratio) * scale - root.width) / 2), max(0px, (min(root.width, root.height * root.ratio) * scale - root.width) / 2));
+        root.shift-y = clamp(y, -max(0px, (min(root.height, root.width / root.ratio) * scale - root.height) / 2), max(0px, (min(root.height, root.width / root.ratio) * scale - root.height) / 2));
+        if scale > 1 {
+            root.zoomed();
+        }
+    }
+
+    // keeps the point under the pointer
+    function zoom-at(scale: float, x: length, y: length, smooth: bool) {
+        root.set-zoom(scale,
+            (x - root.width / 2) - ((x - root.width / 2) - root.shift-x) * (scale / root.scale),
+            (y - root.height / 2) - ((y - root.height / 2) - root.shift-y) * (scale / root.scale),
+            smooth);
+    }
+
+    function page(step: int) {
+        if root.index + step >= 0 && root.index + step < root.count && !root.closing {
+            root.set-zoom(1, 0px, 0px, false);
+            root.paging = true;
+            root.show(root.index + step);
+        }
+    }
+
+    function close() {
+        if !root.closing {
+            root.set-zoom(1, 0px, 0px, false);
+            root.closing = true;
+            root.leaving();
+            close-start.running = true;
+        }
+    }
+
+    // gives the row the time to answer
+    close-start := Timer {
+        interval: 1ms;
+        running: false;
+        triggered => {
+            self.running = false;
+            if Media.photo-place.width > 0px {
+                root.from = Media.photo-place;
+            }
+            root.progress = 0;
+            close-end.running = true;
+        }
+    }
+
+    close-end := Timer {
+        interval: 250ms;
+        running: false;
+        triggered => { root.closed(); }
+    }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.close();
+            } else if event.text == Key.RightArrow {
+                root.page(1);
+            } else if event.text == Key.LeftArrow {
+                root.page(-1);
+            }
+            accept
+        }
+    }
+
+    for photo in root.photos: Rectangle {
+        property <bool> current: photo.index == root.index;
+
+        visible: photo.index >= 0;
+        x: root.strip + photo.index * root.width;
+        width: root.width;
+        height: root.height;
+
+        mover := Mover {
+            from: root.from;
+            to-width: root.width;
+            to-height: root.height;
+            ratio: photo.ratio;
+            progress: current ? root.progress : 1;
+        }
+
+        Image {
+            property <float> zoom: current ? root.scale : 1;
+
+            width: mover.place.width * self.zoom;
+            height: mover.place.height * self.zoom;
+            x: mover.place.x + (mover.place.width - self.width) / 2 + (current ? root.shift-x : 0px);
+            y: mover.place.y + (mover.place.height - self.height) / 2 + (current ? root.shift-y : 0px);
+            source: photo.image;
+            image-fit: fill;
+        }
+
+        init => { if current { root.ratio = photo.ratio; } }
+        changed current => { if current { root.ratio = photo.ratio; } }
+    }
+
+    touch := TouchArea {
+        property <length> last-x;
+        property <length> last-y;
+
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down {
+                self.last-x = self.mouse-x;
+                self.last-y = self.mouse-y;
+            }
+        }
+        moved => {
+            if root.scale > 1 {
+                root.set-zoom(root.scale, root.shift-x + self.mouse-x - self.last-x, root.shift-y + self.mouse-y - self.last-y, false);
+            }
+            self.last-x = self.mouse-x;
+            self.last-y = self.mouse-y;
+        }
+        double-clicked => {
+            root.zoom-at(root.scale > 1 ? 1 : 2.5, self.mouse-x, self.mouse-y, true);
+        }
+        scroll-event(event) => {
+            if event.modifiers.control {
+                root.zoom-at(clamp(root.scale * pow(1.002, event.delta-y / 1px), 1, 5), self.mouse-x, self.mouse-y, false);
+            }
+            accept
+        }
+    }
+}

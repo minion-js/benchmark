@@ -1,0 +1,116 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Body, Name, Small } from "text.slint";
+import { IconButton } from "parts.slint";
+
+export struct ResultPart { text: string, is-match: bool }
+
+export struct ResultItem {
+    // row of the message
+    row: int,
+    name: string,
+    date: string,
+    parts: [ResultPart],
+}
+
+export component SearchField inherits Rectangle {
+    in property <int> count;
+
+    callback edited(query: string);
+    callback close();
+
+    init => { input.focus(); }
+
+    if input.text == "": Body {
+        x: 16px;
+        y: 18px;
+        color: Theme.muted;
+        text: "Search";
+    }
+
+    input := TextInput {
+        x: 16px;
+        y: 18px;
+        width: (count-label.visible ? count-label.x - 12px : parent.width - 60px) - self.x;
+        height: 20px;
+        color: Theme.text;
+        font-size: 14px;
+        edited => { root.edited(self.text); }
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.close();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    count-label := Small {
+        x: parent.width - 60px - self.width;
+        y: 21px;
+        visible: input.text != "";
+        text: root.count + (root.count == 1 ? " result" : " results");
+    }
+
+    IconButton {
+        x: parent.width - 48px;
+        y: 8px;
+        icon: @image-url("icons/close.svg");
+        clicked => { root.close(); }
+    }
+}
+
+export component SearchResults inherits Rectangle {
+    in property <[ResultItem]> results;
+
+    callback open(row: int);
+
+    background: Theme.background;
+
+    // keeps the pointer away from the messages below
+    TouchArea { }
+
+    ListView {
+        for result in root.results: Rectangle {
+            height: 64px;
+            background: touch.has-hover ? Theme.hover : transparent;
+
+            touch := TouchArea {
+                clicked => { root.open(result.row); }
+            }
+
+            Name {
+                x: 12px;
+                y: 12px;
+                width: date.x - 20px;
+                text: result.name;
+            }
+
+            date := Small {
+                x: parent.width - self.width - 12px;
+                y: 15px;
+                text: result.date;
+            }
+
+            HorizontalLayout {
+                x: 12px;
+                y: 32px;
+                width: parent.width - 24px;
+                height: 20px;
+                alignment: start;
+
+                for part in result.parts: Rectangle {
+                    background: part.is-match ? Theme.match : transparent;
+                    min-width: part.is-match ? label.preferred-width : 0px;
+                    preferred-width: label.preferred-width;
+
+                    label := Body {
+                        width: 100%;
+                        overflow: elide;
+                        text: part.text;
+                    }
+                }
+            }
+        }
+    }
+}

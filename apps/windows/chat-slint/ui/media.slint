@@ -1,0 +1,56 @@
+// what rows and overlays tell each other and the player
+
+export struct Place { x: length, y: length, width: length, height: length }
+
+export global Media {
+    // the video that plays in the list, -1 for none
+    in property <int> video-row: -1;
+    in property <image> video-frame;
+    // the video that was opened in full screen goes on in the list
+    in-out property <int> opened-row: -1;
+
+    callback open-video(row: int, place: Place);
+    callback open-photo(row: int, place: Place);
+    callback open-menu(row: int, x: length, y: length);
+    callback toggle-voice(row: int);
+
+    in property <int> voice-row: -1;
+    out property <bool> voice-running;
+    property <float> voice-position;
+    property <duration> voice-start;
+    // seconds
+    out property <float> voice-time: voice-running ? voice-position + (animation-tick() - voice-start) / 1s : voice-position;
+
+    public function run-voice(position: float) {
+        voice-position = position;
+        voice-start = animation-tick();
+        voice-running = true;
+    }
+
+    public function hold-voice(position: float) {
+        voice-running = false;
+        voice-position = position;
+    }
+
+    // the row of this photo answers with its place
+    in-out property <int> wanted-photo: -1;
+    in-out property <Place> photo-place;
+}
+
+export component Mover {
+    in property <Place> from;
+    in property <length> to-width;
+    in property <length> to-height;
+    // of the picture
+    in property <float> ratio;
+    in property <float> progress;
+
+    property <length> fit-width: min(to-width, to-height * ratio);
+    property <length> fit-height: fit-width / ratio;
+    out property <Place> place: {
+        x: from.x + ((to-width - fit-width) / 2 - from.x) * progress,
+        y: from.y + ((to-height - fit-height) / 2 - from.y) * progress,
+        width: from.width + (fit-width - from.width) * progress,
+        height: from.height + (fit-height - from.height) * progress,
+    };
+}

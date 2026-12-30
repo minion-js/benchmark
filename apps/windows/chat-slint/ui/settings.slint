@@ -1,0 +1,86 @@
+import { Theme, ThemeChoice } from "theme.slint";
+import { Body, Title } from "text.slint";
+import { Header, IconButton } from "parts.slint";
+
+export component Settings inherits Rectangle {
+    in property <bool> closing;
+
+    callback close();
+    callback closed();
+
+    property <bool> shown;
+    property <length> shift: root.shown && !root.closing ? 0px : 24px;
+
+    init => { root.shown = true; }
+
+    opacity: root.shown && !root.closing ? 1 : 0;
+
+    animate shift, opacity {
+        duration: 200ms;
+        easing: root.closing ? cubic-bezier(1, 0, 0.8, 1) : cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    Timer {
+        interval: 200ms;
+        running: root.closing;
+        triggered => { root.closed(); }
+    }
+
+    Rectangle {
+        x: root.shift;
+        background: Theme.background;
+
+        // keeps the pointer away from the messages below
+        TouchArea { }
+
+        Header {
+            y: 0;
+
+            IconButton {
+                x: 8px;
+                y: 8px;
+                icon: @image-url("icons/back.svg");
+                clicked => { root.close(); }
+            }
+
+            Title {
+                x: 60px;
+                y: 17px;
+                text: "Settings";
+            }
+        }
+
+        for option[i] in [
+            { name: "System", choice: ThemeChoice.system },
+            { name: "Light", choice: ThemeChoice.light },
+            { name: "Dark", choice: ThemeChoice.dark },
+        ]: TouchArea {
+            property <bool> checked: Theme.choice == option.choice;
+
+            y: 56px + i * 56px;
+            height: 56px;
+            clicked => { Theme.choice = option.choice; }
+
+            Rectangle {
+                x: 16px;
+                width: 20px;
+                height: 20px;
+                border-radius: 10px;
+                border-width: 2px;
+                border-color: parent.checked ? Theme.accent : Theme.muted;
+
+                if checked: Rectangle {
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 5px;
+                    background: Theme.accent;
+                }
+            }
+
+            Body {
+                x: 48px;
+                text: option.name;
+            }
+        }
+    }
+}

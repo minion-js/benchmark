@@ -1,0 +1,97 @@
+import { Theme } from "theme.slint";
+import { Body } from "text.slint";
+
+// covers the window while it is open
+export component MessageMenu inherits Rectangle {
+    in property <length> pointer-x;
+    in property <length> pointer-y;
+
+    callback copy();
+    callback closed();
+
+    property <bool> shown;
+    property <bool> closing;
+
+    function close() {
+        root.closing = true;
+        close-timer.running = true;
+    }
+
+    forward-focus: keys;
+    init => {
+        root.shown = true;
+        keys.focus();
+    }
+
+    close-timer := Timer {
+        interval: 100ms;
+        running: false;
+        triggered => { root.closed(); }
+    }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.close();
+            }
+            accept
+        }
+    }
+
+    TouchArea {
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down {
+                root.close();
+            }
+        }
+    }
+
+    box := Rectangle {
+        property <float> size: root.shown ? 1 : 0.9;
+
+        x: min(root.pointer-x, parent.width - self.width);
+        y: min(root.pointer-y, parent.height - self.height);
+        width: 200px;
+        height: 170px;
+        border-radius: 8px;
+        border-width: 1px;
+        border-color: Theme.line;
+        background: Theme.background;
+        drop-shadow-offset-y: 8px;
+        drop-shadow-blur: 24px;
+        drop-shadow-color: #000000.with-alpha(20%);
+        opacity: root.shown && !root.closing ? 1 : 0;
+        transform-scale-x: self.size;
+        transform-scale-y: self.size;
+        transform-origin: { x: root.pointer-x - self.x, y: root.pointer-y - self.y };
+
+        animate size { duration: 150ms; easing: cubic-bezier(0.2, 0, 0, 1); }
+        animate opacity {
+            duration: root.closing ? 100ms : 150ms;
+            easing: root.closing ? linear : cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        for item[i] in ["Reply", "Copy", "Forward", "Delete"]: Rectangle {
+            x: 5px;
+            y: 5px + i * 40px;
+            width: parent.width - 10px;
+            height: 40px;
+            border-radius: 4px;
+            background: touch.has-hover ? Theme.hover : transparent;
+
+            touch := TouchArea {
+                clicked => {
+                    if item == "Copy" {
+                        root.copy();
+                    }
+                    root.close();
+                }
+            }
+
+            Body {
+                x: 12px;
+                text: item;
+            }
+        }
+    }
+}

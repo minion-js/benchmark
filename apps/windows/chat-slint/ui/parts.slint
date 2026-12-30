@@ -1,0 +1,59 @@
+import { Theme } from "theme.slint";
+import { Small } from "text.slint";
+
+export component IconButton inherits TouchArea {
+    in property <image> icon;
+
+    width: 40px;
+    height: 40px;
+
+    Image {
+        width: 20px;
+        height: 20px;
+        source: root.icon;
+        colorize: Theme.muted;
+    }
+}
+
+export component Picture inherits Rectangle {
+    in property <image> source;
+    in property <length> radius;
+
+    border-radius: root.radius;
+    background: root.source.width > 0 ? transparent : Theme.placeholder;
+    clip: true;
+
+    Image {
+        width: 100%;
+        height: 100%;
+        source: root.source;
+        image-fit: cover;
+    }
+}
+
+export component Badge inherits Rectangle {
+    in property <int> count;
+
+    width: max(20px, label.preferred-width + 12px);
+    height: 20px;
+    border-radius: 10px;
+    background: Theme.accent;
+
+    label := Small {
+        text: root.count;
+        color: Theme.on-accent;
+    }
+}
+
+export component Header inherits Rectangle {
+    height: 56px;
+    background: Theme.background;
+
+    @children
+
+    Rectangle {
+        y: parent.height - self.height;
+        height: 1px;
+        background: Theme.line;
+    }
+}

@@ -1,0 +1,224 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Badge } from "parts.slint";
+import { Media } from "media.slint";
+import { MessageItem } from "messages/message-item.slint";
+import { MessageRow } from "messages/message-row.slint";
+
+export component MessageList inherits Rectangle {
+    in property <[MessageItem]> messages;
+    in-out property <int> new-count;
+    // the row that a jump centres as soon as it is laid out
+    property <int> target: -1;
+    property <int> centre-request;
+    property <length> last-height;
+    property <int> probe;
+    property <int> best-video;
+    property <length> best-distance;
+    // how far a new message pushes the others, on its way to 0
+    property <length> push;
+    property <bool> pushing;
+
+    in property <bool> covered;
+    // the video is in full screen, so the list leaves it alone
+    in property <bool> video-open;
+
+    callback play-video(row: int);
+
+    property <bool> scrolling;
+    // Only scrolling changes this, a new row or another height does not.
+    property <bool> at-end: true;
+    // whether the list stays at its end when something is added, it never does so against the wheel
+    out property <bool> near-end: root.at-end && !root.scrolling;
+
+    clip: true;
+
+    public function show-end() {
+        root.new-count = 0;
+        root.scrolling = false;
+        root.at-end = true;
+        list.ensure-row-visible(root.messages.length - 1, ScrollBehavior.instant);
+    }
+
+    // the content height is an estimate, but it is exact while the last row is visible
+    function find-end() {
+        root.at-end = list.content-height + list.content-y - list.visible-height < 80px;
+    }
+
+    public function show-message(row: int) {
+        list.ensure-row-visible(row, ScrollBehavior.instant);
+        root.scrolling = true;
+        root.target = row;
+        centre-timer.running = true;
+    }
+
+    // called for a new row while the list is at its end
+    function enter(height: length) {
+        root.pushing = false;
+        root.push = root.push + height;
+        root.pushing = true;
+        root.push = 0px;
+    }
+
+    animate push {
+        duration: root.pushing ? 180ms : 0ms;
+        easing: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    changed covered => {
+        if root.covered {
+            root.play-video(-1);
+        } else {
+            rest-timer.restart();
+        }
+    }
+
+    changed video-open => { rest-timer.restart(); }
+
+    // a list that has rested asks its videos where they are, their answers are there one moment later
+    rest-timer := Timer {
+        interval: 100ms;
+        running: true;
+        triggered => {
+            self.running = false;
+            if root.scrolling {
+                root.find-end();
+                root.scrolling = false;
+            }
+            root.best-video = -1;
+            root.best-distance = 1000000px;
+            root.probe += 1;
+            answer-timer.running = true;
+        }
+    }
+
+    answer-timer := Timer {
+        interval: 1ms;
+        running: false;
+        triggered => {
+            self.running = false;
+            if !root.covered && !root.video-open {
+                if root.best-distance >= 0px {
+                    Media.opened-row = -1;
+                }
+                root.play-video(root.best-video);
+            }
+        }
+    }
+
+    centre-timer := Timer {
+        interval: 1ms;
+        running: false;
+        triggered => {
+            self.running = false;
+            root.centre-request += 1;
+        }
+    }
+
+    list := ListView {
+        width: 100%;
+        // the content hangs on the bottom edge, so a taller list pushes it down
+        height: parent.height + root.push;
+
+        scrolled => { root.scrolling = true; }
+        changed content-y => {
+            if root.scrolling {
+                root.find-end();
+            }
+            rest-timer.restart();
+        }
+
+        for message[i] in root.messages: row := MessageRow {
+            property <int> request: root.centre-request;
+            property <int> probe: root.probe;
+            property <length> above: row.y + row.media-top + list.content-y;
+            property <bool> shown: row.is-video && min(above + row.media-height, root.height) - max(above, 0px) >= row.media-height * 0.6;
+
+            index: i;
+            message: message;
+            last: i == root.messages.length - 1;
+            show-original => { root.show-message(message.quote.row); }
+
+            init => {
+                if message.entering {
+                    root.enter(row.height);
+                }
+            }
+            changed probe => {
+                if shown {
+                    // the video that was opened goes first
+                    if i == Media.opened-row {
+                        root.best-distance = -1px;
+                        root.best-video = i;
+                    } else if abs((above + row.media-height / 2 - root.height / 2) / 1px) * 1px < root.best-distance {
+                        root.best-distance = abs((above + row.media-height / 2 - root.height / 2) / 1px) * 1px;
+                        root.best-video = i;
+                    }
+                }
+            }
+            changed shown => {
+                if !shown && Media.video-row == i && !root.covered && !root.video-open {
+                    root.play-video(-1);
+                    if Media.opened-row == i {
+                        Media.opened-row = -1;
+                    }
+                }
+            }
+            changed request => {
+                if i == root.target {
+                    list.content-y = min(0px, (list.visible-height - row.height) / 2 - row.y);
+                }
+            }
+        }
+
+        changed visible-width => {
+            if root.near-end {
+                self.ensure-row-visible(root.messages.length - 1, ScrollBehavior.instant);
+            }
+        }
+
+        // the bottom edge stays where it is
+        init => { root.last-height = self.visible-height; }
+        changed visible-height => {
+            if root.near-end {
+                self.ensure-row-visible(root.messages.length - 1, ScrollBehavior.instant);
+            } else {
+                self.content-y = min(0px, self.content-y + self.visible-height - root.last-height);
+            }
+            root.last-height = self.visible-height;
+        }
+    }
+
+    if root.new-count > 0 && !root.at-end: Rectangle {
+        x: list.visible-width - 56px;
+        y: parent.height - 56px;
+        width: 40px;
+        height: 40px;
+        border-radius: 20px;
+        border-width: 1px;
+        border-color: Theme.line;
+        background: Theme.background;
+
+        TouchArea {
+            clicked => { root.show-end(); }
+        }
+
+        Image {
+            width: 20px;
+            height: 20px;
+            source: @image-url("icons/down.svg");
+            colorize: Theme.muted;
+        }
+
+        Badge {
+            y: -10px;
+            count: root.new-count;
+        }
+    }
+
+    changed near-end => {
+        if root.near-end {
+            root.new-count = 0;
+        }
+    }
+}

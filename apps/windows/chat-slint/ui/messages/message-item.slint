@@ -1,0 +1,42 @@
+export enum MessageKind { text, emoji, reply, link, photo, video, voice, sticker }
+
+export struct Card {
+    url: string,
+    site: string,
+    title: string,
+    description: string,
+    image: image,
+}
+
+export struct Quote {
+    row: int,
+    name: string,
+    text: string,
+}
+
+export struct MessageItem {
+    kind: MessageKind,
+    own: bool,
+    indented: bool,
+    // distance to the message above
+    gap: length,
+    // empty unless a day starts
+    day: string,
+    // empty unless a run of a group starts
+    name: string,
+    has-avatar: bool,
+    avatar: image,
+    text: string,
+    time: string,
+    quote: Quote,
+    card: Card,
+    // photo, poster or sticker
+    media: image,
+    media-width: length,
+    media-height: length,
+    duration: string,
+    seconds: float,
+    wave: [length],
+    // arrived while the list was at its end
+    entering: bool,
+}
