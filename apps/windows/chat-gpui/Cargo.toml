@@ -1,0 +1,37 @@
+[package]
+name = "chat-gpui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+fast_image_resize = "6"
+futures = "0.3"
+gpui = { version = "=0.3.0", default-features = false }
+gpui-component = "=1.2.0"
+gpui_platform = { version = "=0.3.0", default-features = false }
+image = { version = "0.25", default-features = false, features = ["jpeg", "webp"] }
+rodio = { version = "0.23", default-features = false, features = ["playback", "symphonia-aac", "symphonia-isomp4"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+smol = "2"
+tungstenite = "0.30"
+ureq = { version = "3", default-features = false }
+windows-core = "0.62"
+
+[dependencies.windows]
+version = "0.62.2"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+debug = 0
+codegen-units = 16
