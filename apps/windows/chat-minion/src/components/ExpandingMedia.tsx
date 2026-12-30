@@ -27,7 +27,9 @@ export const ExpandingMedia = ({
 }: ExpandingMediaProps) => {
     const window = useWindowDimensions();
     const progress = useSharedValue(0);
-    const { width } = fit(media, window);
+    const { width, height } = fit(media, window);
+    const left = (window.width - width) / 2;
+    const top = (window.height - height) / 2;
     const [hasArrived, setHasArrived] = useState(false);
 
     useEffect(() => {
@@ -59,12 +61,31 @@ export const ExpandingMedia = ({
           )
         : animatedStyle({ opacity: progress }, options);
 
+    const isMoving = !(open && hasArrived);
+
     return (
         <Overlay>
             <View
                 style={[FILL, { backgroundColor: '#000000' }, animatedStyle({ opacity: progress })]}
             />
-            <View style={[FILL, !(open && hasArrived) && motion]}>{children}</View>
+            {/* a moving view hides the videos beneath its box, so the box is only the media */}
+            <View
+                style={
+                    isMoving ? [{ position: 'absolute', left, top, width, height }, motion] : FILL
+                }
+            >
+                <View
+                    style={{
+                        position: 'absolute',
+                        left: isMoving ? -left : 0,
+                        top: isMoving ? -top : 0,
+                        width: window.width,
+                        height: window.height,
+                    }}
+                >
+                    {children}
+                </View>
+            </View>
             {controls}
         </Overlay>
     );
