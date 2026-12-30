@@ -156,6 +156,8 @@ struct Target {
 pub struct VideoPlayer {
     engine: IMFMediaEngine,
     start: Cell<f64>,
+    volume: Cell<f64>,
+    is_muted: Cell<bool>,
     shown_time: Cell<i64>,
     target: RefCell<Option<Target>>,
     frame: RefCell<Option<Arc<RenderImage>>>,
@@ -195,6 +197,8 @@ impl VideoPlayer {
         Ok(Self {
             engine,
             start: Cell::new(start),
+            volume: Cell::new(1.),
+            is_muted: Cell::new(true),
             shown_time: Cell::new(-1),
             target: RefCell::new(None),
             frame: RefCell::new(None),
@@ -235,22 +239,29 @@ impl VideoPlayer {
         }
     }
 
+    // the controls show these values in a silent run too, only the engine stays silent
     pub fn volume(&self) -> f64 {
-        unsafe { self.engine.GetVolume() }
+        self.volume.get()
     }
 
     pub fn set_volume(&self, volume: f64) {
+        self.volume.set(volume.clamp(0., 1.));
+
         if !*IS_SILENT {
-            unsafe { self.engine.SetVolume(volume.clamp(0., 1.)).ok() };
+            unsafe { self.engine.SetVolume(self.volume.get()).ok() };
         }
     }
 
     pub fn is_muted(&self) -> bool {
-        unsafe { self.engine.GetMuted().as_bool() }
+        self.is_muted.get()
     }
 
     pub fn set_muted(&self, is_muted: bool) {
-        unsafe { self.engine.SetMuted(is_muted || *IS_SILENT).ok() };
+        self.is_muted.set(is_muted);
+
+        if !*IS_SILENT {
+            unsafe { self.engine.SetMuted(is_muted).ok() };
+        }
     }
 
     pub fn frame(&self) -> Option<Arc<RenderImage>> {
