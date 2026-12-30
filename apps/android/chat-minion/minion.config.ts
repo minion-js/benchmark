@@ -6,6 +6,6 @@ export default defineMinionConfig({
     applicationId: 'dev.minionbench.chat',
     screenOrientation: 'portrait',
     routing: true,
-    plugins: { audio: true },
+    plugins: { audio: true, haptics: true },
     androidConfig: { versionName: '1.0.0', abiFilters: ['arm64-v8a'] },
 });
