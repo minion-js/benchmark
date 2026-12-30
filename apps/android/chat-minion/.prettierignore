@@ -1,0 +1,4 @@
+android/
+build/
+.deps/
+public/

@@ -1,0 +1,15 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = 'ChatMinion'
+include ':app', ':minion'
+// Use the nearest node_modules like Node does: workspaces can hoist minion-js above the app.
+def minion = null
+for (def directory = rootDir.parentFile; directory != null && minion == null; directory = directory.parentFile) {
+    def candidate = new File(directory, 'node_modules/minion-js/packages/android')
+    if (candidate.directory) minion = candidate
+}
+if (minion == null) throw new GradleException('minion-js is not installed: install the app dependencies first')
+project(':minion').projectDir = minion

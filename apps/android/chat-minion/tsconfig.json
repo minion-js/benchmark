@@ -1,0 +1,7 @@
+{
+    "extends": "../../windows/chat-minion/tsconfig.json",
+    "compilerOptions": {
+        "moduleSuffixes": [".android", ""]
+    },
+    "include": ["src", "test", "minion.config.ts", "../../windows/chat-minion/src/main.tsx"]
+}

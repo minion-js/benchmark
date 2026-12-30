@@ -1,0 +1,9 @@
+node_modules/
+.deps/
+.gradle/
+public/messages/
+**/build/
+**/.cxx/
+**/local.properties
+**/gradle-wrapper.jar
+**/src/main/assets/

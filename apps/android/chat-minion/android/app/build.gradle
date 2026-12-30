@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+apply from: new File(project(':minion').projectDir, 'config.gradle')
+
+android {
+    namespace 'dev.minionbench.chat'
+    compileSdk 36
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // Benchmark only: sign release with the debug key, like the RN and Flutter templates.
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+dependencies { implementation project(':minion') }

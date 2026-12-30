@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:label="Chat Minion"
+        android:theme="@style/MinionSplashTheme"
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security"
+        android:supportsRtl="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|fontScale|fontWeightAdjustment|uiMode">
+        </activity>
+    </application>
+</manifest>
