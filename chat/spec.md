@@ -29,7 +29,19 @@ of Big Buck Bunny under the same names, sizes and lengths. Its first lines say w
 film. Both kinds work for writing an app. Results are measured with the film.
 
 `stream.json`, `expected.json` and `manifest.json` are for the server and the driver.
-Never package them. On Android the driver runs `adb reverse tcp:8787 tcp:8787`, so the
+Never package them.
+
+Pictures and trial runs must not make a sound. They use a silent copy of the data. With
+`BENCH_SILENT=1` the server refuses to start with files that have sound:
+
+```powershell
+node scripts/chat/silence.mjs D:/bench/chat D:/bench/chat-silent
+$env:BENCH_SILENT = '1'; node scripts/chat/server.mjs D:/bench/chat-silent
+```
+
+Measured runs use the original files, because decoding sound costs CPU time.
+
+On Android the driver runs `adb reverse tcp:8787 tcp:8787`, so the
 address is the same. Allow cleartext HTTP to 127.0.0.1 there.
 
 The server adds 40 ms before every answer and shares 50 Mbit/s between all connections.

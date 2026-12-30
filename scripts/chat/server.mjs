@@ -5,6 +5,8 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 
+import { assertSilent } from './silence.mjs';
+
 export const LATENCY_MS = 40;
 export const BYTES_PER_SECOND = 50_000_000 / 8;
 export const STREAM_RATE = 20;
@@ -44,7 +46,10 @@ const parseRange = (header, size) => {
     if (!first && !last) return;
     if (!first) return { start: Math.max(size - Number(last), 0), end: size - 1 };
 
-    return { start: Number(first), end: last ? Math.min(Number(last), size - 1) : size - 1 };
+    return {
+        start: Number(first),
+        end: last ? Math.min(Number(last), size - 1) : size - 1,
+    };
 };
 
 const encodeFrame = (opcode, content) => {
@@ -196,6 +201,10 @@ export const startServer = (folder, port) => {
 
 if (import.meta.main) {
     const [folder = 'chat/data', port = '8787'] = process.argv.slice(2);
+
+    // runs without permission to make a sound never get the original files
+    if (process.env.BENCH_SILENT) assertSilent(folder);
+
     await startServer(folder, Number(port));
     console.log(`http://127.0.0.1:${port}`);
 }

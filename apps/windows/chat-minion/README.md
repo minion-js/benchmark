@@ -12,6 +12,8 @@ pnpm run build
 
 Build with `PUBLIC_SILENT=1` for every test run and every picture. The film, the videos in the list
 and the voice messages then play with volume 0. Leave it out only when a run needs sound.
+Volume 0 alone is not enough, so these runs also need the silent copy of the data, see the
+specification.
 
 Every part comes from `minion-js`. There is no other library besides React 19.3.1.
 
