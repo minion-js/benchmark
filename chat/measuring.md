@@ -31,8 +31,7 @@ repeats frames two or three times. That is not a late frame.
 The scenarios need real input and a visible window, because hover, wheel, resize and overlays
 do not work the same way on an isolated desktop. The user is asked before every session.
 
-The driver holds a mouse button for more than one frame. A real click lasts longer than a frame
-anyway, and an app that reads the buttons once per frame would not see a shorter one.
+The driver holds a mouse button for more than one frame. A real click lasts longer too.
 
 ## Android
 
