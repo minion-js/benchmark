@@ -51,7 +51,9 @@ export const useVoicePlayer = (): VoicePlayer => {
                     return;
                 }
 
-                const { playing: isRunning, currentTime, duration } = status;
+                const { currentTime, duration } = status;
+                // the first reports can come before the length is known
+                const isRunning = status.playing && duration > 0;
 
                 if (isRunning === wasPlaying) return;
 
