@@ -1,6 +1,7 @@
 import { TextInput, useKeyboardShortcut, View } from 'minion-js';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
+import { CoveredContext } from '../utils/covered.ts';
 import type { Chat, Message, PhotoMessage } from '../utils/data.ts';
 import { USER_ID } from '../utils/data.ts';
 import { subscribeStream } from '../utils/stream.ts';
@@ -31,6 +32,7 @@ export const Conversation = ({ chat, initialMessages }: ConversationProps) => {
     const [openPhotoId, setOpenPhotoId] = useState<number>();
     const [mounted] = useState(() => new Map<number, MountedMessage>());
     const voice = useVoicePlayer();
+    const isCovered = useContext(CoveredContext);
     const isSearching = query !== undefined;
     const search = query?.toLowerCase();
 
@@ -136,6 +138,7 @@ export const Conversation = ({ chat, initialMessages }: ConversationProps) => {
                     group={chat.isGroup}
                     voice={voice}
                     mounted={mounted}
+                    covered={isSearching || isCovered}
                     target={target}
                     onQuotePress={handleJump}
                     onPhotoPress={setOpenPhotoId}

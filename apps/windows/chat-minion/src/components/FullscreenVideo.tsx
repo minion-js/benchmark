@@ -1,14 +1,15 @@
-import { useKeyboardShortcut, VideoView, View, type WindowRect } from 'minion-js';
+import { Image, useKeyboardShortcut, VideoView, View, type WindowRect } from 'minion-js';
 import type { VideoPlayer } from 'minion-js/video';
 import { useEffect, useRef, useState } from 'react';
 
-import type { Video } from '../utils/data.ts';
+import { mediaUrl, type Video } from '../utils/data.ts';
 import { formatDuration } from '../utils/format.ts';
 import { AppText } from './AppText.tsx';
 import { ExpandingMedia } from './ExpandingMedia.tsx';
 import { IconButton } from './IconButton.tsx';
 import { Track } from './Track.tsx';
 
+const FILL = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 } as const;
 const CONTROLS_DELAY = 2000;
 const SEEK_SECONDS = 10;
 const VOLUME_STEP = 0.1;
@@ -73,7 +74,7 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
                 <View
                     onPointerMove={showControls}
                     onPress={showControls}
-                    style={{ flex: 1, justifyContent: 'flex-end' }}
+                    style={[FILL, { justifyContent: 'flex-end' }]}
                 >
                     {areControlsShown && (
                         <View
@@ -127,12 +128,8 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
                 </View>
             }
         >
-            <VideoView
-                player={player}
-                nativeControls={false}
-                contentFit='contain'
-                style={{ flex: 1 }}
-            />
+            <Image source={mediaUrl(video.poster)} resizeMode='contain' style={FILL} />
+            <VideoView player={player} nativeControls={false} contentFit='contain' style={FILL} />
         </ExpandingMedia>
     );
 };
