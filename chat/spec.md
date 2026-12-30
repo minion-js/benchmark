@@ -428,7 +428,7 @@ may differ by 1 px, and colours by 3 of 255.
 | Point | Must show |
 | --- | --- |
 | 1 | Chats 1–10 in order, chat 1 titled "Everything" with preview "This is the last message.", badges as in `chats.json` |
-| 2 | The same rows as at the start, all avatars |
+| 2 | About 8,330 px from the top (W), all avatars |
 | 3 | The last message 12 px above the composer, no placeholder |
 | 4 | Every photo in view with the number of its file name, no placeholder |
 | 5 | One playing video with a number above 0, all others with their poster or last frame |
@@ -440,7 +440,25 @@ may differ by 1 px, and colours by 3 of 255.
 | 10 | Message 5,200 last, no gap in the ids, no typing row, list at its end |
 | 11 | "60 results", seven highlighted letters in each row |
 | 12 | The full window in dark, the menu, settings, the window at 800 px without cut-off text |
-| 13 | As point 1, with all counts of opened chats at 0 |
+| 13 | As point 1, with all counts of opened chats at 0. W: chat 5 is open |
+
+The pictures are PNG files of the client area without the title bar, at 100% scale, in one folder
+for each version. W: 1200 × 800, `12-narrow` 800 × 800, `06a-full` the whole monitor (1920 × 1080).
+
+| File | Taken |
+| --- | --- |
+| `01-start`, `01-return` | At the end of 1a and 1b |
+| `02-list`, `03-open`, `04-history` | At the end of 2, 3 and 4 |
+| `05-video` | After the last pause of 5 |
+| `06a-full`, `06b-list` | 5 s after the click, and at the end of 6 |
+| `07-fit` | At the end of 7 |
+| `07-zoom` | Photo 1 after a double click at (200, 60) instead of the centre, so that the cells are in view |
+| `08-voice` | 1 s after play, before the wheel |
+| `09-sent`, `10-rain`, `11-search` | At the end of 9, 10 and 11 |
+| `12-dark`, `12-narrow` | Chat 1 at its end, dark at 1200 px and light at 800 px |
+| `12-settings-light`, `12-settings-dark` | Settings over chat 1 |
+| `12-menu-light`, `12-menu-dark` | Right click at (450, 700) in chat 1 (W), long press on the last message (A) |
+| `13-end` | At the end of 13 |
 
 ## Libraries and missing features
 
