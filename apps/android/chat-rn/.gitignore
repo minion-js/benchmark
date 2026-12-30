@@ -1,0 +1,10 @@
+node_modules/
+build/
+coverage/
+.gradle/
+.kotlin/
+**/.cxx/
+**/local.properties
+*.keystore
+src/data/
+android/app/src/main/assets/
