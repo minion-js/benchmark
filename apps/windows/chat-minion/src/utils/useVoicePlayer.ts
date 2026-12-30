@@ -3,6 +3,7 @@ import { cancelAnimation, type SharedValue, useSharedValue, withTiming } from 'm
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { mediaUrl, type VoiceMessage } from './data.ts';
+import { MAX_VOLUME } from './sound.ts';
 
 export type VoicePlayer = {
     messageId: number | undefined;
@@ -29,6 +30,8 @@ export const useVoicePlayer = (): VoicePlayer => {
         ({ id, voice }: VoiceMessage) => {
             const player = createAudioPlayer(mediaUrl(voice.file));
             let wasPlaying = false;
+
+            player.volume = MAX_VOLUME;
 
             stop();
             current.current = { id, player };

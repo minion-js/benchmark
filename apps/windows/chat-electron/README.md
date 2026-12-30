@@ -8,6 +8,7 @@ node scripts/package.mjs <data folder> <output folder> <folder with electron-v45
 ```
 
 `BENCH_X` and `BENCH_Y` set the window position. The window then opens without the focus.
+Set `BENCH_SILENT=1` for every test run and every picture. Chromium then plays no sound.
 
 | Library                 | Version | Why                                          | Covers                              |
 | ----------------------- | ------- | -------------------------------------------- | ----------------------------------- |

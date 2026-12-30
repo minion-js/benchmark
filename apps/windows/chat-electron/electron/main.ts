@@ -7,7 +7,9 @@ import type { Theme, WindowChange } from '../src/types';
 const SIZE = { width: 1200, height: 800 };
 const MINIMUM_SIZE = { width: 720, height: 480 };
 // the driver puts the window on a chosen monitor without taking the focus
-const { BENCH_X, BENCH_Y } = process.env;
+const { BENCH_X, BENCH_Y, BENCH_SILENT } = process.env;
+
+if (BENCH_SILENT) app.commandLine.appendSwitch('mute-audio');
 
 const createWindow = () => {
     const window = new BrowserWindow({

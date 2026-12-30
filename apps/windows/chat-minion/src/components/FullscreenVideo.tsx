@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { mediaUrl, type Video } from '../utils/data.ts';
 import { formatDuration } from '../utils/format.ts';
+import { MAX_VOLUME } from '../utils/sound.ts';
 import { AppText } from './AppText.tsx';
 import { ExpandingMedia } from './ExpandingMedia.tsx';
 import { IconButton } from './IconButton.tsx';
@@ -33,7 +34,7 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
     useEffect(() => () => clearTimeout(hideTimer.current), []);
 
     useEffect(() => {
-        void player.setVolume(isOpen && !isMuted ? volume : 0);
+        void player.setVolume(isOpen && !isMuted ? volume * MAX_VOLUME : 0);
     }, [player, isOpen, isMuted, volume]);
 
     const showControls = () => {
