@@ -8,10 +8,10 @@ import { ThemeContext, type ThemeMode, themes } from './utils/theme.ts';
 const App = () => {
     const systemScheme = useColorScheme();
     const [mode, setMode] = useState<ThemeMode>('light');
-    const scheme = mode === 'system' ? systemScheme : mode;
+    const isDark = (mode === 'system' ? systemScheme : mode) === 'dark';
     const theme = useMemo(
-        () => ({ colors: themes[scheme === 'dark' ? 'dark' : 'light'], mode, setMode }),
-        [scheme, mode],
+        () => ({ colors: themes[isDark ? 'dark' : 'light'], isDark, mode, setMode }),
+        [isDark, mode],
     );
 
     return (

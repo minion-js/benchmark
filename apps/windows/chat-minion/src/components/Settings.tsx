@@ -26,13 +26,13 @@ export const Settings = ({ onClose }: { onClose: () => void }) => {
                     accessibilityRole='radio'
                     accessibilityState={{ checked: mode === currentMode }}
                     onPress={() => setMode(mode)}
-                    style={({ hovered }) => ({
+                    style={({ hovered, pressed }) => ({
                         height: 56,
                         flexDirection: 'row',
                         alignItems: 'center',
                         paddingHorizontal: 16,
                         gap: 12,
-                        backgroundColor: hovered ? colors.hover : undefined,
+                        backgroundColor: hovered || pressed ? colors.hover : undefined,
                     })}
                 >
                     <View

@@ -74,7 +74,7 @@ export const MessageMenu = ({ message, children }: { message: Message; children:
                             key={label}
                             textValue={label}
                             onPress={() => handleSelect(label)}
-                            style={({ hovered, highlighted }) => ({
+                            style={({ hovered, pressed, highlighted }) => ({
                                 height: 40,
                                 minHeight: 40,
                                 paddingHorizontal: 12,
@@ -82,7 +82,9 @@ export const MessageMenu = ({ message, children }: { message: Message; children:
                                 justifyContent: 'center',
                                 borderRadius: 4,
                                 backgroundColor:
-                                    hovered || highlighted ? colors.hover : 'transparent',
+                                    hovered || pressed || highlighted
+                                        ? colors.hover
+                                        : 'transparent',
                             })}
                         >
                             <AppText>{label}</AppText>

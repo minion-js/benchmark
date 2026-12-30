@@ -1,14 +1,14 @@
 import { measureText, TextInput, View } from 'minion-js';
 import { useState } from 'react';
 
+import { ENTER_SENDS, TEXT_STYLES } from '../utils/metrics.ts';
 import { useTheme } from '../utils/theme.ts';
-import { TEXT_STYLES } from './AppText.tsx';
 import { IconButton } from './IconButton.tsx';
 
 const PADDING_X = 16;
 const PADDING_Y = 10;
 const MAX_LINES = 5;
-const TEXT_STYLE = { fontFamily: 'Segoe UI', ...TEXT_STYLES.body };
+const TEXT_STYLE = TEXT_STYLES.body;
 
 export const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
     const { colors } = useTheme();
@@ -51,7 +51,7 @@ export const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
                 onChangeText={setText}
                 onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
                 onKeyDown={(event) => {
-                    if (event.key !== 'Enter' || event.shiftKey) return;
+                    if (!ENTER_SENDS || event.key !== 'Enter' || event.shiftKey) return;
 
                     event.preventDefault();
                     handleSend();
@@ -67,7 +67,10 @@ export const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
                     backgroundColor: colors.canvas,
                 }}
             />
-            <IconButton icon='mdi:send-outline' label='Send' onPress={handleSend} />
+            {/* the keyboard stays open */}
+            <View focusOnPress='keep'>
+                <IconButton icon='mdi:send-outline' label='Send' onPress={handleSend} />
+            </View>
         </View>
     );
 };

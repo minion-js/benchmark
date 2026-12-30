@@ -1,14 +1,15 @@
-import { Image, useKeyboardShortcut, VideoView, View, type WindowRect } from 'minion-js';
+import { useKeyboardShortcut, View, type WindowRect } from 'minion-js';
 import type { VideoPlayer } from 'minion-js/video';
 import { useEffect, useRef, useState } from 'react';
 
-import { mediaUrl, type Video } from '../utils/data.ts';
+import type { Video } from '../utils/data.ts';
 import { formatDuration } from '../utils/format.ts';
 import { MAX_VOLUME } from '../utils/sound.ts';
 import { AppText } from './AppText.tsx';
 import { ExpandingMedia } from './ExpandingMedia.tsx';
 import { IconButton } from './IconButton.tsx';
 import { Track } from './Track.tsx';
+import { VideoSurface } from './VideoSurface.tsx';
 
 const FILL = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 } as const;
 const CONTROLS_DELAY = 2000;
@@ -129,8 +130,7 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
                 </View>
             }
         >
-            <Image source={mediaUrl(video.poster)} resizeMode='contain' style={FILL} />
-            <VideoView player={player} nativeControls={false} contentFit='contain' style={FILL} />
+            <VideoSurface video={video} player={player} fit='contain' />
         </ExpandingMedia>
     );
 };

@@ -1,13 +1,16 @@
-import { TextInput, useKeyboardShortcut, View } from 'minion-js';
+import { KeyboardAvoidingView, TextInput, View } from 'minion-js';
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { CoveredContext } from '../utils/covered.ts';
 import type { Chat, Message, PhotoMessage } from '../utils/data.ts';
 import { USER_ID } from '../utils/data.ts';
 import { subscribeStream } from '../utils/stream.ts';
+import { TEXT_STYLES } from '../utils/metrics.ts';
 import { useTheme } from '../utils/theme.ts';
+import { useBarInsets } from '../utils/useBarInsets.ts';
+import { useDismiss } from '../utils/useDismiss.ts';
 import { useVoicePlayer } from '../utils/useVoicePlayer.ts';
-import { AppText, TEXT_STYLES } from './AppText.tsx';
+import { AppText } from './AppText.tsx';
 import { Avatar } from './Avatar.tsx';
 import { Composer } from './Composer.tsx';
 import { Header } from './Header.tsx';
@@ -21,9 +24,9 @@ import { TypingRow } from './TypingRow.tsx';
 const STREAM_CHAT_ID = 1;
 const SENT_DELAY_SECONDS = 60;
 
-type ConversationProps = { chat: Chat; initialMessages: Message[] };
+type ConversationProps = { chat: Chat; initialMessages: Message[]; onBack?: () => void };
 
-export const Conversation = ({ chat, initialMessages }: ConversationProps) => {
+export const Conversation = ({ chat, initialMessages, onBack }: ConversationProps) => {
     const { colors } = useTheme();
     const [messages, setMessages] = useState(initialMessages);
     const [typingAuthor, setTypingAuthor] = useState<number | null>(null);
@@ -32,6 +35,7 @@ export const Conversation = ({ chat, initialMessages }: ConversationProps) => {
     const [openPhotoId, setOpenPhotoId] = useState<number>();
     const [mounted] = useState(() => new Map<number, MountedMessage>());
     const voice = useVoicePlayer();
+    const { bottom } = useBarInsets();
     const isCovered = useContext(CoveredContext);
     const isSearching = query !== undefined;
     const search = query?.toLowerCase();
@@ -84,71 +88,79 @@ export const Conversation = ({ chat, initialMessages }: ConversationProps) => {
             },
         ]);
 
-    useKeyboardShortcut('Escape', () => setQuery(undefined), { enabled: isSearching });
+    useDismiss(() => setQuery(undefined), isSearching);
 
     return (
-        <View style={{ flex: 1 }}>
-            <Header>
-                {isSearching ? (
-                    <>
-                        <TextInput
-                            autoFocus
-                            value={query}
-                            placeholder='Search'
-                            placeholderTextColor={colors.muted}
-                            cursorColor={colors.accent}
-                            allowFontScaling={false}
-                            onChangeText={setQuery}
-                            style={{
-                                ...TEXT_STYLES.body,
-                                fontFamily: 'Segoe UI',
-                                flex: 1,
-                                height: 40,
-                                color: colors.text,
-                            }}
-                        />
-                        {search && (
-                            <AppText variant='small' style={{ color: colors.muted }}>
-                                {`${results.length} ${results.length === 1 ? 'result' : 'results'}`}
+        <View style={{ flex: 1, paddingBottom: bottom, backgroundColor: colors.background }}>
+            <KeyboardAvoidingView style={{ flex: 1 }}>
+                <Header>
+                    {isSearching ? (
+                        <>
+                            <TextInput
+                                autoFocus
+                                value={query}
+                                placeholder='Search'
+                                placeholderTextColor={colors.muted}
+                                cursorColor={colors.accent}
+                                allowFontScaling={false}
+                                onChangeText={setQuery}
+                                style={{
+                                    ...TEXT_STYLES.body,
+                                    flex: 1,
+                                    height: 40,
+                                    color: colors.text,
+                                }}
+                            />
+                            {search && (
+                                <AppText variant='small' style={{ color: colors.muted }}>
+                                    {`${results.length} ${results.length === 1 ? 'result' : 'results'}`}
+                                </AppText>
+                            )}
+                            <IconButton
+                                icon='mdi:close'
+                                label='Close search'
+                                onPress={() => setQuery(undefined)}
+                            />
+                        </>
+                    ) : (
+                        <>
+                            {onBack && (
+                                <IconButton icon='mdi:arrow-left' label='Back' onPress={onBack} />
+                            )}
+                            <Avatar file={chat.avatar} size={32} />
+                            <AppText variant='title' numberOfLines={1} style={{ flex: 1 }}>
+                                {chat.title}
                             </AppText>
-                        )}
-                        <IconButton
-                            icon='mdi:close'
-                            label='Close search'
-                            onPress={() => setQuery(undefined)}
+                            <IconButton
+                                icon='mdi:magnify'
+                                label='Search'
+                                onPress={() => setQuery('')}
+                            />
+                        </>
+                    )}
+                </Header>
+                <View style={{ flex: 1 }}>
+                    <MessageList
+                        messages={messages}
+                        group={chat.isGroup}
+                        voice={voice}
+                        mounted={mounted}
+                        covered={isSearching || isCovered}
+                        target={target}
+                        onQuotePress={handleJump}
+                        onPhotoPress={setOpenPhotoId}
+                    />
+                    {typingAuthor !== null && <TypingRow author={typingAuthor} />}
+                    {isSearching && (
+                        <SearchResults
+                            results={results}
+                            query={search ?? ''}
+                            onSelect={handleJump}
                         />
-                    </>
-                ) : (
-                    <>
-                        <Avatar file={chat.avatar} size={32} />
-                        <AppText variant='title' numberOfLines={1} style={{ flex: 1 }}>
-                            {chat.title}
-                        </AppText>
-                        <IconButton
-                            icon='mdi:magnify'
-                            label='Search'
-                            onPress={() => setQuery('')}
-                        />
-                    </>
-                )}
-            </Header>
-            <View style={{ flex: 1 }}>
-                <MessageList
-                    messages={messages}
-                    group={chat.isGroup}
-                    voice={voice}
-                    mounted={mounted}
-                    covered={isSearching || isCovered}
-                    target={target}
-                    onQuotePress={handleJump}
-                    onPhotoPress={setOpenPhotoId}
-                />
-                {typingAuthor !== null && <TypingRow author={typingAuthor} />}
-                {isSearching && (
-                    <SearchResults results={results} query={search ?? ''} onSelect={handleJump} />
-                )}
-            </View>
-            <Composer onSend={handleSend} />
+                    )}
+                </View>
+                <Composer onSend={handleSend} />
+            </KeyboardAvoidingView>
             {openPhotoId !== undefined && (
                 <PhotoViewer
                     photos={photos}

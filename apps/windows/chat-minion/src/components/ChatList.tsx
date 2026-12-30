@@ -21,22 +21,22 @@ type ChatRowProps = {
 const ChatRow = memo(({ chat, selected, unread, onOpen }: ChatRowProps) => {
     const { colors } = useTheme();
 
-    const getBackground = (hovered: boolean) => {
+    const getBackground = (isActive: boolean) => {
         if (selected) return colors.selected;
 
-        return hovered ? colors.hover : undefined;
+        return isActive ? colors.hover : undefined;
     };
 
     return (
         <Pressable
             onPress={() => onOpen(chat.id)}
-            style={({ hovered }) => ({
+            style={({ hovered, pressed }) => ({
                 height: ROW_HEIGHT,
                 flexDirection: 'row',
                 alignItems: 'center',
                 paddingLeft: 12,
                 gap: 12,
-                backgroundColor: getBackground(hovered),
+                backgroundColor: getBackground(hovered || pressed),
             })}
         >
             <Avatar file={chat.avatar} size={48} />

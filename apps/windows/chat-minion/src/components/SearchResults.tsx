@@ -83,11 +83,11 @@ export const SearchResults = ({ results, query, onSelect }: SearchResultsProps) 
                     return (
                         <Pressable
                             onPress={() => onSelect(message.id)}
-                            style={({ hovered }) => ({
+                            style={({ hovered, pressed }) => ({
                                 height: ROW_HEIGHT,
                                 padding: 12,
                                 justifyContent: 'center',
-                                backgroundColor: hovered ? colors.hover : undefined,
+                                backgroundColor: hovered || pressed ? colors.hover : undefined,
                             })}
                         >
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>

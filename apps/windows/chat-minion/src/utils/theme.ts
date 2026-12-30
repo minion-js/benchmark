@@ -40,12 +40,14 @@ export const themes = { light, dark };
 
 type Theme = {
     colors: typeof light;
+    isDark: boolean;
     mode: ThemeMode;
     setMode: (mode: ThemeMode) => void;
 };
 
 export const ThemeContext = createContext<Theme>({
     colors: light,
+    isDark: false,
     mode: 'light',
     setMode: () => {},
 });

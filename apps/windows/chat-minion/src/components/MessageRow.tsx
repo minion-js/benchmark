@@ -4,6 +4,7 @@ import { memo, type ReactNode, useEffect, useState } from 'react';
 
 import { getAvatar, getName, type Message, USER_ID } from '../utils/data.ts';
 import { formatDate } from '../utils/format.ts';
+import { MAX_BUBBLE_WIDTH, SIDE_MARGIN } from '../utils/metrics.ts';
 import { EASING, MESSAGE_DURATION } from '../utils/motion.ts';
 import { useTheme } from '../utils/theme.ts';
 import type { VoicePlayer } from '../utils/useVoicePlayer.ts';
@@ -13,6 +14,7 @@ import { type MessageActions, MessageContent } from './MessageContent.tsx';
 import { MessageMenu } from './MessageMenu.tsx';
 
 const ENTER_OFFSET = 12;
+const GROUP_INDENT = 40;
 const TIMING = { duration: MESSAGE_DURATION, easing: EASING };
 
 const EnteringRow = ({ children }: { children: ReactNode }) => {
@@ -113,16 +115,16 @@ export const MessageRow = memo(
                     style={{
                         flexDirection: 'row',
                         justifyContent: isOwn ? 'flex-end' : 'flex-start',
-                        paddingLeft: group && !isOwn ? 56 : 16,
-                        paddingRight: 16,
+                        paddingLeft: SIDE_MARGIN + (group && !isOwn ? GROUP_INDENT : 0),
+                        paddingRight: SIDE_MARGIN,
                     }}
                 >
                     {showsAuthor && (
-                        <View style={{ position: 'absolute', left: 16, top: 0 }}>
+                        <View style={{ position: 'absolute', left: SIDE_MARGIN, top: 0 }}>
                             <Avatar file={getAvatar(message.author)} size={32} />
                         </View>
                     )}
-                    <Anchor anchor={anchor} style={{ flexShrink: 1, maxWidth: 480 }}>
+                    <Anchor anchor={anchor} style={{ flexShrink: 1, maxWidth: MAX_BUBBLE_WIDTH }}>
                         <MessageMenu message={message}>
                             <MessageContent
                                 message={message}

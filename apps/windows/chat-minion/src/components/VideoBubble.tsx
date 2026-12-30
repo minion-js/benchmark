@@ -1,25 +1,16 @@
-import {
-    type AnchorHandle,
-    Iconify,
-    Image,
-    Pressable,
-    VideoView,
-    type WindowRect,
-} from 'minion-js';
+import { type AnchorHandle, Iconify, Pressable, type WindowRect } from 'minion-js';
 import { createVideoPlayer, type VideoPlayer } from 'minion-js/video';
-import { setWindowFullscreen } from 'minion-js/window';
 import { useEffect, useState } from 'react';
 
 import { mediaUrl, type VideoMessage } from '../utils/data.ts';
 import { fit } from '../utils/fit.ts';
 import { formatDuration, formatTime } from '../utils/format.ts';
+import { setFullscreen } from '../utils/fullscreen.ts';
+import { MEDIA_SIZE } from '../utils/metrics.ts';
 import { useTheme } from '../utils/theme.ts';
 import { FullscreenVideo } from './FullscreenVideo.tsx';
 import { MediaPill } from './MediaPill.tsx';
-
-export const MEDIA_SIZE = { width: 320, height: 320 };
-
-const FILL = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 } as const;
+import { VideoSurface } from './VideoSurface.tsx';
 
 type VideoBubbleProps = {
     message: VideoMessage;
@@ -84,7 +75,7 @@ export const VideoBubble = ({
     useEffect(() => {
         if (!isExpanded || !player) return;
 
-        void setWindowFullscreen(true).then(() => setOrigin(anchor.measureInWindow()));
+        void setFullscreen(true).then(() => setOrigin(anchor.measureInWindow()));
     }, [isExpanded, player, anchor]);
 
     const handlePress = () => {
@@ -96,7 +87,7 @@ export const VideoBubble = ({
         setOrigin(undefined);
         setIsExpanded(false);
         void player!.play();
-        void setWindowFullscreen(false).then(onCollapse);
+        void setFullscreen(false).then(onCollapse);
     };
 
     const isFullscreen = origin !== undefined;
@@ -112,20 +103,12 @@ export const VideoBubble = ({
                 backgroundColor: colors.placeholder,
             }}
         >
-            <Image source={mediaUrl(video.poster)} style={FILL} />
-            {player && !isFullscreen && (
-                <VideoView
-                    player={player}
-                    nativeControls={false}
-                    contentFit='cover'
-                    pointerEvents='none'
-                    style={FILL}
-                />
-            )}
-            <MediaPill side='left' text={formatDuration(video.seconds)}>
-                <Iconify icon='mdi:volume-off' size={14} color='#FFFFFF' />
-            </MediaPill>
-            <MediaPill side='right' text={formatTime(time)} />
+            <VideoSurface video={video} player={isFullscreen ? undefined : player} fit='cover'>
+                <MediaPill side='left' text={formatDuration(video.seconds)}>
+                    <Iconify icon='mdi:volume-off' size={14} color='#FFFFFF' />
+                </MediaPill>
+                <MediaPill side='right' text={formatTime(time)} />
+            </VideoSurface>
             {player && isFullscreen && (
                 <FullscreenVideo
                     video={video}

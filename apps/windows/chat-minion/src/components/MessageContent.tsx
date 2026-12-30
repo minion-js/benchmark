@@ -4,11 +4,12 @@ import type { ReactNode } from 'react';
 import { getName, type LinkPreview, mediaUrl, type Message } from '../utils/data.ts';
 import { fit } from '../utils/fit.ts';
 import { formatDuration, formatTime } from '../utils/format.ts';
+import { LINK_CARD_WIDTH, MEDIA_SIZE, TEXT_STYLES } from '../utils/metrics.ts';
 import { useTheme } from '../utils/theme.ts';
 import type { VoicePlayer } from '../utils/useVoicePlayer.ts';
-import { AppText, TEXT_STYLES } from './AppText.tsx';
+import { AppText } from './AppText.tsx';
 import { MediaPill } from './MediaPill.tsx';
-import { MEDIA_SIZE, VideoBubble } from './VideoBubble.tsx';
+import { VideoBubble } from './VideoBubble.tsx';
 import { VoiceContent } from './VoiceContent.tsx';
 
 const QUOTE_LABELS = {
@@ -19,8 +20,7 @@ const QUOTE_LABELS = {
 };
 
 const MessageText = ({ text }: { text: string }) => {
-    const style = { fontFamily: 'Segoe UI', ...TEXT_STYLES.body };
-    const { width } = measureText(text, style, { allowFontScaling: false });
+    const { width } = measureText(text, TEXT_STYLES.body, { allowFontScaling: false });
 
     // text that wraps shrinks to its longest line, but its bubble stays as wide as it may be
     return <AppText style={{ width, maxWidth: '100%' }}>{text}</AppText>;
@@ -68,12 +68,12 @@ const LinkCard = ({ link }: { link: LinkPreview }) => {
 
     return (
         <>
-            <AppText numberOfLines={1} style={{ maxWidth: 320, color: colors.accent }}>
+            <AppText numberOfLines={1} style={{ maxWidth: LINK_CARD_WIDTH, color: colors.accent }}>
                 {link.url}
             </AppText>
             <View
                 style={{
-                    width: 320,
+                    width: LINK_CARD_WIDTH,
                     maxWidth: '100%',
                     height: 88,
                     marginTop: 6,
