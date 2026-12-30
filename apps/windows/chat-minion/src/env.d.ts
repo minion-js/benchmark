@@ -1,3 +1,3 @@
 interface ImportMeta {
-    env: { PUBLIC_SILENT?: string };
+    env?: { PUBLIC_SILENT?: string };
 }
