@@ -9,6 +9,8 @@ export const createVideoPlayback = (findArea: () => HTMLElement) => {
     const handles = new Set<VideoHandle>();
     const positions = new Map<number, number>();
     let playing: VideoHandle | null = null;
+    // opened by the user, so it goes on while it is visible
+    let opened: VideoHandle | null = null;
     let isStopped = false;
     let isFullScreen = false;
     let timer = 0;
@@ -33,6 +35,7 @@ export const createVideoPlayback = (findArea: () => HTMLElement) => {
 
     const choose = () => {
         if (isStopped || isFullScreen) return;
+        if (opened) return play(opened);
 
         let best: VideoHandle | null = null;
         let bestDistance = Infinity;
@@ -51,6 +54,7 @@ export const createVideoPlayback = (findArea: () => HTMLElement) => {
 
     const handleMove = () => {
         if (isFullScreen) return;
+        if (opened && distanceOf(opened) === Infinity) opened = null;
         if (playing && distanceOf(playing) === Infinity) play(null);
 
         clearTimeout(timer);
@@ -68,6 +72,7 @@ export const createVideoPlayback = (findArea: () => HTMLElement) => {
                 handles.delete(handle);
 
                 if (playing === handle) playing = null;
+                if (opened === handle) opened = null;
             };
         },
         setStopped: (value: boolean) => {
@@ -77,7 +82,10 @@ export const createVideoPlayback = (findArea: () => HTMLElement) => {
             else handleMove();
         },
         setFullScreen: (handle: VideoHandle | null) => {
-            if (handle) play(handle);
+            if (handle) {
+                opened = handle;
+                play(handle);
+            }
 
             isFullScreen = handle !== null;
         },

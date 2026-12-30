@@ -1,5 +1,5 @@
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { memo, useRef } from 'react';
+import { memo, type ReactNode, useRef } from 'react';
 
 import type { Message } from '../types';
 import { nameOf, textOf } from '../utils/data';
@@ -8,7 +8,6 @@ import { formatDate } from '../utils/time';
 const ROW_HEIGHT = 64;
 const OVERSCAN = 8;
 const CONTEXT_LENGTH = 20;
-const LOW_SURROGATE = /^[\uDC00-\uDFFF]/;
 
 export const filterMessages = (messages: Message[], query: string) => {
     const results: number[] = [];
@@ -28,11 +27,15 @@ const highlight = (text: string, query: string) => {
     const lowerText = text.toLowerCase();
     const lowerQuery = query.toLowerCase();
     const first = lowerText.indexOf(lowerQuery);
-    let position = Math.max(0, first - CONTEXT_LENGTH);
+    const isCut = first > CONTEXT_LENGTH;
+    let position = 0;
 
-    if (LOW_SURROGATE.test(text.slice(position))) position++;
+    if (isCut) {
+        const space = text.indexOf(' ', first - CONTEXT_LENGTH - 1);
+        position = space === -1 || space > first ? first : space + 1;
+    }
 
-    const parts = [];
+    const parts: ReactNode[] = isCut ? ['…'] : [];
     let match = first;
 
     while (match !== -1) {
