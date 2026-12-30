@@ -108,7 +108,7 @@ export const Conversation = ({ chat, initialMessages }: ConversationProps) => {
                             }}
                         />
                         {search && (
-                            <AppText style={{ color: colors.muted }}>
+                            <AppText variant='small' style={{ color: colors.muted }}>
                                 {`${results.length} ${results.length === 1 ? 'result' : 'results'}`}
                             </AppText>
                         )}

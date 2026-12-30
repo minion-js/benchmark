@@ -172,6 +172,9 @@ export const MessageList = ({
     const handleContentLayout = (height: number) => {
         heights.current.content = height;
 
+        // rows that turn out lower than estimated also move the list up, without the reader
+        if (height - heights.current.area - offset.current <= END_DISTANCE) isAtEnd.current = true;
+
         if (isAtEnd.current) scrollToEnd();
 
         handleMove();

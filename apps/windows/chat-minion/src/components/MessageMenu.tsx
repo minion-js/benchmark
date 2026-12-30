@@ -19,8 +19,16 @@ const LABELS = ['Reply', 'Copy', 'Forward', 'Delete'];
 const MOTION: PopoverMotion = {
     enterDuration: 150,
     exitDuration: 100,
+    viewportPadding: 0,
     position: (anchor, size, viewport) =>
-        computeAnchoredPosition({ anchor, size, viewport, offset: 0 }),
+        computeAnchoredPosition({
+            anchor,
+            size,
+            viewport,
+            placement: 'right-start',
+            offset: 0,
+            padding: 0,
+        }),
 };
 const ENTER_MOTION = { ...MOTION, easing: EASING };
 const EXIT_MOTION = { ...MOTION, easing: 'linear' } as const;
@@ -68,6 +76,7 @@ export const MessageMenu = ({ message, children }: { message: Message; children:
                             onPress={() => handleSelect(label)}
                             style={({ hovered, highlighted }) => ({
                                 height: 40,
+                                minHeight: 40,
                                 paddingHorizontal: 12,
                                 paddingVertical: 0,
                                 justifyContent: 'center',
