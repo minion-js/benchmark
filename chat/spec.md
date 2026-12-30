@@ -119,7 +119,8 @@ Do not package any. Size / line height / weight:
 
 Times are `HH:MM` in **UTC**. Dates are `12 March 2026`. Long single-line text ends in "…".
 Ignore the system font size setting. Icons are 20 × 20 line icons, any set, colour `muted`.
-Buttons with an icon are 40 × 40.
+Buttons with an icon are 40 × 40. The send icon is `muted`, too.
+The avatar in the header of a conversation is 32 × 32. The user is called "You" in quotes and search results.
 
 ### Windows layout
 
@@ -143,7 +144,8 @@ The list keeps its width.
 A 1 px `line` sits at x = 320 and below both headers, inside their 56 px.
 Centres used by the driver: settings (292, 28), search (1172, 28), send (1172, 772),
 composer (720, 772), chat row *n* (160, 92 + 72 × (*n* − 1)) while the list is at the top.
-At launch no chat is open and the right side shows "Select a chat" in `muted`, centred.
+New-messages button (1164, 708), with a composer of one line and no typing row.
+At launch no chat is open and the right side shows "Select a chat" in `muted`, centred on `canvas`.
 
 ### Android layout
 
@@ -176,23 +178,26 @@ The order, preview and time of a row never change.
 - Side margin 16 (W), 8 (A). Own messages right, others left.
 - Gap 4 after a message of the same author, 12 after another author.
 - Group chat only: others are indented by 40. The first message of a run shows the author name
-  as the first line in the bubble and a 32 × 32 avatar beside the top of the bubble. In a run
-  of `emoji` and `sticker` messages, only the avatar is shown.
+  as the first line in the bubble and a 32 × 32 avatar beside the top of the bubble. If that
+  message has no bubble (`emoji`, `sticker`, `photo`, `video`), only the avatar is shown and the
+  run has no name.
 - Bubble padding 12 sideways, 8 above and below. Maximum bubble width 480 (W), 300 (A).
-  A bubble is as wide as its content needs.
+  Text that wraps makes the bubble as wide as its maximum. Text on one line makes it as wide as
+  its content. In a narrow window the maximum is the space between the margins.
 - The time is always on its own line, right-aligned, 14 high. No text flows around it.
 - A day change adds a centred pill: height 24, padding 10, radius 12, `background`, Small in
-  `muted`, 12 above and below.
+  `muted`, 12 above and below. These 12 replace the gap between the messages. The first message
+  of a chat has a pill, too. A new day starts a new run, also for the same author.
 - There are 12 px below the last message.
 
 | Kind | Content |
 | --- | --- |
 | Text | Body. Selection is not required |
 | Emoji | No bubble. Large emoji, time below |
-| Reply | Quote box above the text: height 44, radius 6, `inset`, 3 px `accent` bar at the left, padding 8, author and one line of text ("Photo", "Video", "Voice message" or "Sticker" when it has none). 6 below it. A click scrolls to the original and centres it |
+| Reply | Quote box above the text: height 44, radius 6, `inset`, 3 px `accent` bar at the left, 8 from the bar and from the right edge, author and one line of text, the two lines centred vertically ("Photo", "Video", "Voice message" or "Sticker" when it has none). 6 below it. A click jumps to the original and centres it, without an animation |
 | Link | Text, then the URL on its own line in `accent` (one line), then 6, then a card: width 320 (W), 276 (A), height 88, radius 8, `inset`. Image 72 × 72, centre crop, radius 6, 8 from the edges. Right of it: title (one line), description (Body, `muted`, one line), site (Small, `muted`). A click does nothing |
-| Photo | No padding and no bubble colour. Radius 14. Scaled to fit 320 × 320 (W), 260 × 320 (A), keeping its shape. The time lies in the bottom right corner in a pill of `#000000` at 50% with white text |
-| Video | Like a photo. Duration `0:10` bottom left and time bottom right, same pills. A muted-speaker icon follows the duration |
+| Photo | No padding and no bubble colour. Radius 14. Scaled to fit 320 × 320 (W), 260 × 320 (A), keeping its shape. The time lies in the bottom right corner in a pill of `#000000` at 50% with white text: height 20, padding 8, fully round, 8 from the edges |
+| Video | Like a photo. Duration `0:10` bottom left and time bottom right, same pills. A muted-speaker icon, 14 × 14, follows the duration after 4 |
 | Voice | Bubble content 260 wide, 40 high: round 40 × 40 `accent` play or pause button, 12, then the wave: 48 bars, 2 wide, gap 2, height = level, centred vertically. The duration shares the line of the time, at the left |
 | Sticker | No bubble. 160 × 160, time below. Loops at 24 frames per second while any part is visible |
 
@@ -224,7 +229,10 @@ message list, without an animation.
 - When the list is within 80 px of the end, new messages keep it at the end.
   Otherwise the position on screen stays exactly where it is and a round 40 × 40 button with an
   arrow and the count of new messages appears, 16 from the bottom right.
-- Scroll bars: whatever the framework shows by default.
+  The 16 count from the edges of the message area, also when a scroll bar takes space.
+  A click on the button jumps to the end, without an animation.
+- Scroll bars: whatever the framework shows by default. Their look may differ. Where a scroll bar
+  takes space, the right margins of rows and messages count from it.
 
 ### Loading and caches
 
@@ -253,13 +261,16 @@ header and composer). At most one video plays.
 - A playing video goes on while the list moves, until it is no longer visible. Then it pauses
   and keeps its position and last frame. When it is chosen again it continues.
 - The poster stays until the first frame of the video can be drawn. No black or empty frame between.
+- A video that was opened in full screen goes on in the list afterwards until it is no longer
+  visible, also when another video is closer to the centre and when the list moves.
+- A video whose row was removed may show its poster again until it continues.
 - A conversation that is left, a window that is minimized or an app in the background plays nothing.
 
 ### Full-screen video
 
 A click or tap on a video opens it: W the window fills the monitor without borders, A the bars
 hide. The video grows from its place in 250 ms, keeps its shape on black and continues from its
-position with sound at 50%.
+position with sound at 50%. A video that was not playing starts from its position.
 
 Controls lie at the bottom, height 72, `#000000` at 60%: play or pause, position, timeline
 (4 px high, `accent`), duration, volume, exit. They appear on pointer movement or tap and hide
@@ -288,13 +299,15 @@ window. The viewer pages through all photos of the chat.
 - The decoded photo must have at least one pixel for each screen pixel at the current zoom, up to
   the size of the file.
 - Only the current photo and its two neighbours stay decoded.
-- Escape (W) or back (A) closes it with the same animation backwards.
+- Escape (W) or back (A) closes it with the same animation backwards, to the place of the current
+  photo. If the row of that photo is gone, it goes to the place the viewer was opened from.
 
 ### Voice messages
 
 The played part of the wave is `accent`, the rest `muted`. The edge moves every frame, also
 within a bar. Playback goes on while the list scrolls and when the row is gone.
 Starting another message stops the first. At the end the wave returns to the start.
+Leaving the chat stops the playback.
 
 ### Writing
 
@@ -309,15 +322,16 @@ Starting another message stops the first. At the end the wave returns to the sta
 ### Search
 
 The header button turns the header of the conversation into a text field with a count and a
-close button. The field has the focus. Below, results cover the messages.
+close button. The field has the focus. Below, results cover the messages, not the composer.
 
 - Every key filters all messages of the chat in memory, without a delay or a worker that would
   show an older query. Compare `text` without case, anywhere in the word.
 - Newest first. Row height 64, padding 12: author (Name) and date (Small), then one line of
-  Body that starts at most 20 characters before the first match. All matches in that line have a
-  `match` background.
+  Body that starts at most 20 characters before the first match, always at the beginning of a
+  word. If text was cut there, "…" stands directly before it and does not count. All matches in
+  that line have a `match` background.
 - The count reads "60 results". An empty field shows no results and no count.
-- A click on a result closes the search and scrolls to the message, centred.
+- A click on a result closes the search and jumps to the message, centred, without an animation.
   Escape (W) or back (A) closes the search.
 
 ### Menu, settings and theme
@@ -327,7 +341,7 @@ close button. The field has the focus. Below, results cover the messages.
   40: Reply, Copy, Forward, Delete. Copy copies the text. All four close the menu. It opens in 150 ms from 90% size
   and transparent, and closes in 100 ms by fading. Escape, back or a click outside closes it.
 - Settings has a back button and three rows of 56 with radio buttons: System, Light, Dark.
-  W: it covers the right side. The first start uses Light.
+  W: it covers the right side, and the settings button closes it as well. The first start uses Light.
 - A theme change is one step: every colour changes in the same frame.
 
 ### Animations
@@ -367,11 +381,11 @@ Input rates:
 | 3 | Open chat | List at the top | Click row 1 | "This is the last message." at the bottom and every visible image |
 | 4 | History | Chat 1, open and quiet | Wheel up 10 s. A: 10 flings | Every visible image shown |
 | 5 | Video in the list | List at the top | Click row 2. After 3 s wheel up 300 px, wait 2 s. Do this 3 times | Last pause is over |
-| 6 | Full-screen video | Chat 2, film plays | Click the film, 5 s, Right, 3 s, Right, 3 s, Up, Escape, 2 s | Film plays in the list |
+| 6 | Full-screen video | Chat 2, quiet apart from the playing clip, the film in view | Click the film, 5 s, Right, 3 s, Right, 3 s, Up, Escape, 2 s | Film plays in the list |
 | 7 | Photo viewer | Chat 3, quiet, then the last photo opened | Left 19 times, one every 400 ms. Double click the centre, drag 400 px, double click | Photo 1 fits the window |
 | 8 | Voice | Chat 4, quiet | Play on the lowest voice message. After 1 s wheel up 4 s, down 4 s | Quiet apart from the wave |
 | 9 | Write and send | Chat 1, quiet | Click the composer, type the text below, one key every 100 ms, Enter | New message at the end, empty field |
-| 10 | Message rain | Chat 1, quiet | Start the stream for 10 s. After 4 s wheel up 2 s, then down 4 s | Stream over, list at its end |
+| 10 | Message rain | Chat 1, quiet | Start the stream for 10 s. After 4 s wheel up 2 s, then down 4 s. 500 ms after the last message click the new-messages button | Stream over, list at its end |
 | 11 | Search | Chat 1, quiet | Click search, type `harbour`, one key every 250 ms | "60 results" |
 | 12a | Theme | Chat 1, settings open | Click Dark, 1 s, Light, 1 s | Light |
 | 12b | Menu | Chat 1, quiet | Right click or long press the last message, 500 ms, close. 3 times | Quiet |
@@ -418,8 +432,8 @@ may differ by 1 px, and colours by 3 of 255.
 | 3 | The last message 12 px above the composer, no placeholder |
 | 4 | Every photo in view with the number of its file name, no placeholder |
 | 5 | One playing video with a number above 0, all others with their poster or last frame |
-| 6a | Full screen, number about 300 above the one at the click, controls hidden |
-| 6b | Number at least 1,200 above that after two seeks, back in the list without a poster |
+| 6a | Full screen, number about 300 above the one at the click (0 for a film that was not playing, less the time to its first frame), controls hidden |
+| 6b | Number at least 1,200 above that after two seeks, the film plays in the list without a poster |
 | 7 | Photo 1 fitted, black around it. At 2.5× the edges of its cells are sharp |
 | 8 | One wave partly `accent`, button shows pause |
 | 9 | Two-line message at the right, field with one line and placeholder |
