@@ -1,0 +1,7 @@
+{
+    "environment": "bare",
+    "cxxNamespace": ["app", "chatkit"],
+    "apple": { "moduleName": "ChatKit" },
+    "android": { "namespace": ["app", "chatkit"], "cxxLibName": "ChatKit" },
+    "ignorePaths": ["**/node_modules"]
+}

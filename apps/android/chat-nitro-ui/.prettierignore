@@ -1,0 +1,5 @@
+.nitro/
+Modules/*/nitrogen/
+android/
+src/data/
+bun.lock

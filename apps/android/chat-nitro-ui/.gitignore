@@ -1,0 +1,11 @@
+node_modules/
+.nitro/
+*.tsbuildinfo
+nitro-env.d.ts
+src/data/
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/**/build/
+android/**/.cxx/
+android/app/src/main/assets/

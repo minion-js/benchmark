@@ -1,0 +1,28 @@
+{
+    "name": "chat-nitro-ui",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "workspaces": [
+        "Modules/*"
+    ],
+    "scripts": {
+        "data": "node scripts/data.mjs",
+        "postinstall": "nitro-ui prepare",
+        "android": "nitro-ui android",
+        "test": "node --test test/*.test.ts",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "app-chatkit": "workspace:*",
+        "nitro-networking": "0.8.0",
+        "nitro-ui-cli": "0.8.0",
+        "nitro-ui-navigation": "0.8.0",
+        "nitro-ui-renderer": "0.8.0",
+        "react": "19.3.0"
+    },
+    "devDependencies": {
+        "@types/react": "19.3.0",
+        "typescript": "7.0.2"
+    }
+}
