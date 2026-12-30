@@ -120,7 +120,7 @@ export const Conversation = ({ chat, initialMessages }: ConversationProps) => {
                     </>
                 ) : (
                     <>
-                        <Avatar file={chat.avatar} size={40} />
+                        <Avatar file={chat.avatar} size={32} />
                         <AppText variant='title' numberOfLines={1} style={{ flex: 1 }}>
                             {chat.title}
                         </AppText>

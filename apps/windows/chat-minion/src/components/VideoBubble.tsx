@@ -123,7 +123,7 @@ export const VideoBubble = ({
                 />
             )}
             <MediaPill side='left' text={formatDuration(video.seconds)}>
-                <Iconify icon='mdi:volume-off' size={12} color='#FFFFFF' />
+                <Iconify icon='mdi:volume-off' size={14} color='#FFFFFF' />
             </MediaPill>
             <MediaPill side='right' text={formatTime(time)} />
             {player && isFullscreen && (

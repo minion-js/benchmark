@@ -1,4 +1,4 @@
-import { type AnchorHandle, Image, Pressable, View } from 'minion-js';
+import { type AnchorHandle, Image, measureText, Pressable, View } from 'minion-js';
 import type { ReactNode } from 'react';
 
 import { getName, type LinkPreview, mediaUrl, type Message } from '../utils/data.ts';
@@ -6,7 +6,7 @@ import { fit } from '../utils/fit.ts';
 import { formatDuration, formatTime } from '../utils/format.ts';
 import { useTheme } from '../utils/theme.ts';
 import type { VoicePlayer } from '../utils/useVoicePlayer.ts';
-import { AppText } from './AppText.tsx';
+import { AppText, TEXT_STYLES } from './AppText.tsx';
 import { MediaPill } from './MediaPill.tsx';
 import { MEDIA_SIZE, VideoBubble } from './VideoBubble.tsx';
 import { VoiceContent } from './VoiceContent.tsx';
@@ -16,6 +16,14 @@ const QUOTE_LABELS = {
     video: 'Video',
     voice: 'Voice message',
     sticker: 'Sticker',
+};
+
+const MessageText = ({ text }: { text: string }) => {
+    const style = { fontFamily: 'Segoe UI', ...TEXT_STYLES.body };
+    const { width } = measureText(text, style, { allowFontScaling: false });
+
+    // text that wraps shrinks to its longest line, but its bubble stays as wide as it may be
+    return <AppText style={{ width, maxWidth: '100%' }}>{text}</AppText>;
 };
 
 const Quote = ({ message, onPress }: { message: Message; onPress: () => void }) => {
@@ -205,7 +213,7 @@ export const MessageContent = ({
                 {quoted && (
                     <Quote message={quoted} onPress={() => actions.onQuotePress(quoted.id)} />
                 )}
-                <AppText>{message.text}</AppText>
+                <MessageText text={message.text} />
                 {message.kind === 'link' && <LinkCard link={message.link} />}
             </>
         );

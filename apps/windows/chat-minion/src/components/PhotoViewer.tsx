@@ -89,7 +89,7 @@ export const PhotoViewer = ({ photos, initialId, getPlace, onClosed }: PhotoView
     };
 
     const close = () => {
-        setOrigin(getPlace(photos[index].id));
+        setOrigin(getPlace(photos[index].id) ?? origin);
         setIsOpen(false);
     };
 
