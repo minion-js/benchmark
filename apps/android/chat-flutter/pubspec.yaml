@@ -1,0 +1,16 @@
+name: chat_flutter
+description: The chat app of the benchmark in Flutter.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  chat:
+    path: ../../shared/chat-flutter
+
+flutter:
+  uses-material-design: true

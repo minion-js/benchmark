@@ -54,4 +54,5 @@ specification.
 - Flutter keeps no encoded files, so a zoomed photo is loaded again for its larger size.
 - Requests for images are not cancelled when their row is gone. `NetworkImage` cannot do that.
 - Scroll bars on Windows lie over the content and take no space.
+- The radio buttons in the settings are those of Material.
 - Android has no volume control in full screen. The volume keys change the system volume.
