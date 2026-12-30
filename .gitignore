@@ -32,3 +32,4 @@ apps/android/flutter/.flutter-plugins*
 apps/android/flutter/android/gradle/wrapper/gradle-wrapper.jar
 apps/android/flutter/android/gradlew*
 apps/android/rn/android/app/.cxx/
+chat/data/
