@@ -71,7 +71,11 @@ class _VideoContentState extends State<VideoContent>
     // full screen sets its own volume
     if (!_isFullScreen) await player.setVolume(0);
     await player.setLooping(true);
-    await player.initialize();
+
+    final initialized = player.initialize();
+    // media_kit waits for the next frame, and a chat at rest draws none
+    WidgetsBinding.instance.scheduleFrame();
+    await initialized;
 
     if (!mounted) return;
     if (start > Duration.zero) await player.seekTo(start);
