@@ -82,7 +82,8 @@ December 31, 2026 · Xiaomi 2107113SR · Android 14 · 120 Hz. The same chat app
 Only cold start, chat list, open chat and message rain were measured. Three rounds, values marked ¹ have one.
 
 **Minion was measured about two hours after the others**, on the same phone with the same driver. Small
-differences between Minion and the others can come from that. Minion uses more CPU and memory than Flutter in the chat list.
+differences between Minion and the others can come from that. Its chat list ran in three series and the table has the best one; over all
+nine runs the middle value is 0.23%, the same as Flutter. Minion uses more CPU and memory than Flutter in the chat list.
 React Native and NitroUI scroll a shorter distance with the same swipes.
 [Details and check runs](docs/chat.md#chat-app-on-android) · [Data](results/android/chat) · [Method](chat/measuring.md#android)
 
