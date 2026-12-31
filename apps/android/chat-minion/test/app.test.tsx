@@ -4,7 +4,15 @@ import { afterEach, beforeEach, test } from 'node:test';
 
 import { getSystemMetrics } from 'minion-js';
 import { BackHandler } from 'minion-js/back-handler';
-import { act, advanceTimers, cleanup, fireEvent, render, screen } from 'minion-js/testing';
+import {
+    act,
+    advanceTimers,
+    cleanup,
+    fireEvent,
+    mockPlugin,
+    render,
+    screen,
+} from 'minion-js/testing';
 
 import App from '../../../windows/chat-minion/src/App.tsx';
 import { router } from '../../../windows/chat-minion/src/router.ts';
@@ -114,4 +122,53 @@ test('the composer stands on the navigation bar and on the keyboard', async () =
 
     await setMetrics(KEYBOARD);
     assert.equal(getBottom(), HEIGHT - KEYBOARD - gap);
+});
+
+test('a video gives its player back out of view and goes on when it returns', async () => {
+    const calls: string[] = [];
+    let created = 0;
+
+    mockPlugin('Media3', {
+        create: () => {
+            calls.push(`create ${++created}`);
+
+            return { id: created, state: { position: 0 } };
+        },
+        state: () => ({ position: 4 }),
+        command: (id: number, command: string, { position = 4 }: { position?: number }) => {
+            calls.push(command === 'seek' ? `seek ${id} to ${position}` : `${command} ${id}`);
+
+            return { position };
+        },
+        release: (id: number) => {
+            calls.push(`release ${id}`);
+        },
+    });
+
+    await act(() => (globalThis as any).__minionAppState('active'));
+    await openChat('Everything');
+
+    const list = screen.getAllByRole('scrollview').at(-1)!;
+    const end = list.node.scroll!;
+    const scrollUp = async (distance: number) => {
+        calls.length = 0;
+        await fireEvent.scroll(list, { y: end - distance });
+        await advanceTimers(500);
+    };
+
+    assert.deepEqual(calls, ['create 1', 'play 1']);
+
+    // just beyond the edge
+    await scrollUp(500);
+    assert.deepEqual(calls, ['pause 1']);
+
+    await scrollUp(0);
+    assert.deepEqual(calls, ['play 1']);
+
+    await scrollUp(700);
+    assert.equal(has('button', 'Video'), true);
+    assert.deepEqual(calls, ['pause 1', 'release 1']);
+
+    await scrollUp(0);
+    assert.deepEqual(calls, ['create 2', 'seek 2 to 4', 'play 2']);
 });

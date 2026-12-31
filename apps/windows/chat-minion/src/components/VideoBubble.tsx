@@ -23,7 +23,9 @@ type VideoBubbleProps = {
     message: VideoMessage;
     anchor: AnchorHandle;
     playing: boolean;
-    // the seconds at which the videos of this chat stopped, for rows that come back
+    // has a player, a video that is far out of view gives it back
+    loaded: boolean;
+    // the seconds at which the videos of this chat stopped, for videos that come back
     positions: Map<number, number>;
     onExpand: (id: number) => void;
     onCollapse: () => void;
@@ -33,6 +35,7 @@ export const VideoBubble = ({
     message,
     anchor,
     playing,
+    loaded,
     positions,
     onExpand,
     onCollapse,
@@ -40,16 +43,13 @@ export const VideoBubble = ({
     const { colors } = useTheme();
     const { id, video, time } = message;
     const window = useWindowDimensions();
-    const [wasStarted, setWasStarted] = useState(false);
     const [player, setPlayer] = useState<VideoPlayer>();
     const [isExpanded, setIsExpanded] = useState(false);
     const [origin, setOrigin] = useState<WindowRect | null>();
     const [isPosterReady, setIsPosterReady] = useState(false);
 
-    if (playing && !wasStarted) setWasStarted(true);
-
     useEffect(() => {
-        if (!wasStarted) return;
+        if (!loaded) return;
 
         const created = createVideoPlayer({
             items: [{ uri: mediaUrl(video.file) }],
@@ -58,24 +58,25 @@ export const VideoBubble = ({
             audioFocus: false,
             mediaSession: false,
             progressInterval: 250,
-        });
-
-        void created.then(async (value) => {
+        }).then(async (value) => {
             const position = positions.get(id);
 
             if (position) await value.seekTo(position);
 
-            setPlayer(value);
+            return value;
         });
+
+        void created.then(setPlayer);
 
         return () => {
             void created.then((value) => {
+                setPlayer(undefined);
                 positions.set(id, value.state.position);
 
                 return value.release();
             });
         };
-    }, [wasStarted, video.file, positions, id]);
+    }, [loaded, video.file, positions, id]);
 
     useEffect(() => {
         if (player) void (playing ? player.play() : player.pause());

@@ -124,6 +124,7 @@ type MessageContentProps = {
     authorName: string | undefined;
     own: boolean;
     playing: boolean;
+    videoLoaded: boolean;
     voice: VoicePlayer;
     anchor: AnchorHandle;
     actions: MessageActions;
@@ -135,6 +136,7 @@ export const MessageContent = ({
     authorName,
     own,
     playing,
+    videoLoaded,
     voice,
     anchor,
     actions,
@@ -177,6 +179,7 @@ export const MessageContent = ({
                 message={message}
                 anchor={anchor}
                 playing={playing}
+                loaded={videoLoaded}
                 positions={actions.videoPositions}
                 onExpand={actions.onVideoExpand}
                 onCollapse={actions.onVideoCollapse}

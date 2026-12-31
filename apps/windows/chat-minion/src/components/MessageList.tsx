@@ -66,7 +66,7 @@ export const MessageList = ({
     const [unseenCount, setUnseenCount] = useState(0);
     const [reachedTarget, setReachedTarget] = useState<JumpTarget>();
     const [videoPositions] = useState(() => new Map<number, number>());
-    const { playingId, handleMove, expand, collapse } = useVisibleVideo(area, mounted);
+    const { playingId, loadedIds, handleMove, expand, collapse } = useVisibleVideo(area, mounted);
     const isAtEnd = useRef(true);
     const appendedAt = useRef(-Infinity);
     const offset = useRef(0);
@@ -194,6 +194,7 @@ export const MessageList = ({
                         (isAtEnd.current || message.id < 0)
                     }
                     playing={message.id === playingId}
+                    videoLoaded={loadedIds.includes(message.id)}
                     voice={voice}
                     mounted={mounted}
                     actions={actions}
@@ -201,7 +202,7 @@ export const MessageList = ({
                 />
             );
         },
-        [messages, group, playingId, voice, mounted, actions, jump, handleTargetLayout],
+        [messages, group, playingId, loadedIds, voice, mounted, actions, jump, handleTargetLayout],
     );
 
     return (

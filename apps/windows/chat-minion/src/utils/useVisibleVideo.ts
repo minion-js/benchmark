@@ -6,6 +6,8 @@ import { CoveredContext } from './covered.ts';
 
 const REST_DELAY = 100;
 const VISIBLE_SHARE = 0.6;
+// how far a video may leave the area before its player goes, as far as Flutter keeps rows
+const LOADED_MARGIN = 250;
 
 const isVisible = (video: WindowRect, area: WindowRect) => {
     const top = Math.max(video.y, area.y);
@@ -14,14 +16,23 @@ const isVisible = (video: WindowRect, area: WindowRect) => {
     return bottom - top >= video.height * VISIBLE_SHARE;
 };
 
+const isNear = (video: WindowRect, area: WindowRect) =>
+    video.y + video.height > area.y - LOADED_MARGIN &&
+    video.y < area.y + area.height + LOADED_MARGIN;
+
 export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, MountedMessage>) => {
     const [playingId, setPlayingId] = useState<number>();
+    const [loadedIds, setLoadedIds] = useState<number[]>([]);
     const isCovered = useContext(CoveredContext);
     const expandedId = useRef<number>(undefined);
     // the video that came back from full screen plays on until it is out of view
     const keptId = useRef<number>(undefined);
     const canPlay = useRef(true);
     const restTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+    if (playingId !== undefined && !loadedIds.includes(playingId)) {
+        setLoadedIds([...loadedIds, playingId]);
+    }
 
     const chooseVideo = useCallback(() => {
         if (!canPlay.current || expandedId.current !== undefined) return;
@@ -77,6 +88,18 @@ export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, Mounted
 
             return undefined;
         });
+
+        const areaRect = area.measureInWindow()!;
+
+        setLoadedIds((ids) => {
+            const nearIds = ids.filter((id) => {
+                const rect = mounted.get(id)?.anchor.measureInWindow();
+
+                return rect && isNear(rect, areaRect);
+            });
+
+            return nearIds.length === ids.length ? ids : nearIds;
+        });
     }, [area, mounted, restart]);
 
     useEffect(() => {
@@ -108,5 +131,5 @@ export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, Mounted
         restart();
     }, [restart]);
 
-    return { playingId, handleMove, expand, collapse };
+    return { playingId, loadedIds, handleMove, expand, collapse };
 };

@@ -70,6 +70,7 @@ type MessageRowProps = {
     group: boolean;
     entering: boolean;
     playing: boolean;
+    videoLoaded: boolean;
     voice: VoicePlayer;
     mounted: Map<number, MountedMessage>;
     actions: MessageActions;
@@ -85,6 +86,7 @@ export const MessageRow = memo(
         group,
         entering,
         playing,
+        videoLoaded,
         voice,
         mounted,
         actions,
@@ -143,6 +145,7 @@ export const MessageRow = memo(
                                 authorName={showsAuthor ? getName(message.author) : undefined}
                                 own={isOwn}
                                 playing={playing}
+                                videoLoaded={videoLoaded}
                                 voice={voice}
                                 anchor={anchor}
                                 actions={actions}
