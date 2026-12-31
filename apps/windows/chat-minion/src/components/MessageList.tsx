@@ -1,5 +1,6 @@
 import {
     Anchor,
+    getSystemMetrics,
     Iconify,
     Pressable,
     ScrollView,
@@ -32,6 +33,8 @@ const END_DISTANCE = 80;
 // a scroll beyond the content stops at its end
 const END = Number.MAX_SAFE_INTEGER;
 
+export type JumpTarget = { id: number; closesKeyboard: boolean };
+
 type MessageListProps = {
     messages: Message[];
     group: boolean;
@@ -39,7 +42,7 @@ type MessageListProps = {
     mounted: Map<number, MountedMessage>;
     covered: boolean;
     // a new object scrolls to this message and centres it
-    target: { id: number } | undefined;
+    target: JumpTarget | undefined;
     onQuotePress: (id: number) => void;
     onPhotoPress: (id: number) => void;
 };
@@ -61,16 +64,20 @@ export const MessageList = ({
         duration: 0,
     });
     const [unseenCount, setUnseenCount] = useState(0);
-    const [retainedId, setRetainedId] = useState<number>();
+    const [reachedTarget, setReachedTarget] = useState<JumpTarget>();
     const [videoPositions] = useState(() => new Map<number, number>());
     const { playingId, handleMove, expand, collapse } = useVisibleVideo(area, mounted);
     const isAtEnd = useRef(true);
     const appendedAt = useRef(-Infinity);
     const offset = useRef(0);
-    const heights = useRef({ area: 0, content: 0 });
+    // the keyboard that closes after a jump only uncovers more rows
+    const keepsTop = useRef(false);
+    // full is the height of the area without the keyboard
+    const heights = useRef({ area: 0, full: 0, content: 0 });
     const initialCount = useRef(messages.length);
     // sent messages have ids below 0, the server does not know them
     const messageCount = useRef(messages.length);
+    const jump = target === reachedTarget ? undefined : target;
 
     const itemKeys = useMemo(() => messages.map(({ id }) => id), [messages]);
 
@@ -99,42 +106,25 @@ export const MessageList = ({
     }, [messages]);
 
     useEffect(() => {
-        if (!target) return;
-
-        let frame = 0;
-
-        isAtEnd.current = false;
-        setRetainedId(target.id);
-
-        // rows get their real heights when they are built, so the place settles in a few steps
-        const approach = () => {
-            const row = mounted.get(target.id)?.anchor.measureInWindow();
-            const areaRect = area.measureInWindow()!;
-
-            if (!row) {
-                frame = requestAnimationFrame(approach);
-
-                return;
-            }
-
-            const distance = row.y + row.height / 2 - (areaRect.y + areaRect.height / 2);
-            const maximum = heights.current.content - heights.current.area;
-            const next = Math.min(maximum, Math.max(0, offset.current + distance));
-
-            if (Math.abs(next - offset.current) < 1) {
-                setRetainedId(undefined);
-
-                return;
-            }
-
-            setScrollTo({ offset: next, duration: 0 });
-            frame = requestAnimationFrame(approach);
-        };
-
-        frame = requestAnimationFrame(approach);
+        const frame = requestAnimationFrame(() => setReachedTarget(target));
 
         return () => cancelAnimationFrame(frame);
-    }, [target, mounted, area]);
+    }, [target]);
+
+    // runs again when a row above gets its real height, all before the next picture
+    const handleTargetLayout = useCallback(
+        (y: number, height: number) => {
+            const { area: areaHeight, full, content } = heights.current;
+            const shownHeight = jump!.closesKeyboard ? full : areaHeight;
+            const centred = y + (height - shownHeight) / 2;
+
+            isAtEnd.current = false;
+            keepsTop.current = shownHeight > areaHeight;
+            offset.current = Math.max(0, Math.min(content - shownHeight, centred));
+            setScrollTo({ offset: offset.current, duration: 0 });
+        },
+        [jump],
+    );
 
     const scrollToEnd = () => {
         const isEntering = performance.now() - appendedAt.current < MESSAGE_DURATION;
@@ -165,8 +155,12 @@ export const MessageList = ({
 
         heights.current.area = height;
 
+        if (!getSystemMetrics().keyboardHeight) heights.current.full = height;
+        if (change > 0) keepsTop.current = false;
+
         if (isAtEnd.current) scrollToEnd();
-        else setScrollTo({ offset: Math.max(0, offset.current + change), duration: 0 });
+        else if (!keepsTop.current)
+            setScrollTo({ offset: Math.max(0, offset.current + change), duration: 0 });
     };
 
     const handleContentLayout = (height: number) => {
@@ -203,10 +197,11 @@ export const MessageList = ({
                     voice={voice}
                     mounted={mounted}
                     actions={actions}
+                    onBubbleLayout={message.id === jump?.id ? handleTargetLayout : undefined}
                 />
             );
         },
-        [messages, group, playingId, voice, mounted, actions],
+        [messages, group, playingId, voice, mounted, actions, jump, handleTargetLayout],
     );
 
     return (
@@ -229,7 +224,7 @@ export const MessageList = ({
                     <VirtualizedList
                         itemKeys={itemKeys}
                         estimatedRowHeight={ESTIMATED_ROW_HEIGHT}
-                        retainedItemKey={retainedId}
+                        retainedItemKey={jump?.id}
                         renderItem={renderItem}
                     />
                 </View>

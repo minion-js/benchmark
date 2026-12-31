@@ -65,6 +65,13 @@ test('the list and a chat are two pages', async () => {
     assert.equal(has('button', 'Settings'), true);
 });
 
+test('the header and the composer do not wait for the messages', async () => {
+    globalThis.fetch = () => new Promise(() => {});
+    await openChat('Everything');
+    assert.equal(has('button', 'Back'), true);
+    assert.equal(has('button', 'Send'), true);
+});
+
 test('a long press opens the menu and back closes it', async () => {
     await openChat('Everything');
     await fireEvent.longPress(screen.getAllByText('This is the last message.').at(-1)!);

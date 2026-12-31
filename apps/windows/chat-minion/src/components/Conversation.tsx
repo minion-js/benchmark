@@ -2,8 +2,7 @@ import { KeyboardAvoidingView, TextInput, View } from 'minion-js';
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { CoveredContext } from '../utils/covered.ts';
-import type { Chat, Message, PhotoMessage } from '../utils/data.ts';
-import { USER_ID } from '../utils/data.ts';
+import { chats, loadMessages, type Message, type PhotoMessage, USER_ID } from '../utils/data.ts';
 import { subscribeStream } from '../utils/stream.ts';
 import { TEXT_STYLES } from '../utils/metrics.ts';
 import { useTheme } from '../utils/theme.ts';
@@ -15,7 +14,7 @@ import { Avatar } from './Avatar.tsx';
 import { Composer } from './Composer.tsx';
 import { Header } from './Header.tsx';
 import { IconButton } from './IconButton.tsx';
-import { MessageList } from './MessageList.tsx';
+import { type JumpTarget, MessageList } from './MessageList.tsx';
 import type { MountedMessage } from './MessageRow.tsx';
 import { PhotoViewer } from './PhotoViewer.tsx';
 import { SearchResults } from './SearchResults.tsx';
@@ -24,30 +23,37 @@ import { TypingRow } from './TypingRow.tsx';
 const STREAM_CHAT_ID = 1;
 const SENT_DELAY_SECONDS = 60;
 
-type ConversationProps = { chat: Chat; initialMessages: Message[]; onBack?: () => void };
+type ConversationProps = { chatId: number; onBack?: () => void };
 
-export const Conversation = ({ chat, initialMessages, onBack }: ConversationProps) => {
+export const Conversation = ({ chatId, onBack }: ConversationProps) => {
     const { colors } = useTheme();
-    const [messages, setMessages] = useState(initialMessages);
+    // empty until they are loaded, the header and the composer do not wait for them
+    const [messages, setMessages] = useState<Message[]>([]);
     const [typingAuthor, setTypingAuthor] = useState<number | null>(null);
     const [query, setQuery] = useState<string>();
-    const [target, setTarget] = useState<{ id: number }>();
+    const [target, setTarget] = useState<JumpTarget>();
     const [openPhotoId, setOpenPhotoId] = useState<number>();
     const [mounted] = useState(() => new Map<number, MountedMessage>());
     const voice = useVoicePlayer();
     const { bottom } = useBarInsets();
     const isCovered = useContext(CoveredContext);
+    const chat = chats.find(({ id }) => id === chatId)!;
+    const isLoaded = messages.length > 0;
     const isSearching = query !== undefined;
     const search = query?.toLowerCase();
 
     useEffect(() => {
-        if (chat.id !== STREAM_CHAT_ID) return;
+        void loadMessages(chatId).then(setMessages);
+    }, [chatId]);
+
+    useEffect(() => {
+        if (!isLoaded || chatId !== STREAM_CHAT_ID) return;
 
         return subscribeStream((event) => {
             if (event.type === 'typing') setTypingAuthor(event.author);
             else setMessages((current) => [...current, event.message]);
         });
-    }, [chat.id]);
+    }, [chatId, isLoaded]);
 
     const searchable = useMemo(() => {
         if (!isSearching) return [];
@@ -71,12 +77,20 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
         [messages],
     );
 
-    const handleJump = useCallback((id: number) => {
+    const handleQuotePress = useCallback(
+        (id: number) => setTarget({ id, closesKeyboard: false }),
+        [],
+    );
+
+    // the keyboard leaves with the search field
+    const handleResultPress = useCallback((id: number) => {
         setQuery(undefined);
-        setTarget({ id });
+        setTarget({ id, closesKeyboard: true });
     }, []);
 
-    const handleSend = (text: string) =>
+    const handleSend = (text: string) => {
+        if (!isLoaded) return;
+
         setMessages((current) => [
             ...current,
             {
@@ -87,6 +101,7 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
                 text,
             },
         ]);
+    };
 
     useDismiss(() => setQuery(undefined), isSearching);
 
@@ -134,28 +149,30 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
                             <IconButton
                                 icon='mdi:magnify'
                                 label='Search'
-                                onPress={() => setQuery('')}
+                                onPress={() => isLoaded && setQuery('')}
                             />
                         </>
                     )}
                 </Header>
-                <View style={{ flex: 1 }}>
-                    <MessageList
-                        messages={messages}
-                        group={chat.isGroup}
-                        voice={voice}
-                        mounted={mounted}
-                        covered={isSearching || isCovered}
-                        target={target}
-                        onQuotePress={handleJump}
-                        onPhotoPress={setOpenPhotoId}
-                    />
+                <View style={{ flex: 1, backgroundColor: colors.canvas }}>
+                    {isLoaded && (
+                        <MessageList
+                            messages={messages}
+                            group={chat.isGroup}
+                            voice={voice}
+                            mounted={mounted}
+                            covered={isSearching || isCovered}
+                            target={target}
+                            onQuotePress={handleQuotePress}
+                            onPhotoPress={setOpenPhotoId}
+                        />
+                    )}
                     {typingAuthor !== null && <TypingRow author={typingAuthor} />}
                     {isSearching && (
                         <SearchResults
                             results={results}
                             query={search ?? ''}
-                            onSelect={handleJump}
+                            onSelect={handleResultPress}
                         />
                     )}
                 </View>

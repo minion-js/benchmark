@@ -73,6 +73,8 @@ type MessageRowProps = {
     voice: VoicePlayer;
     mounted: Map<number, MountedMessage>;
     actions: MessageActions;
+    // the place of the bubble in the content of the list
+    onBubbleLayout: ((y: number, height: number) => void) | undefined;
 };
 
 export const MessageRow = memo(
@@ -86,6 +88,7 @@ export const MessageRow = memo(
         voice,
         mounted,
         actions,
+        onBubbleLayout,
     }: MessageRowProps) => {
         const anchor = useAnchor();
         const [shouldEnter] = useState(entering);
@@ -124,7 +127,15 @@ export const MessageRow = memo(
                             <Avatar file={getAvatar(message.author)} size={32} />
                         </View>
                     )}
-                    <Anchor anchor={anchor} style={{ flexShrink: 1, maxWidth: MAX_BUBBLE_WIDTH }}>
+                    <Anchor
+                        anchor={anchor}
+                        onLayout={
+                            onBubbleLayout &&
+                            (({ nativeEvent: { contentLayout } }) =>
+                                onBubbleLayout(contentLayout.y, contentLayout.height))
+                        }
+                        style={{ flexShrink: 1, maxWidth: MAX_BUBBLE_WIDTH }}
+                    >
                         <MessageMenu message={message}>
                             <MessageContent
                                 message={message}

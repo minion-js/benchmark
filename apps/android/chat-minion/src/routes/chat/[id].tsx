@@ -1,12 +1,12 @@
 import { usePage, useRouter } from 'minion-js/react/router';
 
-import { ChatPage } from '../../../../../windows/chat-minion/src/components/ChatPage.tsx';
+import { Conversation } from '../../../../../windows/chat-minion/src/components/Conversation.tsx';
 
 const ChatRoute = () => {
     const router = useRouter();
     const { params } = usePage();
 
-    return <ChatPage chatId={Number(params.id)} onBack={() => router.back()} />;
+    return <Conversation chatId={Number(params.id)} onBack={() => router.back()} />;
 };
 
 export default ChatRoute;
