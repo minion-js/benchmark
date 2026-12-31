@@ -116,9 +116,11 @@ class Take:
                 raise Broken("no frames while the app should move")
             self.rate = 1000 / period
             gaps = [b - a for a, b in zip(shown, shown[1:])]
-            count = round((shown[-1] - shown[0]) / period)
-            refreshes += count
-            missed += max(0, count - len(gaps))
+            # each gap on its own: the phone reports a period 1% longer than the real one, and over
+            # a whole phase that would hide several missed refreshes
+            lost = sum(max(0, round(gap / period) - 1) for gap in gaps)
+            refreshes += len(gaps) + lost
+            missed += lost
             longest = max(longest, *gaps)
         share = round(100 * missed / refreshes, 2) if refreshes else None
         return dict(refreshes=refreshes, missed=missed, missedShare=share, freezeMs=ms(longest))

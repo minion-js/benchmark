@@ -57,6 +57,11 @@ class Frames(unittest.TestCase):
         self.assertEqual(found["missed"], 21)
         self.assertAlmostEqual(found["freezeMs"], 21 * PERIOD, 1)
 
+    def test_real_period(self):
+        # the phone reports 8.333 ms and shows a frame every 8.245 ms
+        shown = [10010 + 8.245 * i for i in range(400) if i not in (100, 200)]
+        self.assertEqual(take(shown).motion([(10000, 14000)])["missed"], 2)
+
     def test_lost(self):
         with self.assertRaises(Broken):
             take([10010 + PERIOD * i for i in range(600)], every=1500)
