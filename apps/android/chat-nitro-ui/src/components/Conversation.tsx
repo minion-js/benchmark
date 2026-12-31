@@ -14,6 +14,7 @@ import magnify from '../assets/magnify.svg';
 import { ConversationContext, type MountedMessages } from '../utils/conversation.ts';
 import {
     type Chat,
+    loadMessages,
     type Message,
     type PhotoMessage,
     USER_ID,
@@ -59,11 +60,11 @@ const KeyboardArea = ({ children }: { children: ReactNode }) => {
     );
 };
 
-type ConversationProps = { chat: Chat; initialMessages: Message[]; onBack: () => void };
+type ConversationProps = { chat: Chat; onBack: () => void };
 
-export const Conversation = ({ chat, initialMessages, onBack }: ConversationProps) => {
+export const Conversation = ({ chat, onBack }: ConversationProps) => {
     const { colors } = useTheme();
-    const [messages, setMessages] = useState(initialMessages);
+    const [messages, setMessages] = useState<Message[]>([]);
     const [typingAuthor, setTypingAuthor] = useState<number | null>(null);
     const [query, setQuery] = useState<string>();
     const [target, setTarget] = useState<{ id: number }>();
@@ -77,17 +78,22 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
     const searchInput = useRef<TextInputRef>(null);
     const voice = useVoicePlayer();
     const videos = useVideos(area, mounted);
+    const isLoaded = messages.length > 0;
     const isSearching = query !== undefined;
     const search = query?.toLowerCase();
 
     useEffect(() => {
-        if (chat.id !== STREAM_CHAT_ID) return;
+        void loadMessages(chat.id).then(setMessages);
+    }, [chat.id]);
+
+    useEffect(() => {
+        if (!isLoaded || chat.id !== STREAM_CHAT_ID) return;
 
         return subscribeStream((event) => {
             if (event.type === 'typing') setTypingAuthor(event.author);
             else setMessages((current) => [...current, event.message]);
         });
-    }, [chat.id]);
+    }, [chat.id, isLoaded]);
 
     useEffect(() => {
         if (isSearching) searchInput.current!.focus();
@@ -151,7 +157,9 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
     }, []);
 
     const handleSend = useCallback(
-        (text: string) =>
+        (text: string) => {
+            if (!isLoaded) return;
+
             setMessages((current) => [
                 ...current,
                 {
@@ -161,8 +169,9 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
                     kind: 'text',
                     text,
                 },
-            ]),
-        [],
+            ]);
+        },
+        [isLoaded],
     );
 
     useDismiss(closeSearch, isSearching);
@@ -233,19 +242,21 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
                                 text={chat.title}
                                 layout={{ flex: 1 }}
                             />
-                            <IconButton icon={magnify} onPress={() => setQuery('')} />
+                            <IconButton icon={magnify} onPress={() => isLoaded && setQuery('')} />
                         </>
                     )}
                 </Header>
-                <View layout={{ flex: 1 }}>
-                    <ConversationContext value={context}>
-                        <MessageList
-                            messages={messages}
-                            area={area}
-                            target={target}
-                            onMove={videos.handleMove}
-                        />
-                    </ConversationContext>
+                <View layout={{ flex: 1 }} style={{ background: colors.canvas }}>
+                    {isLoaded && (
+                        <ConversationContext value={context}>
+                            <MessageList
+                                messages={messages}
+                                area={area}
+                                target={target}
+                                onMove={videos.handleMove}
+                            />
+                        </ConversationContext>
+                    )}
                     {typingAuthor !== null && <TypingRow author={typingAuthor} />}
                     {isSearching && (
                         <SearchResults
