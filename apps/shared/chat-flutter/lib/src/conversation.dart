@@ -28,6 +28,7 @@ class Conversation extends StatefulWidget {
 
 class _ConversationState extends State<Conversation> {
   final _list = GlobalKey<MessageListState>();
+  final _searchFocus = FocusNode();
   List<Message>? _messages;
   StreamSubscription<StreamEvent>? _events;
   int? _typing;
@@ -88,6 +89,7 @@ class _ConversationState extends State<Conversation> {
   @override
   void dispose() {
     _events?.cancel();
+    _searchFocus.dispose();
     super.dispose();
   }
 
@@ -151,7 +153,11 @@ class _ConversationState extends State<Conversation> {
       icon: Icons.search,
       label: 'Search',
       onPressed: () {
-        if (_messages != null) _search('');
+        if (_messages == null) return;
+
+        _search('');
+        // autofocus would leave the focus in the composer
+        _searchFocus.requestFocus();
       },
     ),
   ];
@@ -164,7 +170,7 @@ class _ConversationState extends State<Conversation> {
         child: CallbackShortcuts(
           bindings: {const SingleActivator(LogicalKeyboardKey.escape): _closeSearch},
           child: TextField(
-            autofocus: true,
+            focusNode: _searchFocus,
             onChanged: _search,
             cursorColor: colors.text,
             style: ChatText.body.copyWith(color: colors.text),
