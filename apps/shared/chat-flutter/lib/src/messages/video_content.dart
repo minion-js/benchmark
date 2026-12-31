@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 
@@ -28,6 +30,7 @@ class _VideoContentState extends State<VideoContent>
   late final VideoPlayback _playback = MessageListState.of(context).playback;
   late final _size = widget.message.video.size;
   VideoPlayerController? _player;
+  final _firstFrame = Completer<void>();
   final _hasFrame = ValueNotifier(false);
   bool _isPlaying = false;
   bool _isFullScreen = false;
@@ -77,7 +80,6 @@ class _VideoContentState extends State<VideoContent>
     WidgetsBinding.instance.scheduleFrame();
     await initialized;
 
-    if (!mounted) return;
     if (start > Duration.zero) await player.seekTo(start);
 
     // the clock starts with the first frame
@@ -85,12 +87,24 @@ class _VideoContentState extends State<VideoContent>
       if (player.value.position <= start) return;
 
       player.removeListener(waitForFrame);
-      _hasFrame.value = true;
+      _firstFrame.complete();
+
+      if (mounted) _hasFrame.value = true;
     }
 
     player.addListener(waitForFrame);
 
     if (_isPlaying) await player.play();
+  }
+
+  Future<void> _release(VideoPlayerController player) async {
+    // media_kit_video can end the app when a player is released before its first frame
+    if (!_firstFrame.isCompleted) {
+      await player.play();
+      await _firstFrame.future;
+    }
+
+    await player.dispose();
   }
 
   Future<void> _open() async {
@@ -138,7 +152,7 @@ class _VideoContentState extends State<VideoContent>
 
     if (player != null) {
       _playback.positions[widget.message.id] = player.value.position;
-      player.dispose();
+      _release(player);
     }
 
     _hasFrame.dispose();
