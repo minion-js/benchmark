@@ -2,8 +2,7 @@
 
 import ctypes as c, os, time, sys, json, random, uuid
 from pathlib import Path
-from ctypes import wintypes as wt
-import win32process as proc, win32job as job, win32api
+import win32process as proc
 import win32gui as gui, psutil
 from PIL import Image
 
@@ -54,23 +53,7 @@ def start(k, edge=None, *, activate=False):
         si.dwFlags |= 256
         si.hStdOutput = si.hStdError = fd
         si.hStdInput = 0
-    h, th, pid, _ = proc.CreateProcess(
-        str(exe),
-        chr(34) + str(exe) + chr(34),
-        None,
-        None,
-        k == "minion",
-        4,
-        None,
-        str(d),
-        si,
-    )
-    j = job.CreateJobObject(None, uuid.uuid4().hex)
-    info = job.QueryInformationJobObject(j, 9)
-    info["BasicLimitInformation"]["LimitFlags"] |= 0x2000
-    job.SetInformationJobObject(j, 9, info)
-    job.AssignProcessToJobObject(j, h)
-    proc.ResumeThread(th)
+    j, pid = launch(exe, si, k == "minion")
     return j, psutil.Process(pid)
 
 
@@ -165,13 +148,8 @@ def clean(d):
 
 
 from gpu import GPU
+from process import launch, memory
 import re, math
-
-
-class Memory(c.Structure):
-    _fields_ = [("cb", wt.DWORD), ("faults", wt.DWORD)] + [
-        (f"v{i}", c.c_size_t) for i in range(11)
-    ]
 
 
 def snapshot(p):
@@ -181,14 +159,9 @@ def snapshot(p):
     timestamp = clock()
     cpu = ram = private = 0
     for q in tree:
-        m = Memory()
-        m.cb = c.sizeof(m)
-        handle = win32api.OpenProcess(0x410, False, q.pid)
-        assert c.windll.psapi.GetProcessMemoryInfo(
-            wt.HANDLE(int(handle)), c.byref(m), m.cb
-        )
-        ram += m.v9
-        private += m.v8
+        working, held = memory(q.pid)
+        ram += working
+        private += held
         times = q.cpu_times()
         cpu += times.user + times.system
     dedicated, shared = gpu.read()

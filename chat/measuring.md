@@ -1,39 +1,109 @@
 # Measuring the chat app
 
-A plan. No driver exists yet and nothing has been measured. It extends the
-[current method](../docs/method.md). The app and the scenarios are in the [specification](spec.md).
+How the driver measures the Windows versions, and how the Android versions are to be measured.
+The app and the scenarios are in the [specification](spec.md). The older test has its own
+[method](../docs/method.md).
 
 ## Windows
 
+`scripts/chat/run.py` starts each release app, plays the scenarios with real input and writes raw
+values as JSON. `scripts/chat/report.py` makes the tables from these files only.
+
 | Number | How |
 | --- | --- |
-| Start of a time | `QueryPerformanceCounter` just before `CreateProcess` or `SendInput` |
-| End of a time | `LastPresentTime` of the first desktop frame, from DXGI Desktop Duplication, whose pixels show the end state |
-| Missed frames in motion | A refresh in which the strip through the moving content is the same as in the one before, while wheel input is running. Also as a share of all refreshes |
-| Longest freeze | Longest time without a change in that strip, while input is running |
-| Video frames | Numbers read from the cells. A gap is a dropped frame, a repeat longer than one frame time is a late one |
-| Key to screen | From `SendInput` of the key to the first changed frame of the text field |
-| CPU | User and kernel time of the process tree, divided by time and logical processors, as today |
-| GPU | Busiest engine of the process tree, plus the video decode engine on its own line |
+| Start of a time | `QueryPerformanceCounter` just before `CreateProcess` or `SendInput`. For a click it is the press. The button is held for 30 ms, the same for every app |
+| End of a time | `LastPresentTime` of the desktop frame, from DXGI Desktop Duplication, after which the watched part of the window keeps its last state. No app reports anything |
+| Missed refreshes in motion | Refreshes without a movement of the strip through the list while the wheel turns, without the first 150 ms of each direction. Also as a share of all refreshes |
+| Longest freeze | Longest time without a movement of that strip |
+| Empty area | Moving refreshes in which more than 150 px of the strip have the background colour |
+| Video frames | Numbers read from the cells. A gap is a dropped frame, a number that stays longer than two frames is a late one |
+| Key to screen | From `SendInput` of the key to the first change in the text field, for the search in the results |
+| CPU | User and kernel time of the job with all processes of the app, divided by time and logical processors. The CPU of the whole PC beside it |
+| GPU | Busiest engine of these processes, and the video decode engine on its own line |
 | Memory | Private working set first, private bytes beside it, dedicated and shared GPU memory. Read every 100 ms, highest and last value |
 
-The present driver copies one marker pixel. This one needs small rectangles: the strip, the cells
-of a photo or video, and fixed points. They are copied on the GPU and compared in the driver.
-The app shows no marker made for the test.
+**The recording.** `scripts/windows/duplication.cpp` copies the window from every desktop frame and
+keeps a hash for each tile of 20 × 20 px, the movement of the strip and the numbers in the cells.
+The movement is the shift at which the rows of two frames match best, so a sticker or a
+clip in the list does not count as scrolling. The app shows no marker made for the test.
 
-**Timing and cost run separately.** Desktop Duplication uses the GPU and can keep a video out of
-a hardware overlay. So each scenario runs once for times and frames and once, without capture,
-for CPU, GPU and memory. Reading memory every 100 ms belongs to the second run.
+**"All images are there"** is the last change of the message area. Tiles that still change 1.5 s before
+the end are left out with their neighbours, because they belong to a clip or a sticker. The poster
+of a clip that then plays is therefore not part of the number.
 
-A difference below one refresh (6.06 ms at 165 Hz) stays a tie. 60 fps video on a 165 Hz screen
-repeats frames two or three times. That is not a late frame.
+**Timing and cost run separately**, each in a fresh process with the same steps at the same times.
+Desktop Duplication uses the GPU and can keep a video out of a hardware overlay, so the runs for
+CPU, GPU and memory have no capture. The two starts have times only, scenario 13 has cost only.
 
-The scenarios need real input and a visible window, because hover, wheel, resize and overlays
-do not work the same way on an isolated desktop. The user is asked before every session.
+A difference below one refresh (6.06 ms at 165 Hz) is a tie. A 60 fps video on a 165 Hz screen
+repeats frames two or three times. That is not a late frame. Desktop Duplication merges frames when the driver
+is late. Such refreshes are counted as `merged`, never as missed.
 
-The driver holds a mouse button for more than one frame. A real click lasts longer too.
+### Input
+
+The wheel sends 10 units every 4 ms from a high-resolution timer. The largest delay of a step is
+saved as `wheelLateMs`. Text is sent as Unicode input, so the keyboard layout does not matter.
+Slint drops emoji that arrive this way, so all Windows versions get the text of 9 without them.
+
+The PC must be free during a run. The driver only sends input while a window of the app is in front, the
+pointer is where the driver put it, and the app lies under it. Otherwise the scenario is repeated
+up to twice, and the reason is saved in `failed`. A low-level hook sees every mouse and keyboard event that is not injected.
+At the first one the driver releases all keys and buttons, closes the app and ends. `--test-guard`
+checks this with an event of its own. Finished files stay, so the same command goes on later.
+
+### A run
+
+It needs 64-bit Windows, a main monitor of 1920 × 1080 at 100% and 165 Hz, the MSVC build tools and Python with
+`psutil` and `pywin32` from `scripts/windows/requirements.txt`.
+
+```powershell
+scripts/chat/build.ps1 D:/bench/native
+$env:BENCH_SILENT = '1'; node scripts/chat/server.mjs D:/bench/chat-silent
+python scripts/chat/run.py --apps minion,electron --scenarios 2,4 --rounds 3 --out D:/bench/runs
+python scripts/chat/report.py D:/bench/runs > D:/bench/tables.md
+```
+
+The paths are in `chat/apps.local.json`, which Git ignores, or in the file given with `--config`:
+
+```json
+{ "native": "D:/bench/native", "apps": { "minion": "D:/…/ChatMinion.exe" } }
+```
+
+1. The driver calibrates the capture with 165 coloured frames and stops when more than 15 are not
+   seen.
+2. Each app starts once, not counted. This fills the file cache and tells where it puts its window.
+3. In each round the scenarios have a fixed order. The apps are shuffled within each scenario with a
+   fixed seed. `--passes times` or `--passes cost` runs one of the two passes only.
+4. Every scenario starts a new process, waits 1.5 s, and opens its chat 2 s before the first step. These fixed
+   times replace the wait for a quiet window, because a clip at the end of chat 1 never lets it be quiet.
+5. The last picture of the app in each timing run is saved in `pictures`, never the desktop around it. A person compares them with the
+   check points before the numbers are used.
+
+The driver always starts the apps with `BENCH_SILENT=1`. Minion has to be built with
+`PUBLIC_SILENT=1`. Sound is decoded only where the data has a sound track.
+
+### Time
+
+One scenario of one version takes about 12 s per pass, with start and end. A round of the scenarios 1 to 12
+for five versions therefore takes about 35 minutes with both passes. Scenario 13 takes about four minutes
+per version, 20 minutes for all.
+Five rounds of 1 to 12 and three of 13 need about four hours:
+
+```powershell
+python scripts/chat/run.py --scenarios 1a,1b,2,3,4,5,6,7,8,9,10,11,12a,12b,12c,12d --rounds 5 --out D:/bench/runs
+python scripts/chat/run.py --scenarios 13 --rounds 3 --out D:/bench/runs
+```
+
+A number is stable when its middle value moves by less than 5% or one refresh between rounds two
+and three. A number that is not stable after five rounds is left out and named.
+
+The tables show the middle value of the runs with the smallest and largest one, and p95 for keys
+and pages. A scenario in which a list moved less than 95% of the distance gets "—", and so does a
+value that was never seen. No slow value is removed.
 
 ## Android
+
+There is no driver for Android yet. This is how the numbers are to be taken.
 
 | Number | How |
 | --- | --- |
@@ -51,71 +121,42 @@ First step on the phone: run scenario 3 ten times per app and compare the presen
 recording. If the order of the frameworks changes between the two, the times are not ranked and
 only appear in the details, like today.
 
-## A run
-
-1. Start the server and compare `manifest.json` with the published one. Its `videos` must say
-   `big-buck-bunny`. Run `scripts/chat/check.mjs`.
-2. Run the DXGI calibration (W) or read the thermal status (A). Stop if either is off.
-3. Go through the check points of every version once and compare the screenshots. Nothing is
-   measured before they match.
-4. One warm-up of every scenario per version, not counted. It fills the file cache.
-5. Five rounds. In each round the scenarios are in a fixed order and the versions are shuffled within
-   each scenario with a fixed seed, so versions compared with each other run minutes apart at most.
-6. Scenario 13 at the end, three times per version, shuffled as well.
-
-Every row of a scenario starts a new process, except within 13. The server log
-(`GET /control/log`) is saved after each run. It shows how much each version loads ahead.
-Raw values, failed attempts and repeats go into the repository. No slow value is removed.
-
-### Time
-
-One scenario for all versions of a platform takes about one minute per round and pass: 5 × 12 s on
-Windows, 4 × 15 s on Android, with start and waiting. With twelve scenarios, two passes and five
-rounds that is about two hours for Windows. Android needs one pass, about one hour.
-Scenario 13 takes about three minutes per version and round.
-
-First test whether fewer rounds are enough. After three rounds, a number is stable when its
-middle value moves by less than 5% or one refresh between rounds two and three. If all numbers of a
-scenario are stable for every version, the scenario stops there. Otherwise it goes on to five.
-The rule is the same for all versions, and the number of rounds is published.
-
-Report the median with the smallest and largest value. For keys and frames, also p95.
-
 ## What could make it unfair
 
 | Risk | What we do |
 | --- | --- |
 | The authors know Minion best | Same specification and check points. Source is public. Improvements from people of the other projects are taken and measured again |
-| Smooth scrolling differs, so distance and work differ | Small wheel steps. The driver records the distance and reports it. A version that moves less than 95% of the distance gets "—" for that scenario |
+| Smooth scrolling differs, so distance and work differ | Small wheel steps. The driver records the distance. A version that moves less than 95% of the distance gets "—" for that scenario |
 | A list that shows blanks instead of late rows looks smooth | Count refreshes with an empty area in the strip and report them beside the missed frames |
-| Some load ahead or decode smaller images | Rules in the specification, server log, check point at 2.5× |
+| Some load ahead or decode smaller images | Rules in the specification, number of requests in each cost run, check point at 2.5× |
 | Decoding in other processes is missing in CPU | Total CPU of the PC or phone beside it |
 | Hardware decoding in one version, software in another | Allowed, since users get the same. Written down, and seen on the decode engine |
-| Players that start faster because they keep a decoder ready | Not allowed before the video is chosen. Seen in the server log |
+| Players that start faster because they keep a decoder ready | Not allowed before the video is chosen. Seen in the number of video requests |
 | Different file formats | Only H.264, AAC, JPEG and animated WebP. The sticker sheet is marked |
 | Text wraps differently | Allowed difference is in the check points |
 | First version to run warms the caches | Warm-up and shuffled order |
 | Heat and clock speed on the phone | Thermal status before and after each round. Wait for 0 |
-| Notifications, updates, other programs | No other work on the PC. A covered window ends the run and it is repeated, as today |
+| Notifications, updates, other programs | No other work on the PC. A covered window ends the scenario and it is repeated |
 
-## Open risks
+## Limits
 
-- **Wheel steps below one notch.** Not every framework may take steps of 10 units. If one rounds
-  them, all versions get full notches and missed frames are only comparable within the smoothing
-  that each one has. Test this first.
+- **Smoothing differs.** Electron and Slint smooth the wheel, Flutter and GPUI move at once. Missed
+  refreshes compare what is on the screen, not the same work.
+- **Resize, menu, settings and paging** count refreshes without any change in the area. A clip that plays in the
+  area can hide a missed one. Animations are counted in their first 60%, because their end moves
+  less than a pixel.
+- **Return (1b)** contains the animation with which Windows restores a window. An app that is ready
+  sooner does not show it, so a tie there says little.
+- **Zoom (7)** counts only when the picture is at rest 530 ms after the second press.
+- **The caret** can blink in the moment of a key. Then the time of that key is too short.
 - **Hardware overlays.** Capture may show another path than the user sees. The cost run is not
-  affected. Video frame counts are, so check them once against a camera or PresentMon.
-- **Reading the cells.** In the list a cell is 6 to 8 px wide. Scaling blurs its edges and the
-  parity bit finds only single errors. A number that jumps backwards is thrown out and counted.
-- **Capture speed.** Desktop Duplication merges frames when the driver is late. At 165 Hz it has
-  6 ms for each. `AccumulatedFrames` shows this. Such frames cannot be called missed.
-- **GPUI and Slint** may have no usable video or voice playback. Then 5, 6, 8 and 13 are "—".
+  affected. Video frame counts are, and nobody has compared them with a camera or PresentMon.
+- **Reading the cells.** In the list a cell is 8 px wide and the parity bit finds only single errors.
 - **Real use differs.** The server is on the same PC. It polls for exact delays, so it can keep one
-  processor busy while it sends. That can change the clock speed for the app. It is not part of the
-  app's CPU time, and its own is saved. A version that loads more keeps it busy for longer. One PC and one phone do not stand for others.
-- **Generated video is easy to decode.** Its flat colours are only good for trying things out.
-  Numbers count only with the parts of Big Buck Bunny from `scripts/chat/bunny.mjs`, for the film
-  and the 12 short videos. The manifest says which kind a folder holds. The short videos are the
+  processor busy while it sends. It is part of the CPU of the PC, not of the app. One PC and one
+  phone do not stand for others.
+- **Generated video is easy to decode.** Numbers count only with the parts of Big Buck Bunny from
+  `scripts/chat/bunny.mjs`. The manifest says which kind a folder holds. The short videos are the
   parts with the most motion, so they are harder to decode than an average minute.
 - **Different ffmpeg, different bytes.** Text data is the same everywhere. Media is the same only
   with the same ffmpeg version, so the measured files are published with a release.

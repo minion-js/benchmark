@@ -1,7 +1,10 @@
 #include <atomic>
 #include <d3d11.h>
 #include <dxgi1_2.h>
+#include <cmath>
+#include <mutex>
 #include <thread>
+#include <vector>
 #include <windows.h>
 #include <wrl/client.h>
 using Microsoft::WRL::ComPtr;
@@ -155,4 +158,238 @@ API HRESULT calibrate(int count, double *stamps) {
   DestroyWindow(h);
   CHECK(read);
   return status;
+}
+
+// Recording of one area of the monitor, used by the chat app. Tiles are kept as hashes, so a
+// long scenario fits into memory. Movement, empty rows and numbers are read frame by frame.
+constexpr int TILE = 20, READERS = 4, FOUND = 3, REACH = 500, BITS = 16;
+
+struct Area {
+  int x, y, width, height;
+};
+struct Reader {
+  double x, cell; // first cell, size of a cell
+  int top, bottom;
+};
+struct Frame {
+  double time;
+  int merged, shift, blank;
+  int number[READERS][FOUND], place[READERS][FOUND];
+};
+
+namespace {
+std::thread recorder;
+std::atomic<bool> recording = false;
+std::atomic<HRESULT> recordStatus = S_OK;
+std::mutex guard;
+Area area, strip;
+UINT canvas;
+std::vector<Reader> readers;
+std::vector<Frame> frames;
+std::vector<UINT> tiles, image;
+std::vector<float> rows;
+int columns, lines;
+
+int channel(UINT color, int shift) { return int(color >> shift & 255); }
+int light(UINT color) {
+  return channel(color, 0) + channel(color, 8) + channel(color, 16);
+}
+bool similar(UINT a, UINT b) {
+  return abs(channel(a, 0) - channel(b, 0)) < 4 &&
+         abs(channel(a, 8) - channel(b, 8)) < 4 &&
+         abs(channel(a, 16) - channel(b, 16)) < 4;
+}
+
+// The 16 cells of the specification: white, black, 12 bits, parity, white
+int readRow(const Reader &r, int y) {
+  int value = 0, ones = 0;
+  for (int i = 0; i < BITS; i++) {
+    int x = int(r.x + r.cell * (i + 0.5));
+    int l = light(image[size_t(y) * area.width + x]);
+    if (l > 255 && l < 510)
+      return -1;
+    int bit = l >= 510;
+    if ((i == 0 || i == 15) && !bit || i == 1 && bit)
+      return -1;
+    if (i > 1 && i < 14)
+      value |= bit << (i - 2);
+    if (i > 1 && i < 15)
+      ones += bit;
+  }
+  return ones % 2 ? -1 : value;
+}
+
+// A number counts when three quarters of a cell agree. Numbers are listed from the top.
+void readNumbers(const Reader &r, int *number, int *place) {
+  int run = 0, last = -1, found = 0, need = int(r.cell * 0.75);
+  for (int y = r.top; y < r.bottom && found < FOUND; y++) {
+    int value = readRow(r, y);
+    run = value >= 0 && value == last ? run + 1 : 1;
+    last = value;
+    if (value >= 0 && run == need)
+      number[found] = value, place[found++] = y;
+  }
+}
+
+int movement(const std::vector<float> &before, const std::vector<float> &now) {
+  int n = int(now.size()), best = 0;
+  float least = 1e30f;
+  for (int k = 0; k <= min(REACH, n - 100); k++)
+    for (int s : {k, -k}) {
+      float sum = 0;
+      int from = max(0, -s), to = min(n, n - s);
+      for (int y = from; y < to; y++)
+        sum += fabsf(before[y] - now[y + s]);
+      // parts that load change too, so a long way must match clearly better
+      sum *= (1 + k / 250.f) / (to - from);
+      if (sum < least)
+        least = sum, best = s;
+    }
+  return best;
+}
+
+void analyse(Frame &f) {
+  for (int row = 0; row < lines; row++)
+    for (int column = 0; column < columns; column++) {
+      UINT hash = 2166136261u;
+      int right = min(area.width, (column + 1) * TILE);
+      for (int y = row * TILE; y < min(area.height, (row + 1) * TILE); y++)
+        for (int x = column * TILE; x < right; x++)
+          hash = (hash ^ (image[size_t(y) * area.width + x] & 0xffffff)) *
+                 16777619u;
+      tiles.push_back(hash);
+    }
+  if (strip.height) {
+    std::vector<float> now(strip.height);
+    int run = 0;
+    for (int y = 0; y < strip.height; y++) {
+      const UINT *line =
+          &image[size_t(strip.y + y) * area.width + strip.x];
+      int sum = 0, count = 0;
+      bool empty = true;
+      for (int x = 0; x < strip.width; x += 4, count++) {
+        sum += light(line[x]);
+        empty = empty && similar(line[x], canvas);
+      }
+      now[y] = float(sum) / count;
+      run = empty ? run + 1 : 0;
+      f.blank = max(f.blank, run);
+    }
+    if (!rows.empty() && rows != now)
+      f.shift = movement(rows, now);
+    rows = now;
+  }
+  for (size_t i = 0; i < readers.size(); i++)
+    readNumbers(readers[i], f.number[i], f.place[i]);
+}
+
+HRESULT recordFrames() {
+  D3D11_TEXTURE2D_DESC d{};
+  d.Width = area.width;
+  d.Height = area.height;
+  d.MipLevels = d.ArraySize = d.SampleDesc.Count = 1;
+  d.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+  d.Usage = D3D11_USAGE_STAGING;
+  d.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+  ComPtr<ID3D11Texture2D> copy;
+  CHECK(device->CreateTexture2D(&d, nullptr, &copy));
+  while (recording) {
+    DXGI_OUTDUPL_FRAME_INFO info{};
+    ComPtr<IDXGIResource> resource;
+    HRESULT hr = output->AcquireNextFrame(12, &info, &resource);
+    if (hr == DXGI_ERROR_WAIT_TIMEOUT)
+      continue;
+    CHECK(hr);
+    struct Release {
+      ~Release() { output->ReleaseFrame(); }
+    } release;
+    // the first picture has no time when nothing was shown yet
+    if (!info.LastPresentTime.QuadPart && !frames.empty())
+      continue;
+    if (!info.LastPresentTime.QuadPart)
+      QueryPerformanceCounter(&info.LastPresentTime);
+    ComPtr<ID3D11Texture2D> src;
+    CHECK(resource.As(&src));
+    UINT x = area.x - origin.x, y = area.y - origin.y;
+    D3D11_BOX box{x, y, 0, x + area.width, y + area.height, 1};
+    context->CopySubresourceRegion(copy.Get(), 0, 0, 0, 0, src.Get(), 0, &box);
+    D3D11_MAPPED_SUBRESOURCE map{};
+    CHECK(context->Map(copy.Get(), 0, D3D11_MAP_READ, 0, &map));
+    std::lock_guard<std::mutex> lock(guard);
+    for (int line = 0; line < area.height; line++)
+      memcpy(&image[size_t(line) * area.width],
+             static_cast<char *>(map.pData) + size_t(line) * map.RowPitch,
+             size_t(area.width) * 4);
+    context->Unmap(copy.Get(), 0);
+    Frame f{double(info.LastPresentTime.QuadPart) / frequency.QuadPart,
+            int(info.AccumulatedFrames) - 1};
+    std::fill(f.number[0], f.number[0] + READERS * FOUND, -1);
+    analyse(f);
+    frames.push_back(f);
+  }
+  return S_OK;
+}
+} // namespace
+
+// The strip and the readers are relative to the area
+API HRESULT startRecording(const Area *place, const Area *moving, UINT empty,
+                           const Reader *cells, int count) {
+  if (recording || count > READERS)
+    return E_INVALIDARG;
+  // a new duplication begins with the whole picture
+  output.Reset();
+  CHECK(openOutput(origin.x, origin.y));
+  area = *place;
+  strip = *moving;
+  canvas = empty;
+  readers.assign(cells, cells + count);
+  columns = (area.width + TILE - 1) / TILE;
+  lines = (area.height + TILE - 1) / TILE;
+  frames.clear();
+  tiles.clear();
+  rows.clear();
+  image.assign(size_t(area.width) * area.height, 0);
+  recording = true;
+  recorder = std::thread([] {
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
+    recordStatus = recordFrames();
+  });
+  return S_OK;
+}
+
+API HRESULT stopRecording(int *count) {
+  recording = false;
+  if (recorder.joinable())
+    recorder.join();
+  *count = int(frames.size());
+  return recordStatus;
+}
+
+API void readFrames(Frame *target) {
+  std::copy(frames.begin(), frames.end(), target);
+}
+
+API void readImage(UINT *target) {
+  std::lock_guard<std::mutex> lock(guard);
+  std::copy(image.begin(), image.end(), target);
+}
+
+// For each tile: number of changes and time of the last one between two frames
+API void readChanges(int from, int to, int *changes, double *last) {
+  size_t n = size_t(columns) * lines;
+  for (int i = max(1, from); i < to; i++)
+    for (size_t k = 0; k < n; k++)
+      if (tiles[i * n + k] != tiles[(i - 1) * n + k])
+        changes[k]++, last[k] = frames[i].time;
+}
+
+// 1 for each frame in which a tile of the part differs from the frame before
+API void readActivity(const Area *part, unsigned char *active) {
+  size_t n = size_t(columns) * lines;
+  for (size_t i = 1; i < frames.size(); i++)
+    for (int row = part->y / TILE; row * TILE < part->y + part->height; row++)
+      for (int c = part->x / TILE; c * TILE < part->x + part->width; c++)
+        if (tiles[i * n + row * columns + c] !=
+            tiles[(i - 1) * n + row * columns + c])
+          active[i] = 1;
 }
