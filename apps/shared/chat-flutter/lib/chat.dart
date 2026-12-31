@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'src/app.dart';
 import 'src/data.dart';
 import 'src/full_screen.dart';
+import 'src/theme.dart';
 
 const _maximumImageBytes = 96 << 20;
 const _maximumRequests = 6;
@@ -19,6 +20,9 @@ Future<void> runChatApp({Future<void> Function(bool isFullScreen)? fullScreen}) 
   WidgetsFlutterBinding.ensureInitialized();
 
   if (fullScreen != null) setFullScreen = fullScreen;
+
+  // the app draws behind the bars, older Androids do not do that by themselves
+  if (isAndroid) await setFullScreen(false);
 
   HttpOverrides.global = _LimitedHttp();
   PaintingBinding.instance.imageCache.maximumSizeBytes = _maximumImageBytes;
