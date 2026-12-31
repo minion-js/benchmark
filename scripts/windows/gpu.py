@@ -20,7 +20,7 @@ class GPU:
         self.c = []
         self.pid = tuple("pid_" + str(i) + "_" for i in pid)
         assert not pdh.PdhOpenQueryW(None, 0, c.byref(self.q))
-        for name in ["Dedicated Usage", "Shared Usage"]:
+        for name in ["Dedicated Usage", "Shared Usage", "Total Committed"]:
             h = P()
             assert not pdh.PdhAddEnglishCounterW(
                 self.q,

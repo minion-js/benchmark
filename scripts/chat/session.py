@@ -107,8 +107,7 @@ class Cost:
                     continue
                 working += a
                 private += b
-            dedicated, shared = self.gpu.read()
-            self.rows.append((working / MIB, private / MIB, dedicated, shared))
+            self.rows.append((working / MIB, private / MIB, *self.gpu.read()))
 
     def stop(self):
         end = self.point()
@@ -121,7 +120,13 @@ class Cost:
             used = (value - self.start["engines"].get(name, 0)) / 1e5 / seconds
             engines[engine] = engines.get(engine, 0) + used
         decode = [v for k, v in engines.items() if "VideoDecode" in k]
-        names = "workingSet", "privateBytes", "gpuDedicated", "gpuShared"
+        names = (
+            "workingSet",
+            "privateBytes",
+            "gpuDedicated",
+            "gpuShared",
+            "gpuCommitted",
+        )
         cpu = end["cpu"] - self.start["cpu"]
         return dict(
             seconds=round(seconds, 3),

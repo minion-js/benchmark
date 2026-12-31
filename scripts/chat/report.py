@@ -78,7 +78,9 @@ COST = [
     ("Private working set, highest", "workingSetMax", "MiB"),
     ("Private working set, last", "workingSetEnd", "MiB"),
     ("Private bytes, highest", "privateBytesMax", "MiB"),
-    ("Dedicated GPU memory, highest", "gpuDedicatedMax", "MiB"),
+    ("Private bytes, last", "privateBytesEnd", "MiB"),
+    ("Committed GPU memory, highest", "gpuCommittedMax", "MiB"),
+    ("Committed GPU memory, last", "gpuCommittedEnd", "MiB"),
 ]
 TITLES = {
     "1a": "Cold start",

@@ -20,7 +20,7 @@ values as JSON. `scripts/chat/report.py` makes the tables from these files only.
 | Key to screen | From `SendInput` of the key to the first change in the text field, for the search in the results |
 | CPU | User and kernel time of the job with all processes of the app, divided by time and logical processors. The CPU of the whole PC beside it |
 | GPU | Busiest engine of these processes, and the video decode engine on its own line |
-| Memory | Private working set first, private bytes beside it, dedicated and shared GPU memory. Read every 100 ms, highest and last value |
+| Memory | Private working set first, private bytes beside it, committed GPU memory. Read every 100 ms, highest and last value. See [Memory](#memory) |
 
 **The recording.** `scripts/windows/duplication.cpp` copies the window from every desktop frame and
 keeps a hash for each tile of 20 × 20 px, the movement of the strip and the numbers in the cells.
@@ -38,6 +38,34 @@ CPU, GPU and memory have no capture. The two starts have times only, scenario 13
 A difference below one refresh (6.06 ms at 165 Hz) is a tie. A 60 fps video on a 165 Hz screen
 repeats frames two or three times. That is not a late frame. Desktop Duplication merges frames when the driver
 is late. Such refreshes are counted as `merged`, never as missed.
+
+### Memory
+
+**Private working set** is the private memory that is in RAM at that moment. **Private bytes** are what
+the app has reserved, in RAM or not. A small working set does not mean that memory was freed.
+
+Minion asks Windows to take all its pages out of the working set (`SetProcessWorkingSetSizeEx`). It does
+so for the first time when at least 3 s have passed since its first frame and it has drawn nothing for
+1 s. Later it does so again after 3 s without drawing or input when it is not in front, or after 30 s
+without input or motion when it is, if its working set has grown by 15 MiB. It waits while it plays sound. Pages it needs again come back
+when they are used. So the last working set can be very small: scenario 4 ended at 3.8 MiB, just after the
+first of these moments. Private bytes do not go down by this, so read the last private
+bytes beside it.
+
+**GPU memory** is the counter `GPU Process Memory\Total Committed` of Windows, for every app. It
+contains the memory on the graphics card and the main memory that the GPU uses. Our first
+runs showed `Dedicated Usage`, and there Minion had much higher numbers. That counter is wrong for apps
+that share textures between two Direct3D devices, as video players and web views often do: once the
+second device has opened a texture, Windows never subtracts it, even after its memory is free.
+
+- A small test program without any of the frameworks created and freed such a texture three times. The dedicated
+  value rose from 23 to 135.5 MiB. The committed value was back at 25.8 MiB each time. With textures that
+  were not shared, both went back.
+- Minion opened a chat with a video 50 times. Dedicated rose from 115 to 1953 MiB, committed stayed
+  at 92 MiB, and the use of the whole graphics card did not rise.
+
+The change can lower the number of any app that shares textures. The raw files keep the dedicated
+and shared values.
 
 ### Input
 

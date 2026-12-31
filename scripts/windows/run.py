@@ -164,7 +164,7 @@ def snapshot(p):
         private += held
         times = q.cpu_times()
         cpu += times.user + times.system
-    dedicated, shared = gpu.read()
+    dedicated, shared, _ = gpu.read()
     return dict(
         seconds=timestamp,
         cpu=cpu,
