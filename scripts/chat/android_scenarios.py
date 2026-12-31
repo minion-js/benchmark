@@ -68,7 +68,7 @@ class Steps:
         self.height = layout["height"] / self.scale
         self.top = layout["top"] / self.scale
         # end of the messages above a composer of one line
-        self.bottom = self.height - layout["bottom"] / self.scale - 50
+        self.bottom = self.height - layout["bottom"] / self.scale - 58
         self.keyboard = (layout.get("keyboard") or 0) / self.scale
         self.centre = self.width / 2, self.height / 2
         self.lines, self.gestures = [], {}
@@ -329,12 +329,12 @@ def there_and_back_values(take):
 
 def write(s):
     s.row("open", 1)
-    s.tap("composer", s.width / 2 - 20, s.bottom + 25)
+    s.tap("composer", s.width / 2 - 20, s.bottom + 29)
     s.wait(1500)
     s.begin()
     s.type(TEXT, 100)
     s.wait(300)
-    s.tap("send", s.width - 28, s.keyboard - 25)
+    s.tap("send", s.width - 28, s.keyboard - 29)
     s.wait(1500)
 
 
@@ -447,7 +447,7 @@ def long_use(s):
 def calibrate(s):
     """Where the keyboard ends. Not measured"""
     s.row("open", 1)
-    s.tap("composer", s.width / 2 - 20, s.bottom + 25)
+    s.tap("composer", s.width / 2 - 20, s.bottom + 29)
     s.wait(1500)
     s.pause_here()
     s.run("dumpsys window displays > $D/layers")

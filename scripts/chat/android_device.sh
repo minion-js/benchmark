@@ -148,8 +148,10 @@ finish() {
     else
         sleep 0.5
         touch $D/done
-        guard
-        screencap -p $D/picture.png > /dev/null
+    fi
+    guard
+    screencap -p $D/picture.png > /dev/null
+    if [ $MODE != cost ]; then
         [ "$TREE" ] && uiautomator dump $D/tree.xml > /dev/null 2>&1
     fi
     note END

@@ -45,6 +45,8 @@ ATTEMPTS = 2
 # a clip is in view when the chat opens, so every app has to load it
 CLIP = {"3", "4", "5", "6", "9", "10", "11", "12b"}
 MIN_DISTANCE = 95
+MIN_BATTERY = 7
+CANVAS = 0xEE, 0xF1, 0xF4
 COOL_MINUTES = 10
 
 
@@ -133,6 +135,7 @@ class Phone:
         battery = self.shell("dumpsys battery")
         thermal = self.shell("dumpsys thermalservice")
         return dict(
+            level=int(find(r"level: (\d+)", battery, "battery level")[1]),
             battery=int(find(r"temperature: (\d+)", battery, "temperature")[1]) / 10,
             thermal=int(find(r"Thermal Status: (\d+)", thermal, "thermal status")[1]),
         )
@@ -141,6 +144,8 @@ class Phone:
         """Read only. Ends the run instead of changing anything"""
         if volume := music_volume(self.shell("dumpsys audio")):
             raise Stopped(f"The media volume is {volume}, not 0. Turn it down with the buttons")
+        if self.shell("settings get global low_power").strip() == "1":
+            raise Stopped("The battery saver is on")
         if "mWakefulness=Awake" not in self.shell("dumpsys power | grep mWakefulness="):
             raise Stopped("The screen is off")
         keyguard = self.shell("dumpsys window | grep -E 'mDreamingLockscreen='")
@@ -151,6 +156,10 @@ class Phone:
         end = time.time() + COOL_MINUTES * 60
         while True:
             state = self.state()
+            if state["level"] < MIN_BATTERY:
+                raise Stopped(f"The battery is at {state['level']}%")
+            if state["thermal"] > 1:
+                raise Stopped(f"The phone is too hot: {state}")
             if state["battery"] <= limit and state["thermal"] == 0:
                 return state
             if time.time() > end:
@@ -258,6 +267,26 @@ def cost(folder, log, cores, refresh):
     return dict(**cpu(log, cores), **memory(read(folder, "memory")), refreshHz=rate)
 
 
+def at_end(picture, layout):
+    """The last message of the stream is short and from another person. So at the end of the list
+    the 12 dp below it and the place of the new-messages button show nothing but the canvas"""
+    scale = layout["density"] / 160
+    bottom = layout["height"] - layout["bottom"] - 58 * scale
+    right = layout["width"]
+    areas = [
+        (10 * scale, bottom - 10 * scale, right - 20 * scale, 8 * scale),
+        (right - 56 * scale, bottom - 56 * scale, 40 * scale, 40 * scale),
+    ]
+    for x, y, width, height in areas:
+        crop = f"crop={width:.0f}:{height:.0f}:{x:.0f}:{y:.0f}"
+        command = ["ffmpeg", "-v", "error", "-i", str(picture), "-vf", crop]
+        command += ["-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+        data = subprocess.run(command, capture_output=True, check=True).stdout
+        if any(abs(value - CANVAS[i % 3]) > 3 for i, value in enumerate(data)):
+            return False
+    return True
+
+
 class Server:
     """The data server on this PC. Only one that was started here is stopped"""
 
@@ -318,6 +347,11 @@ class Driver:
             log = check_log(folder)
             requests = self.server.log()
             videos = sum(x["name"].endswith(".mp4") for x in requests)
+            images = sum(x["name"].endswith((".jpg", ".png", ".webp")) for x in requests)
+            if name in ("1a", "2") and not images:
+                raise Broken("no image was requested, so the app has them from an earlier run")
+            if name == "10" and not at_end(folder / "picture.png", self.phone.layout):
+                raise Broken("the list is not at its end")
             if name in CLIP and not videos:
                 raise Broken("the visible clip was never requested")
             if name in ("10", "13") and " 202 " not in read(folder, "stream"):
@@ -328,7 +362,11 @@ class Driver:
                 result = times(folder, log, name, self.titles, self.options.refresh_hz)
             guards = [int(line[2:]) for line in log.splitlines() if line.startswith("G ")]
             return dict(
-                **result, guardMs=max(guards), requests=len(requests), videoRequests=videos
+                **result,
+                guardMs=max(guards),
+                requests=len(requests),
+                imageRequests=images,
+                videoRequests=videos,
             )
         finally:
             raw = self.options.out / "raw" / key
@@ -345,6 +383,11 @@ class Driver:
         if file.exists():
             return
         failed, result = [], None
+        if reason := self.options.without.get(f"{name}:{app}"):
+            row = {"app": app, "scenario": name, "round": number, "place": place, "before": {}}
+            row.update({part: None, "failed": [reason]})
+            file.write_text(json.dumps(row, indent=1) + "\n")
+            return
         for _ in range(ATTEMPTS):
             time.sleep(self.options.pause)
             state = self.phone.cool(self.options.max_temperature)
@@ -397,7 +440,7 @@ class Driver:
             layout = self.phone.layout
             scale = layout["density"] / 160
             top = (layout["top"] + 56 * scale) / layout["height"] * 60 + 1
-            bottom = (layout["height"] - layout["bottom"] - 50 * scale) / layout["height"] * 60 - 1
+            bottom = (layout["height"] - layout["bottom"] - 58 * scale) / layout["height"] * 60 - 1
             area = [k for k in range(size) if top <= k // 27 < bottom]
             found = recording_values(pictures, moments, pressed, area)
             result = dict(
@@ -443,6 +486,12 @@ def main():
     parser.add_argument("--pause", type=float, default=4)
     parser.add_argument("--max-temperature", type=float, default=39)
     parser.add_argument("--refresh-hz", type=float, default=120)
+    parser.add_argument(
+        "--without",
+        type=json.loads,
+        default={},
+        help='what an app cannot do, with the reason: {"10:minion": "..."}',
+    )
     parser.add_argument("--check", action="store_true", help="scenario 3 against a recording")
     parser.add_argument("--plan", action="store_true", help="only print how long it takes")
     options = parser.parse_args()
