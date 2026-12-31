@@ -5,10 +5,10 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 
 
-def update(platform, summary, details):
+def update(platform, summary, details, page=None):
     for path, value in [
         (root / "README.md", summary),
-        (root / f"docs/{platform}.md", details),
+        (root / f"docs/{page or platform}.md", details),
     ]:
         start, end = f"<!-- {platform} -->", f"<!-- /{platform} -->"
         text = path.read_text(encoding="utf-8")
