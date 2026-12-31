@@ -1,0 +1,11 @@
+{
+ "app": "nitro-ui",
+ "scenario": "10",
+ "round": 3,
+ "place": 4,
+ "before": {},
+ "cost": null,
+ "failed": [
+  "its WebSocket does not connect, so no streamed message arrives"
+ ]
+}

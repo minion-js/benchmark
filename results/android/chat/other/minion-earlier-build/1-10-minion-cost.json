@@ -1,0 +1,11 @@
+{
+ "app": "minion",
+ "scenario": "10",
+ "round": 1,
+ "place": 3,
+ "before": {},
+ "cost": null,
+ "failed": [
+  "the tap on the new-messages button only stops the list that still moves"
+ ]
+}

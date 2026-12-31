@@ -1,0 +1,34 @@
+{
+ "app": "flutter",
+ "scenario": "10",
+ "round": 1,
+ "place": 4,
+ "started": "2026-12-31T19:19:58",
+ "before": {
+  "level": 14,
+  "battery": 34.0,
+  "thermal": 0
+ },
+ "after": {
+  "level": 14,
+  "battery": 34.0,
+  "thermal": 0
+ },
+ "times": {
+  "refreshes": 326,
+  "missed": 0,
+  "missedShare": 0.0,
+  "freezeMs": 8.42,
+  "refreshHz": 120.0,
+  "inputLateMs": 0,
+  "layers": {
+   "SurfaceView[dev.minionbench.chat_flutter/dev.minionbench.chat_flutter.MainActivity](BLAST)#310552": 1457,
+   "dev.minionbench.chat_flutter/dev.minionbench.chat_flutter.MainActivity#310547": 3
+  },
+  "guardMs": 38,
+  "requests": 40,
+  "imageRequests": 37,
+  "videoRequests": 3
+ },
+ "failed": []
+}

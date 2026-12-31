@@ -1,0 +1,31 @@
+{
+ "app": "nitro-ui",
+ "scenario": "3",
+ "round": 3,
+ "place": 1,
+ "started": "2026-12-31T19:36:20",
+ "before": {
+  "level": 13,
+  "battery": 35.0,
+  "thermal": 0
+ },
+ "after": {
+  "level": 13,
+  "battery": 35.0,
+  "thermal": 0
+ },
+ "cost": {
+  "seconds": 4.592,
+  "cpuSeconds": 1.91,
+  "cpu": 5.199,
+  "pcCpu": 21.069,
+  "pssEnd": 185.3,
+  "privateDirtyEnd": 151.6,
+  "refreshHz": 120.0,
+  "guardMs": 39,
+  "requests": 19,
+  "imageRequests": 13,
+  "videoRequests": 6
+ },
+ "failed": []
+}

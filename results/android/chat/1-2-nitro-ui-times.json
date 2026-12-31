@@ -1,0 +1,36 @@
+{
+ "app": "nitro-ui",
+ "scenario": "2",
+ "round": 1,
+ "place": 1,
+ "started": "2026-12-31T19:13:21",
+ "before": {
+  "level": 14,
+  "battery": 34.0,
+  "thermal": 0
+ },
+ "after": {
+  "level": 14,
+  "battery": 34.0,
+  "thermal": 0
+ },
+ "times": {
+  "refreshes": 866,
+  "missed": 5,
+  "missedShare": 0.58,
+  "freezeMs": 24.71,
+  "fingerDp": 2000,
+  "distance": 11160,
+  "distanceShare": 558.0,
+  "refreshHz": 120.0,
+  "inputLateMs": 0,
+  "layers": {
+   "dev.minionbench.chatnitro/dev.minionbench.chatnitro.MainActivity#310049": 1151
+  },
+  "guardMs": 37,
+  "requests": 262,
+  "imageRequests": 262,
+  "videoRequests": 0
+ },
+ "failed": []
+}

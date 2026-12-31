@@ -1,0 +1,31 @@
+{
+ "app": "react-native",
+ "scenario": "10",
+ "round": 2,
+ "place": 1,
+ "started": "2026-12-31T19:29:33",
+ "before": {
+  "level": 13,
+  "battery": 35.0,
+  "thermal": 0
+ },
+ "after": {
+  "level": 13,
+  "battery": 35.0,
+  "thermal": 0
+ },
+ "cost": {
+  "seconds": 11.826,
+  "cpuSeconds": 18.13,
+  "cpu": 19.163,
+  "pcCpu": 38.559,
+  "pssEnd": 515.7,
+  "privateDirtyEnd": 445.2,
+  "refreshHz": 120.0,
+  "guardMs": 51,
+  "requests": 37,
+  "imageRequests": 31,
+  "videoRequests": 6
+ },
+ "failed": []
+}

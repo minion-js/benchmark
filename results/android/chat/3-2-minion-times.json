@@ -1,0 +1,37 @@
+{
+ "app": "minion",
+ "scenario": "2",
+ "round": 3,
+ "place": 1,
+ "started": "2026-12-31T21:30:17",
+ "before": {
+  "level": 15,
+  "battery": 34.0,
+  "thermal": 0
+ },
+ "after": {
+  "level": 15,
+  "battery": 34.0,
+  "thermal": 0
+ },
+ "times": {
+  "refreshes": 867,
+  "missed": 1,
+  "missedShare": 0.12,
+  "freezeMs": 16.49,
+  "fingerDp": 2000,
+  "distance": 14688,
+  "distanceShare": 734.4,
+  "refreshHz": 120.0,
+  "inputLateMs": 0,
+  "layers": {
+   "ImpellerSurface#316149": 1051,
+   "dev.minionbench.chat/dev.minionbench.chat.MainActivity#316142": 9
+  },
+  "guardMs": 86,
+  "requests": 352,
+  "imageRequests": 352,
+  "videoRequests": 0
+ },
+ "failed": []
+}

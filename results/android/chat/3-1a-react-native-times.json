@@ -1,0 +1,31 @@
+{
+ "app": "react-native",
+ "scenario": "1a",
+ "round": 3,
+ "place": 4,
+ "started": "2026-12-31T19:31:16",
+ "before": {
+  "level": 13,
+  "battery": 35.0,
+  "thermal": 0
+ },
+ "after": {
+  "level": 13,
+  "battery": 35.0,
+  "thermal": 0
+ },
+ "times": {
+  "firstFrame": 347.16,
+  "usable": 726.4,
+  "refreshHz": 120.0,
+  "inputLateMs": 0,
+  "layers": {
+   "dev.minionbench.chatrn/dev.minionbench.chatrn.MainActivity#311404": 52
+  },
+  "guardMs": 37,
+  "requests": 18,
+  "imageRequests": 18,
+  "videoRequests": 0
+ },
+ "failed": []
+}

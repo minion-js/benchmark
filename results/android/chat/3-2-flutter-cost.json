@@ -1,0 +1,31 @@
+{
+ "app": "flutter",
+ "scenario": "2",
+ "round": 3,
+ "place": 2,
+ "started": "2026-12-31T19:33:46",
+ "before": {
+  "level": 13,
+  "battery": 35.0,
+  "thermal": 0
+ },
+ "after": {
+  "level": 13,
+  "battery": 35.0,
+  "thermal": 0
+ },
+ "cost": {
+  "seconds": 10.465,
+  "cpuSeconds": 3.52,
+  "cpu": 4.204,
+  "pcCpu": 21.524,
+  "pssEnd": 130.0,
+  "privateDirtyEnd": 106.1,
+  "refreshHz": 120.0,
+  "guardMs": 37,
+  "requests": 194,
+  "imageRequests": 194,
+  "videoRequests": 0
+ },
+ "failed": []
+}
