@@ -18,6 +18,8 @@ NAMES = {
     "flutter": "Flutter",
     "gpui": "GPUI",
     "slint": "Slint",
+    "react-native": "React Native",
+    "nitro-ui": "NitroUI",
 }
 # title, part, values of one run, unit. A list gives all its values
 TIMES = {
@@ -88,6 +90,36 @@ COST = [
     ("Private bytes, last", "privateBytesEnd", "MiB"),
     ("Committed GPU memory, highest", "gpuCommittedMax", "MiB"),
     ("Committed GPU memory, last", "gpuCommittedEnd", "MiB"),
+]
+MOTION = [("Missed refreshes", "missedShare", "%"), ("Longest freeze", "freezeMs", "ms")]
+# the phone tells when a frame was shown, not what was in it
+ANDROID_TIMES = {
+    "1a": [("First frame", "firstFrame", "ms"), ("Last change", "usable", "ms")],
+    "1b": [("First frame", "firstFrame", "ms"), ("Last change", "usable", "ms")],
+    "2": MOTION,
+    "3": [("Tap to first frame", "first", "ms"), ("Longest freeze", "freezeMs", "ms")],
+    "4": MOTION,
+    "5": [*MOTION, ("Longest time without a frame while a clip plays", "standstill", "ms")],
+    "6": [("Longest time without a frame while the film plays", "standstill", "ms")],
+    "7": MOTION,
+    "8": MOTION,
+    "9": [("Key to first frame", "keys", "ms"), ("Send to first frame", "send", "ms")],
+    "10": MOTION,
+    "11": [("Key to first frame", "keys", "ms")],
+    "12a": [("Tap to first frame", "first", "ms"), ("Tap to quiet screen", "quiet", "ms")],
+    "12b": [("Back to first frame", "closed", "ms")],
+    "12c": [
+        ("Tap to first frame", "first", "ms"),
+        ("Tap to quiet screen", "quiet", "ms"),
+        *MOTION,
+    ],
+}
+ANDROID_COST = [
+    ("CPU of the app", "cpu", "%"),
+    ("CPU of the phone", "pcCpu", "%"),
+    ("CPU time", "cpuSeconds", "s"),
+    ("PSS at the end", "pssEnd", "MiB"),
+    ("Private dirty at the end", "privateDirtyEnd", "MiB"),
 ]
 TITLES = {
     "1a": "Cold start",
@@ -168,6 +200,9 @@ class Cell:
         self.part, self.path = part, path
         self.runs = [values(row, part, path) for row in self.rows]
         self.step = STEPS[unit]
+        # the phone has a slower screen
+        if unit == "ms" and rows and "before" in rows[0]:
+            self.step = 1000 / 120
         if path == "missedShare":
             seen = [row[part]["refreshes"] for row in self.rows if row[part]]
             self.step = 100 / median(seen) if seen else 0
@@ -276,7 +311,13 @@ def scenario(data, apps, name):
     out = [f"### {name} {TITLES[name]}"]
     if (rounds := max(r["round"] for r in rows)) < 3:
         out.append(f"Rounds: {rounds}. Too few to say whether the values are stable.")
-    for part, lines in ("times", TIMES.get(name, [])), ("cost", COST):
+    android = "before" in rows[0]
+    parts = (
+        [("times", ANDROID_TIMES.get(name, [])), ("cost", ANDROID_COST)]
+        if android
+        else [("times", TIMES.get(name, [])), ("cost", COST)]
+    )
+    for part, lines in parts:
         if any(part in row for row in rows):
             out.append(table([Line(data, apps, name, part, line) for line in lines]))
     repeated = [
