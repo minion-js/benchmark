@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, test } from 'node:test';
 
-import { getSystemMetrics } from 'minion-js';
-import { BackHandler } from 'minion-js/back-handler';
+import { getSystemMetrics, useMinionApp } from 'minion-js';
 import {
     act,
     advanceTimers,
@@ -42,7 +41,7 @@ const openChat = async (title: string) => {
 };
 
 const goBack = async () => {
-    await act(() => BackHandler.back());
+    await act(() => useMinionApp().back());
     await advanceTimers(500);
 };
 

@@ -1,5 +1,4 @@
-import { View } from 'minion-js';
-import { useRouter } from 'minion-js/react/router';
+import { useMinionApp, View } from 'minion-js';
 import { useCallback, useState } from 'react';
 
 import { AppText } from '../../../../windows/chat-minion/src/components/AppText.tsx';
@@ -10,7 +9,7 @@ import { useTheme } from '../../../../windows/chat-minion/src/utils/theme.ts';
 
 const ListPage = () => {
     const { colors } = useTheme();
-    const router = useRouter();
+    const { router } = useMinionApp();
     const [openedIds, setOpenedIds] = useState<ReadonlySet<number>>(new Set());
 
     const handleOpen = useCallback(

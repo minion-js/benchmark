@@ -1,4 +1,4 @@
-import { Overlay, useWindowDimensions, View, type WindowRect } from 'minion-js';
+import { Overlay, useMinionApp, View, type WindowRect } from 'minion-js';
 import { animatedStyle, expression, useSharedValue, withTiming } from 'minion-js/motion';
 import { type ReactNode, useEffect, useState } from 'react';
 
@@ -25,7 +25,7 @@ export const ExpandingMedia = ({
     controls,
     children,
 }: ExpandingMediaProps) => {
-    const window = useWindowDimensions();
+    const { window } = useMinionApp();
     const progress = useSharedValue(0);
     const { width, height } = fit(media, window);
     const left = (window.width - width) / 2;

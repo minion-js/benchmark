@@ -1,7 +1,7 @@
 import {
     Image,
     useKeyboardShortcut,
-    useWindowDimensions,
+    useMinionApp,
     VideoView,
     View,
     type WindowRect,
@@ -32,7 +32,7 @@ type FullscreenVideoProps = {
 };
 
 export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenVideoProps) => {
-    const window = useWindowDimensions();
+    const { window } = useMinionApp();
     const [isOpen, setIsOpen] = useState(true);
     const [areControlsShown, setAreControlsShown] = useState(false);
     const [state, setState] = useState(player.state);

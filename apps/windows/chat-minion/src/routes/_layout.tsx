@@ -1,5 +1,4 @@
-import { View } from 'minion-js';
-import { usePage, useRouter } from 'minion-js/react/router';
+import { useMinionApp, View } from 'minion-js';
 import { type ReactNode, useCallback, useState } from 'react';
 
 import { AppText } from '../components/AppText.tsx';
@@ -15,11 +14,10 @@ const SETTINGS_MOTION = { opacity: 0, translateX: 24, duration: 200, easing: EAS
 
 const Layout = ({ children }: { children?: ReactNode }) => {
     const { colors } = useTheme();
-    const router = useRouter();
-    const { params } = usePage();
+    const { page, router } = useMinionApp();
     const [openedIds, setOpenedIds] = useState<ReadonlySet<number>>(new Set());
     const [areSettingsOpen, setAreSettingsOpen] = useState(false);
-    const selectedId = params.id ? Number(params.id) : undefined;
+    const selectedId = page.params.id ? Number(page.params.id) : undefined;
 
     const handleOpen = useCallback(
         (id: number) => {

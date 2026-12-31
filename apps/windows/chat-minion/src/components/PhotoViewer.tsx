@@ -1,7 +1,7 @@
 import {
     Image,
     useKeyboardShortcut,
-    useWindowDimensions,
+    useMinionApp,
     useZoomController,
     View,
     type WindowRect,
@@ -21,7 +21,7 @@ const DOUBLE_CLICK_SCALE = 2.5;
 const MAX_SCALE = 5;
 
 const PhotoPage = ({ photo, current }: { photo: Photo; current: boolean }) => {
-    const window = useWindowDimensions();
+    const { window } = useMinionApp();
     const zoom = useZoomController();
     const fitted = fit(photo, window);
 
@@ -70,7 +70,7 @@ type PhotoViewerProps = {
 };
 
 export const PhotoViewer = ({ photos, initialId, getPlace, onClosed }: PhotoViewerProps) => {
-    const { width } = useWindowDimensions();
+    const { width } = useMinionApp().window;
     const [index, setIndex] = useState(() => photos.findIndex(({ id }) => id === initialId));
     const [origin, setOrigin] = useState(() => getPlace(initialId));
     const [isOpen, setIsOpen] = useState(true);
