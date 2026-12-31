@@ -97,7 +97,8 @@ React Native and NitroUI scroll a shorter distance with the same swipes.
 | Chat list: CPU of the app (%) | 6.798 | 4.204 | 10.99 | 7.455 |
 | Chat list: PSS at the end (MiB) | 162.3 | 130 | 227.7 | 207.2 |
 | Open chat: tap to first frame (ms) | 56.62 ¹ | 59.72 ≈ | 56.34 ≈ | 77.7 |
-| Open chat: longest freeze (ms) | 206 ¹ | — † | 74.22 | — † |
+| Open chat: missed refreshes while it opens | 8 ¹ | — † | 21 | 6 |
+| Open chat: longest freeze while it opens (ms) | 33.01 ¹ | — † | 74.22 | 32.99 |
 | Open chat: CPU of the app (%) | 3.641 ¹ | 5.688 | 6.783 | 5.144 |
 | Open chat: PSS at the end (MiB) | 221.7 ¹ | 198.2 | 247.3 | 186.8 |
 | Message rain: missed refreshes (%) | 0 ¹ | 0 | — † | — |
@@ -105,7 +106,7 @@ React Native and NitroUI scroll a shorter distance with the same swipes.
 | Message rain: CPU of the app (%) | 15.21 ¹ | 5.574 | 19.1 | — |
 | Message rain: PSS at the end (MiB) | 254.4 ¹ | 147.5 | 515.7 | — |
 
-† Not stable: Flutter, Open chat: longest freeze; NitroUI, Open chat: longest freeze; React Native, Message rain: missed refreshes; React Native, Message rain: longest freeze.
+† Not stable: Flutter, Open chat: missed refreshes while it opens; Flutter, Open chat: longest freeze while it opens; React Native, Message rain: missed refreshes; React Native, Message rain: longest freeze.
 
 ¹ is one round only, so it has no median and is not ranked.
 

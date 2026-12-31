@@ -164,7 +164,8 @@ scenarios 1a, 2, 3 and 10. The others are written, but there are no published nu
 | First frame | First present after the input |
 | Last change of the cold start | Last present before 500 ms without a frame |
 | Missed refreshes | Each gap between two frames in motion, rounded to refreshes, minus one. Also as a share of all refreshes |
-| Longest freeze | Longest gap between two frames in motion. In scenario 3 within one second after the tap |
+| Longest freeze | Longest gap between two frames in motion |
+| Opening a chat | Missed refreshes and longest freeze of the gaps that begin within 300 ms after the first frame, the length of the transition in the [specification](spec.md), on the layer with the most frames in that time |
 | CPU | Process ticks from `/proc`, divided by time and by all cores. The CPU of the whole phone beside it, because decoding runs in other processes |
 | Memory | PSS and private dirty from `dumpsys meminfo`, once at the end, since a reading can stop the app |
 
@@ -176,7 +177,7 @@ is only the last frame. A comparison with a screen recording (`--check`) is writ
 
 **A value with one round** is marked ¹. It has no median and is left out of ranks and ties.
 
-**Two rules were looked at after the data was seen.**
+**Three rules were looked at after the data was seen.**
 
 - *Missed refreshes.* At first they were counted over a whole scroll: its time divided by the reported refresh of 8.333 ms,
   minus the frames. The screen really refreshes every 8.245 ms, so up to nine missed refreshes per run stayed hidden. Now each gap counts
@@ -192,6 +193,26 @@ is only the last frame. A comparison with a screen recording (`--check`) is writ
   | Message rain, Minion (one round) | 0 | 0 |
   | Message rain, Flutter | 0, 0, 0 | 0, 0, 0 |
   | Message rain, React Native | 3, 8, 4 | 7, 11, 8 |
+
+- *Longest freeze when a chat opens.* This value was published wrong and then corrected. It was the longest gap in the first second after
+  the tap. But the transition is over after about 400 ms, and then the picture stands still until the first video
+  frame. That is no freeze. The driver also took the layer with the most frames in that second. In one run of Minion this
+  was a layer that did not draw the transition. Now only gaps that begin within the 300 ms count, in full length. The
+  files were computed again from the raw frames for all apps.
+
+  | Longest freeze per round (ms) | Before | Now | Missed refreshes now |
+  | --- | --- | --- | --- |
+  | Minion (one round) | 206 | 33 | 8 |
+  | Flutter | 49, 107, 41 | 33, 107, 41 | 7, 17, 6 |
+  | React Native | 58, 99, 74 | 58, 74, 74 | 21, 21, 20 |
+  | NitroUI | 66, 165, 165 | 33, 33, 33 | 6, 5, 6 |
+  | Minion, build of the first session | 82, 132, 82 | 25, 25, 25 | 5, 5, 7 |
+  | Minion, build of 21:08 | 181, 49, 33 | 25, 16, 25 | 5, 3, 4 |
+
+  In every run the standstill begins at least 297 ms after the first frame. A limit of 180 or 284 ms gives the same longest freeze
+  in every run. Some apps still draw a few frames after the 300 ms, and gaps between those are not counted. The time to the first
+  video frame is not given: only Minion draws videos on a layer of their own, so it cannot be read for the others.
+  Scenarios 2 and 10 are not affected by the choice of the layer, since only one layer of each app draws there.
 
 - *Last change of the cold start.* An earlier build of Minion drew its window once more 478 to 527 ms after its last frame.
   With the limit of 500 ms its value jumped between about 950 and 1,440 ms. A limit of 400 ms was considered. It would have

@@ -438,8 +438,12 @@ CPU and memory were measured too. Over all nine runs the middle value is 2 misse
 in the table. So the chat list does not show that Minion is smoother than Flutter. In the repeated run Flutter used 4.13% CPU
 and 130 MiB PSS, close to its values in the table. Minion used 6.80% and 162.3 MiB.
 
-**One round (¹).** The new build of Minion ran scenarios 3 and 10 once, so these values are not ranked. The longest freeze in
-scenario 3 was 206 ms in that round. Two earlier builds had 82, 132, 82 ms and 181, 49, 33 ms. This pause is not solved.
+**One round (¹).** The new build of Minion ran scenarios 3 and 10 once, so these values are not ranked.
+
+**Corrected: the longest freeze in scenario 3.** The first version of this page gave 206 ms for Minion, 74 ms for React Native and
+no stable value for Flutter and NitroUI. Most of all for Minion and NitroUI, it counted time in which the picture stands still after the
+new screen has arrived, until the first video starts. Now only gaps that begin while the screen moves in count.
+[More](../chat/measuring.md#android)
 
 **Distance.** The swipes are the same, the scrolling of the frameworks is not. In scenario 2 the list of React Native and
 NitroUI ends 11,016 dp further down, that of Flutter 15,120 dp and that of Minion 14,904 dp (middle values). React Native and
@@ -483,9 +487,10 @@ Middle value of the runs, smallest and largest in brackets. Lower is better.
 | | Minion | Flutter | React Native | NitroUI |
 | --- | ---: | ---: | ---: | ---: |
 | Tap to first frame (ms) | 56.62 ¹ | 59.72 (57.23–69.89) ≈ | 56.34 (49.88–61.36) ≈ | 77.7 (74.45–81.61) |
-| Longest freeze (ms) | 206 ¹ | — † | 74.22 (57.68–98.96) | — † |
+| Missed refreshes while it opens | 8 ¹ | — † | 21 (20–21) | 6 (5–6) |
+| Longest freeze while it opens (ms) | 33.01 ¹ | — † | 74.22 (57.68–74.22) | 32.99 (32.99–33) |
 
-† Not stable: Flutter, Longest freeze; NitroUI, Longest freeze.
+† Not stable: Flutter, Missed refreshes while it opens; Flutter, Longest freeze while it opens.
 
 ¹ is one round only, so it has no median and is not ranked.
 
