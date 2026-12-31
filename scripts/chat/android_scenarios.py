@@ -322,9 +322,9 @@ def voice(s):
 
 
 def there_and_back_values(take):
-    # the way back reaches the end of the list early, and a list at rest is no freeze
-    up, down = take.all("up"), take.all("down")
-    return take.motion([(up[0], down[len(up) - 2] + FLING_EVERY)])
+    # the chat is short: from the second fling on the list can be at its end, which is no freeze
+    phases = [(flings[0], flings[1]) for flings in (take.all("up"), take.all("down"))]
+    return take.motion(phases)
 
 
 def write(s):
