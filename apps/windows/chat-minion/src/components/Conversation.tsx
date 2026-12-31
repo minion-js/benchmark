@@ -161,7 +161,7 @@ export const Conversation = ({ chatId, onBack }: ConversationProps) => {
                             group={chat.isGroup}
                             voice={voice}
                             mounted={mounted}
-                            covered={isSearching || isCovered}
+                            covered={isSearching || isCovered || openPhotoId !== undefined}
                             target={target}
                             onQuotePress={handleQuotePress}
                             onPhotoPress={setOpenPhotoId}
