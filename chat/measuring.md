@@ -35,7 +35,7 @@ of a clip that then plays is therefore not part of the number.
 Desktop Duplication uses the GPU and can keep a video out of a hardware overlay, so the runs for
 CPU, GPU and memory have no capture. The two starts have times only, scenario 13 has cost only.
 
-A difference below one refresh (6.06 ms at 165 Hz) is a tie. A 60 fps video on a 165 Hz screen
+A 60 fps video on a 165 Hz screen
 repeats frames two or three times. That is not a late frame. Desktop Duplication merges frames when the driver
 is late. Such refreshes are counted as `merged`, never as missed.
 
@@ -91,6 +91,9 @@ python scripts/chat/run.py --apps minion,electron --scenarios 2,4 --rounds 3 --o
 python scripts/chat/report.py D:/bench/runs > D:/bench/tables.md
 ```
 
+The JSON files of the published run are in `results/windows/chat`. Without a folder `report.py` reads those and
+writes the tables in [docs/chat.md](../docs/chat.md) and in the README.
+
 The paths are in `chat/apps.local.json`, which Git ignores, or in the file given with `--config`:
 
 ```json
@@ -115,15 +118,32 @@ The driver always starts the apps with `BENCH_SILENT=1`. Minion has to be built 
 One scenario of one version takes about 12 s per pass, with start and end. A round of the scenarios 1 to 12
 for five versions therefore takes about 35 minutes with both passes. Scenario 13 takes about four minutes
 per version, 20 minutes for all.
-Five rounds of 1 to 12 and three of 13 need about four hours:
+Three rounds of 1 to 12 and one of 13 need about two hours:
 
 ```powershell
-python scripts/chat/run.py --scenarios 1a,1b,2,3,4,5,6,7,8,9,10,11,12a,12b,12c,12d --rounds 5 --out D:/bench/runs
-python scripts/chat/run.py --scenarios 13 --rounds 3 --out D:/bench/runs
+python scripts/chat/run.py --scenarios 1a,1b,2,3,4,5,6,7,8,9,10,11,12a,12b,12c,12d --rounds 3 --out D:/bench/runs
+python scripts/chat/run.py --scenarios 13 --rounds 1 --out D:/bench/runs
 ```
 
-A number is stable when its middle value moves by less than 5% or one refresh between rounds two
-and three. A number that is not stable after five rounds is left out and named.
+### Stable values and ties
+
+A value is stable when its middle value after round three differs from the one after round two by less
+than 5% or less than the step below, whichever is larger. This was fixed before the published run.
+
+| Kind of value | Step |
+| --- | --- |
+| Times and freezes | One refresh, 6.06 ms |
+| Counts of refreshes and of dropped or late video frames | 1 |
+| Share of missed refreshes | The share of one refresh in that run |
+| CPU and GPU | 0.2 percentage points |
+| Memory | 5 MiB |
+| CPU time | 0.1 s |
+
+A value that is not stable is not shown. The table has "— †" in its place and a line below names it. The
+same happens when round three, or both rounds before it, gave no value. Scenario 13 has one
+round, so nothing is said about its stability.
+
+Two apps tie when they differ by less than the step.
 
 The tables show the middle value of the runs with the smallest and largest one, and p95 for keys
 and pages. A scenario in which a list moved less than 95% of the distance gets "—", and so does a

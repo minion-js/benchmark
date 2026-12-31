@@ -1,9 +1,16 @@
-"""Tables from the raw values of run.py: python scripts/chat/report.py <folder> > tables.md"""
+"""Tables from the raw values of run.py.
+
+python scripts/chat/report.py                      writes README.md and docs/chat.md
+python scripts/chat/report.py <folder> > tables.md  prints the tables of another folder"""
 
 import json
 from pathlib import Path
 from statistics import median
 import sys
+
+root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root / "scripts"))
+from tables import update
 
 NAMES = {
     "minion": "Minion",
@@ -101,7 +108,39 @@ TITLES = {
     "12d": "Resize",
     "13": "Long use",
 }
+# the lines of README.md: scenario, part, value
+SUMMARY = [
+    ("1a", "times", "usable"),
+    ("2", "times", "missedShare"),
+    ("3", "times", "lastMessage"),
+    ("3", "times", "images"),
+    ("4", "times", "missedShare"),
+    ("4", "times", "images"),
+    ("4", "cost", "cpu"),
+    ("4", "cost", "workingSetMax"),
+    ("4", "cost", "privateBytesMax"),
+    ("4", "cost", "gpuCommittedMax"),
+    ("5", "times", "open"),
+    ("5", "times", "starts"),
+    ("5", "cost", "cpu"),
+    ("5", "cost", "gpuCommittedMax"),
+    ("6", "times", "full"),
+    ("6", "times", "seeks"),
+    ("6", "times", "dropped"),
+    ("7", "times", "pages"),
+    ("9", "times", "keys"),
+    ("10", "times", "missedShare"),
+    ("12a", "times", "done"),
+    ("13", "cost", "privateBytesEnd"),
+]
 MIN_DISTANCE = 95
+REFRESH = 6.06
+# below this a difference is a tie, and a middle value that moves less is stable
+STEPS = {"ms": REFRESH, "%": 0.2, "MiB": 5, "s": 0.1, "": 1}
+MARKS = (
+    "≈ is a tie with the lowest value of the line. "
+    "† is a value that was not stable between rounds two and three."
+)
 
 
 def values(row, part, path):
@@ -120,73 +159,190 @@ def percentile(numbers, share):
     return sorted(numbers)[min(len(numbers) - 1, int(share * len(numbers)))]
 
 
-def cell(rows, part, path, unit):
-    runs = [values(row, part, path) for row in rows if part in row]
-    seen = [[x for x in run if x is not None] for run in runs]
-    seen = [run for run in seen if run]
-    if not seen:
-        return "—"
-    middles = [median(run) for run in seen]
-    text = f"{median(middles):.4g}"
-    if len(middles) > 1:
-        text += f" ({min(middles):.4g}–{max(middles):.4g})"
-    every = [x for run in seen for x in run]
-    if unit == "ms" and len(seen[0]) > 5:
-        text += f", p95 {percentile(every, 0.95):.4g}"
-    missing = sum(len(run) for run in runs) - len(every)
-    return text + (f", {missing} not seen" if missing else "")
+class Cell:
+    """One value of one app"""
 
+    def __init__(self, app, rows, part, path, unit):
+        self.app, self.unit = app, unit
+        self.rows = [row for row in rows if part in row]
+        self.part, self.path = part, path
+        self.runs = [values(row, part, path) for row in self.rows]
+        self.step = STEPS[unit]
+        if path == "missedShare":
+            seen = [row[part]["refreshes"] for row in self.rows if row[part]]
+            self.step = 100 / median(seen) if seen else 0
+        self.value = self.middle(99)
+        self.stable = self.is_stable()
+        self.tie = False
 
-def reason(rows, part):
-    """Why a cell is empty"""
-    runs = [row for row in rows if part in row]
-    if not runs:
-        return "not measured"
-    if any((row[part] or {}).get("distanceShare", 100) < MIN_DISTANCE for row in runs):
-        return "the list moved less than 95% of the distance"
-    if all(row[part] is None for row in runs):
-        return "; ".join(sorted({x for row in runs for x in row["failed"]}))
-    return "the end state was not seen in the recording"
-
-
-def table(rows, apps, part, lines):
-    if not any(part in row for app in apps for row in rows[app]):
-        return
-    print("| | " + " | ".join(NAMES[app] for app in apps) + " |")
-    print("| --- |" + " ---: |" * len(apps))
-    empty = []
-    for title, path, unit in lines:
-        cells = [cell(rows[app], part, path, unit) for app in apps]
-        print(f"| {title}{f' ({unit})' if unit else ''} | " + " | ".join(cells) + " |")
-        empty += [
-            f"- {NAMES[app]}, {title}: {reason(rows[app], part)}"
-            for app, text in zip(apps, cells)
-            if text == "—"
+    def middles(self, last):
+        """The middle value of each run up to a round"""
+        runs = [
+            [x for x in run if x is not None]
+            for row, run in zip(self.rows, self.runs)
+            if row["round"] <= last
         ]
-    print()
-    if empty:
-        print("\n".join(empty) + "\n")
+        return [median(run) for run in runs if run]
+
+    def middle(self, last):
+        middles = self.middles(last)
+        return median(middles) if middles else None
+
+    def is_stable(self):
+        if self.value is None or max(row["round"] for row in self.rows) < 3:
+            return True
+        two, three = self.middles(2), self.middles(3)
+        # without a value from round three there is nothing to compare
+        if not two or len(two) == len(three):
+            return False
+        two, three = median(two), median(three)
+        return two == three or abs(three - two) < max(0.05 * abs(two), self.step)
+
+    @property
+    def shown(self):
+        return self.value is not None and self.stable
+
+    def text(self, details=True):
+        if not self.shown:
+            return "—" if self.stable else "— †"
+        text = f"{self.value:.4g}"
+        if details:
+            middles = self.middles(99)
+            if len(middles) > 1:
+                text += f" ({min(middles):.4g}–{max(middles):.4g})"
+            every = [x for run in self.runs for x in run if x is not None]
+            if self.unit == "ms" and len(self.runs[0]) > 5:
+                text += f", p95 {percentile(every, 0.95):.4g}"
+            if missing := sum(map(len, self.runs)) - len(every):
+                text += f", {missing} not seen"
+        return text + (" ≈" if self.tie else "")
+
+    def reason(self):
+        """Why the cell is empty"""
+        if not self.rows:
+            return "not measured"
+        results = [row[self.part] for row in self.rows]
+        if any((x or {}).get("distanceShare", 100) < MIN_DISTANCE for x in results):
+            return "the list moved less than 95% of the distance"
+        if not any(results):
+            return "; ".join(sorted({x for row in self.rows for x in row["failed"]}))
+        if not any(self.path.partition(".")[0] in x for x in results if x):
+            return "not measured"
+        return "the end state was not seen in the recording"
+
+
+class Line:
+    """One value of all apps"""
+
+    def __init__(self, data, apps, name, part, line):
+        title, path, self.unit = line
+        self.title, self.path = title, path
+        self.cells = [
+            Cell(
+                app,
+                [r for r in data if r["app"] == app and r["scenario"] == name],
+                part,
+                path,
+                self.unit,
+            )
+            for app in apps
+        ]
+        self.order = sorted((c for c in self.cells if c.shown), key=lambda c: c.value)
+        step = max(c.step for c in self.cells)
+        ties = [c for c in self.order if c.value - self.order[0].value < step]
+        for cell in ties if len(ties) > 1 else []:
+            cell.tie = True
+
+
+def table(lines, details=True):
+    apps = [NAMES[cell.app] for cell in lines[0].cells]
+    out = ["| | " + " | ".join(apps) + " |", "| --- |" + " ---: |" * len(apps)]
+    for line in lines:
+        unit = f" ({line.unit})" if line.unit else ""
+        cells = " | ".join(cell.text(details) for cell in line.cells)
+        out.append(f"| {line.title}{unit} | {cells} |")
+    every = [(line, cell) for line in lines for cell in line.cells]
+    unstable = [f"{NAMES[c.app]}, {x.title}" for x, c in every if not c.stable]
+    if unstable:
+        out += ["", "† Not stable: " + "; ".join(unstable) + "."]
+    empty = [
+        f"- {NAMES[c.app]}, {x.title}: {c.reason()}" for x, c in every if c.value is None
+    ]
+    return "\n".join(out + ([""] + empty if empty else []))
+
+
+def scenario(data, apps, name):
+    rows = [r for r in data if r["scenario"] == name]
+    out = [f"### {name} {TITLES[name]}"]
+    if (rounds := max(r["round"] for r in rows)) < 3:
+        out.append(f"Rounds: {rounds}. Too few to say whether the values are stable.")
+    for part, lines in ("times", TIMES.get(name, [])), ("cost", COST):
+        if any(part in row for row in rows):
+            out.append(table([Line(data, apps, name, part, line) for line in lines]))
+    repeated = [
+        f"- {NAMES[row['app']]}, round {row['round']}, repeated: {reason}"
+        for app in apps
+        for row in rows
+        if row["app"] == app
+        for reason in row["failed"]
+    ]
+    return "\n\n".join(out + (["\n".join(repeated)] if repeated else []))
+
+
+def details(data, apps):
+    names = [n for n in TITLES if any(r["scenario"] == n for r in data)]
+    top = f"Middle value of the runs, smallest and largest in brackets. Lower is better.\n{MARKS}"
+    return "\n\n".join([top, *(scenario(data, apps, name) for name in names)])
+
+
+def amount(cell):
+    unit = "%" if cell.unit == "%" else f" {cell.unit}" if cell.unit else ""
+    return f"{cell.value:.4g}{unit}"
+
+
+def summary(data, apps):
+    lines = []
+    for name, part, path in SUMMARY:
+        found = next(x for x in [*TIMES.get(name, []), *COST] if x[1] == path)
+        line = Line(data, apps, name, part, found)
+        if line.title != TITLES[name]:
+            line.title = f"{TITLES[name]}: {line.title[0].lower()}{line.title[1:]}"
+            line.title = line.title.replace(": cPU", ": CPU")
+        lines.append(line)
+    lowest, tied, behind = [], [], []
+    for line in lines:
+        own = next(cell for cell in line.cells if cell.app == "minion")
+        if not own.shown:
+            continue
+        text = f"{line.title} {amount(own)}"
+        # an app without a value here could be lower
+        if hidden := [NAMES[cell.app] for cell in line.cells if not cell.shown]:
+            text += f", without {' and '.join(hidden)}"
+        first = line.order[0]
+        if own.tie:
+            tied.append(text)
+        elif own is first:
+            following = line.order[1:2]
+            lowest.append(text + "".join(f" ({NAMES[c.app]} {amount(c)})" for c in following))
+        else:
+            behind.append(f"{text} ({NAMES[first.app]} {amount(first)})")
+    groups = [
+        ("Minion has the lowest value (next one in brackets)", lowest),
+        ("Minion ties with the lowest value", tied),
+        ("Minion is behind (lowest value in brackets)", behind),
+    ]
+    points = [f"- {title}: {'; '.join(texts)}." for title, texts in groups if texts]
+    return "\n\n".join([table(lines, details=False), MARKS, "\n".join(points)])
 
 
 def main():
-    folder = Path(sys.argv[1])
+    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "results/windows/chat"
     data = [json.loads(f.read_text()) for f in sorted(folder.glob("*-*-*-*.json"))]
     apps = [app for app in NAMES if any(row["app"] == app for row in data)]
-    print("Middle value of the runs, smallest and largest in brackets.\n")
-    for name, title in TITLES.items():
-        rows = {
-            app: [r for r in data if r["app"] == app and r["scenario"] == name]
-            for app in apps
-        }
-        if not any(rows.values()):
-            continue
-        print(f"## {name} {title}\n")
-        table(rows, apps, "times", TIMES.get(name, []))
-        table(rows, apps, "cost", COST)
-        for app in apps:
-            for row in rows[app]:
-                for reason in row["failed"]:
-                    print(f"- {NAMES[app]}, round {row['round']}, repeated: {reason}")
+    if len(sys.argv) > 1:
+        print(details(data, apps))
+    else:
+        update("chat", summary(data, apps), details(data, apps))
 
 
 if __name__ == "__main__":
