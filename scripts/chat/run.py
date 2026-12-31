@@ -37,27 +37,41 @@ def play(app, exe, name, hand, capture=None, picture=None):
     s = Session(app, exe, hand, capture)
     server_log()
     try:
-        if name != "1a":
-            s.start()
-            s.front()
-            s.wait(READY)
-        times = SCENARIOS[name](s)
-        if name == "1a":
-            s.front()
-        s.park()
-        if capture and picture:
-            capture.picture(picture, *ORIGIN, *SIZE)
-        if capture:
-            return times
-        cost, s.cost = s.cost, None
-        used, log = cost.stop(), server_log()
-        return dict(
-            **used,
-            requests=len(log),
-            videoRequests=sum(x["name"].endswith(".mp4") for x in log),
-        )
+        result = steps(s, name, capture, picture)
+        if reason := s.gone():
+            raise Lost(reason)
+        return result
+    except ForeignInput:
+        raise
+    except Exception:
+        # the end of the app is the reason for any other error
+        if reason := s.gone():
+            raise Lost(reason)
+        raise
     finally:
         s.close()
+
+
+def steps(s, name, capture, picture):
+    if name != "1a":
+        s.start()
+        s.front()
+        s.wait(READY)
+    times = SCENARIOS[name](s)
+    if name == "1a":
+        s.front()
+    s.park()
+    if capture and picture:
+        capture.picture(picture, *ORIGIN, *SIZE)
+    if capture:
+        return times
+    cost, s.cost = s.cost, None
+    used, log = cost.stop(), server_log()
+    return dict(
+        **used,
+        requests=len(log),
+        videoRequests=sum(x["name"].endswith(".mp4") for x in log),
+    )
 
 
 def attempts(run, failed):

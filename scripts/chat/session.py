@@ -8,7 +8,9 @@ import threading
 import time
 
 import psutil
+import win32api
 import win32con as con
+import win32event as event
 import win32gui as gui
 import win32job as job
 import win32process as proc
@@ -152,7 +154,7 @@ class Session:
     def __init__(self, app, exe, hand, capture=None):
         self.app, self.exe, self.hand, self.capture = app, exe, hand, capture
         self.dll = hand.dll
-        self.job = self.cost = self.window = None
+        self.job = self.process = self.cost = self.window = None
         self.recording = False
         self.late = 0
         self.wait, self.until = hand.wait, hand.until
@@ -168,12 +170,33 @@ class Session:
             "MINION_TEST_WINDOW_POSITION": f"{x},{y}",
         }
         started = clock()
-        self.job, _ = launch(self.exe, proc.STARTUPINFO(), env=env)
+        self.job, pid = launch(self.exe, proc.STARTUPINFO(), env=env)
+        self.watch(pid)
         while not self.find():
+            if not self.alive():
+                raise Lost(self.gone())
             if clock() - started > 30:
                 raise Lost("no window")
             self.wait(0.01)
+        self.watch(proc.GetWindowThreadProcessId(self.window)[1])
         return started
+
+    def watch(self, pid):
+        """An open handle keeps the exit code"""
+        access = con.PROCESS_QUERY_LIMITED_INFORMATION | con.SYNCHRONIZE
+        self.process = win32api.OpenProcess(access, False, pid)
+
+    def gone(self):
+        """Why the app cannot go on, None while its process and window exist"""
+        if not self.process:
+            return None
+        window = self.window and gui.IsWindow(self.window)
+        # the window of a crashed app goes a little before its process
+        timeout = 0 if window else 5000
+        if event.WaitForSingleObject(self.process, timeout) == event.WAIT_OBJECT_0:
+            code = proc.GetExitCodeProcess(self.process) & 0xFFFFFFFF
+            return f"the app ended by itself, exit code {code:#x}"
+        return "the app lost its window" if self.window and not window else None
 
     def find(self):
         ids = self.alive()
@@ -239,7 +262,7 @@ class Session:
         if self.job:
             left = [psutil.Process(i) for i in self.alive()]
             # an app that is killed while a video plays can block other starts for a minute
-            if self.window:
+            if self.window and gui.IsWindow(self.window):
                 gui.PostMessage(self.window, con.WM_CLOSE, 0, 0)
                 psutil.wait_procs(left, 20)
             self.job.Close()
