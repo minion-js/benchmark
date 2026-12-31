@@ -1,4 +1,11 @@
-import { type AnchorHandle, Iconify, Pressable, type WindowRect } from 'minion-js';
+import {
+    type AnchorHandle,
+    Iconify,
+    Image,
+    Pressable,
+    useWindowDimensions,
+    type WindowRect,
+} from 'minion-js';
 import { createVideoPlayer, type VideoPlayer } from 'minion-js/video';
 import { useEffect, useState } from 'react';
 
@@ -32,10 +39,12 @@ export const VideoBubble = ({
 }: VideoBubbleProps) => {
     const { colors } = useTheme();
     const { id, video, time } = message;
+    const window = useWindowDimensions();
     const [wasStarted, setWasStarted] = useState(false);
     const [player, setPlayer] = useState<VideoPlayer>();
     const [isExpanded, setIsExpanded] = useState(false);
     const [origin, setOrigin] = useState<WindowRect | null>();
+    const [isPosterReady, setIsPosterReady] = useState(false);
 
     if (playing && !wasStarted) setWasStarted(true);
 
@@ -73,10 +82,10 @@ export const VideoBubble = ({
     }, [player, playing]);
 
     useEffect(() => {
-        if (!isExpanded || !player) return;
+        if (!isExpanded || !player || !isPosterReady) return;
 
         void setFullscreen(true).then(() => setOrigin(anchor.measureInWindow()));
-    }, [isExpanded, player, anchor]);
+    }, [isExpanded, player, isPosterReady, anchor]);
 
     const handlePress = () => {
         onExpand(id);
@@ -109,6 +118,16 @@ export const VideoBubble = ({
                 </MediaPill>
                 <MediaPill side='right' text={formatTime(time)} />
             </VideoSurface>
+            {/* full screen opens with the poster in its own size, before the first video frame */}
+            {isExpanded && !isFullscreen && (
+                <Image
+                    source={mediaUrl(video.poster)}
+                    prepareOnly
+                    onLoad={() => setIsPosterReady(true)}
+                    onError={() => setIsPosterReady(true)}
+                    style={{ position: 'absolute', ...fit(video, window) }}
+                />
+            )}
             {player && isFullscreen && (
                 <FullscreenVideo
                     video={video}

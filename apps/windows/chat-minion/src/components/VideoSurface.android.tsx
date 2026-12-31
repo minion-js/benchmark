@@ -22,8 +22,9 @@ export const VideoSurface = ({ video, player, fit, children }: VideoSurfaceProps
 
     useEffect(
         () =>
-            player?.subscribe(({ isPlaying }) => {
-                if (!isPlaying) return;
+            player?.subscribe(({ width }) => {
+                // the size comes with the first frame, playing starts before it
+                if (!width) return;
 
                 startedPlayers.add(player);
                 setHasStarted(true);
