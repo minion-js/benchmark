@@ -31,6 +31,18 @@ Electron 45.8.2, Flutter 3.50.4, GPUI 0.3.0 and Slint 1.19.1.
 Times are medians from the composited desktop. Treat any gap below 6.06 ms as a **tie**.
 CPU is a percentage of the whole PC. [Ranges, ties and setup](docs/windows.md) · [Data](results/windows)
 
+Dedicated GPU memory is the Windows counter `Dedicated Usage`. It can be too high for apps that share textures, see [Memory](chat/measuring.md#memory).
+
+## Chat app on Windows
+
+One chat app with the same specification in five versions, measured from outside with real input on the
+same PC. Three rounds, one for the long use. Minion runtime `91e9f3dd`, other frameworks as above.
+[All scenarios](docs/chat.md) · [Method](chat/measuring.md)
+
+<!-- chat -->
+The results follow.
+<!-- /chat -->
+
 ## Android
 
 December 28, 2026 · Xiaomi 2107113SR · Android 14 · 120 Hz.
