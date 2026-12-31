@@ -172,7 +172,8 @@ Row height 72, padding 12. Avatar 48 × 48, round, 12 from the text. First line:
 time (Small, `muted`, right). Second line: preview (Body, `muted`, one line) and, when `unread`
 is above 0, a badge: height 20, minimum width 20, padding 6, fully round, `accent`, Small in
 `onAccent`. Between rows a 1 px `line` from the text to the right edge, inside the 72 px.
-Opening a chat sets its unread count to 0.
+Opening a chat sets its unread count to 0. Its header and composer show at once, on both
+platforms, and the messages follow as soon as they are loaded.
 The order, preview and time of a row never change.
 
 ### Messages

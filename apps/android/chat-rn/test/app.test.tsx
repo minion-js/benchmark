@@ -2,6 +2,7 @@ import { BackHandler } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import { App } from '../src/App';
+import NativeChatHost from '../src/specs/NativeChatHost';
 
 type BackListener = Parameters<typeof BackHandler.addEventListener>[1];
 
@@ -150,4 +151,15 @@ test('back closes the menu and the photo before the chat', async () => {
     await goBack();
     expect(app.root.findAll(({ props }) => props.photos).length).toBe(0);
     expect(has('Search')).toBe(true);
+});
+
+test('the header does not wait for the messages', async () => {
+    const readAsset = jest
+        .spyOn(NativeChatHost, 'readAsset')
+        .mockReturnValue(new Promise(() => {}));
+
+    await openChat('Everything');
+    expect(has('Back')).toBe(true);
+    expect(has('Search')).toBe(true);
+    readAsset.mockRestore();
 });

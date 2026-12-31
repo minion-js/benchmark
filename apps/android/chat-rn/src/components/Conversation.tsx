@@ -4,7 +4,7 @@ import { KeyboardStickyView, useKeyboardState } from 'react-native-keyboard-cont
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PortalHost } from 'react-native-teleport';
 
-import { type Chat, type Message, type PhotoMessage, USER_ID } from '../utils/data';
+import { type Chat, loadMessages, type Message, type PhotoMessage, USER_ID } from '../utils/data';
 import { FILL, measure, type Rect } from '../utils/layout';
 import { TEXT_STYLES } from '../utils/metrics';
 import { PlacesContext } from '../utils/places';
@@ -28,14 +28,14 @@ import { VoicePlayback } from './VoicePlayback';
 const STREAM_CHAT_ID = 1;
 const SENT_DELAY_SECONDS = 60;
 
-type ConversationProps = { chat: Chat; initialMessages: Message[]; onBack: () => void };
+type ConversationProps = { chat: Chat; onBack: () => void };
 
-export const Conversation = ({ chat, initialMessages, onBack }: ConversationProps) => {
+export const Conversation = ({ chat, onBack }: ConversationProps) => {
     const { colors } = useTheme();
     const currentInsets = useSafeAreaInsets();
     // the bars hide during a full-screen video, the conversation below keeps its place
     const [insets] = useState(currentInsets);
-    const [messages, setMessages] = useState(initialMessages);
+    const [messages, setMessages] = useState<Message[]>([]);
     const [typingAuthor, setTypingAuthor] = useState<number | null>(null);
     const [query, setQuery] = useState<string>();
     const [target, setTarget] = useState<{ id: number }>();
@@ -47,6 +47,7 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
     const voice = useVoicePlayer();
     const isKeyboardVisible = useKeyboardState((state) => state.isVisible);
     const keyboardHeight = useKeyboardState((state) => state.height);
+    const isLoaded = messages.length > 0;
     const isSearching = query !== undefined;
     const search = query?.toLowerCase();
 
@@ -55,13 +56,17 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
     if (!isSearching && isListFrozen && !isKeyboardVisible) setIsListFrozen(false);
 
     useEffect(() => {
-        if (chat.id !== STREAM_CHAT_ID) return;
+        void loadMessages(chat.id).then(setMessages);
+    }, [chat.id]);
+
+    useEffect(() => {
+        if (!isLoaded || chat.id !== STREAM_CHAT_ID) return;
 
         return subscribeStream((event) => {
             if (event.type === 'typing') setTypingAuthor(event.author);
             else setMessages((current) => [...current, event.message]);
         });
-    }, [chat.id]);
+    }, [chat.id, isLoaded]);
 
     const searchable = useMemo(() => {
         if (!isSearching) return [];
@@ -104,7 +109,9 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
         [getPlace],
     );
 
-    const handleSend = (text: string) =>
+    const handleSend = (text: string) => {
+        if (!isLoaded) return;
+
         setMessages((current) => [
             ...current,
             {
@@ -115,6 +122,7 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
                 text,
             },
         ]);
+    };
 
     useDismiss(() => setQuery(undefined), isSearching);
 
@@ -168,23 +176,25 @@ export const Conversation = ({ chat, initialMessages, onBack }: ConversationProp
                                 <IconButton
                                     icon='search'
                                     label='Search'
-                                    onPress={() => setQuery('')}
+                                    onPress={() => isLoaded && setQuery('')}
                                 />
                             </>
                         )}
                     </Header>
-                    <View style={{ flex: 1 }}>
-                        <MessageList
-                            messages={messages}
-                            isGroup={chat.isGroup}
-                            voice={voice}
-                            isFrozen={isListFrozen}
-                            target={target}
-                            onQuotePress={handleJump}
-                            onPhotoPress={handlePhotoPress}
-                            onVideoExpandedChange={setIsVideoExpanded}
-                            onLongPress={setMenuTarget}
-                        />
+                    <View style={{ flex: 1, backgroundColor: colors.canvas }}>
+                        {isLoaded && (
+                            <MessageList
+                                messages={messages}
+                                isGroup={chat.isGroup}
+                                voice={voice}
+                                isFrozen={isListFrozen}
+                                target={target}
+                                onQuotePress={handleJump}
+                                onPhotoPress={handlePhotoPress}
+                                onVideoExpandedChange={setIsVideoExpanded}
+                                onLongPress={setMenuTarget}
+                            />
+                        )}
                         {isSearching && (
                             <SearchResults
                                 results={results}
