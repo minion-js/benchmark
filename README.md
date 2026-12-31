@@ -76,6 +76,46 @@ Minion gives its working set back when it rests, so compare the highest value an
 - Minion is behind (lowest value in brackets): Open chat: last message 75.65 ms, without Electron and GPUI (Slint 57.77 ms); Open chat: all images 170.1 ms, without Electron and GPUI (Flutter 150.8 ms); History: images after the last step 127.8 ms (GPUI 10.94 ms); History: CPU of the app 1.568% (GPUI 0.573%); History: private bytes, highest 298.9 MiB (Slint 253.3 MiB); History: committed GPU memory, highest 182.6 MiB (Slint 65.5 MiB); Video in the list: click to moving video 382.3 ms (Slint 264.8 ms); Video in the list: rest to moving video 294.6 ms (GPUI 175.9 ms); Video in the list: committed GPU memory, highest 312.4 MiB (Slint 64.4 MiB); Full-screen video: click to full screen 275.2 ms, without GPUI (Slint 233.5 ms); Full-screen video: seek 52 ms (Electron 31.13 ms); Theme: click to new theme 51.17 ms (Slint 39.32 ms).
 <!-- /chat -->
 
+## Chat app on Android
+
+December 31, 2026 · Xiaomi 2107113SR · Android 14 · 120 Hz. The same chat app in four versions, driven with real touches.
+Only cold start, chat list, open chat and message rain were measured. Three rounds, values marked ¹ have one.
+
+**Minion was measured about two hours after the others**, on the same phone with the same driver. Small
+differences between Minion and the others can come from that. Minion uses more CPU and memory than Flutter in the chat list.
+React Native and NitroUI scroll a shorter distance with the same swipes.
+[Details and check runs](docs/chat.md#chat-app-on-android) · [Data](results/android/chat) · [Method](chat/measuring.md#android)
+
+<!-- chat-android -->
+| | Minion | Flutter | React Native | NitroUI |
+| --- | ---: | ---: | ---: | ---: |
+| Cold start: first frame (ms) | 333 | 361.1 | 359.4 | 321.6 |
+| Cold start: last change (ms) | 704 | 674.4 | 755.1 | 841 |
+| Chat list: missed refreshes (%) | 0.12 ≈ | 0.23 ≈ | 0.12 ≈ | 0.35 |
+| Chat list: longest freeze (ms) | 16.49 ≈ | 24.74 ≈ | 16.5 ≈ | 16.55 ≈ |
+| Chat list: CPU of the app (%) | 6.798 | 4.204 | 10.99 | 7.455 |
+| Chat list: PSS at the end (MiB) | 162.3 | 130 | 227.7 | 207.2 |
+| Open chat: tap to first frame (ms) | 56.62 ¹ | 59.72 ≈ | 56.34 ≈ | 77.7 |
+| Open chat: longest freeze (ms) | 206 ¹ | — † | 74.22 | — † |
+| Open chat: CPU of the app (%) | 3.641 ¹ | 5.688 | 6.783 | 5.144 |
+| Open chat: PSS at the end (MiB) | 221.7 ¹ | 198.2 | 247.3 | 186.8 |
+| Message rain: missed refreshes (%) | 0 ¹ | 0 | — † | — |
+| Message rain: longest freeze (ms) | 8.66 ¹ | 8.42 | — † | — |
+| Message rain: CPU of the app (%) | 15.21 ¹ | 5.574 | 19.1 | — |
+| Message rain: PSS at the end (MiB) | 254.4 ¹ | 147.5 | 515.7 | — |
+
+† Not stable: Flutter, Open chat: longest freeze; NitroUI, Open chat: longest freeze; React Native, Message rain: missed refreshes; React Native, Message rain: longest freeze.
+
+¹ is one round only, so it has no median and is not ranked.
+
+- NitroUI, scenario 10: its WebSocket does not connect, so no streamed message arrives
+
+≈ is a tie with the lowest value of the line. † is a value that was not stable between rounds two and three.
+
+- Minion ties with the lowest value: Chat list: missed refreshes 0.12%; Chat list: longest freeze 16.49 ms.
+- Minion is behind (lowest value in brackets): Cold start: first frame 333 ms (NitroUI 321.6 ms); Cold start: last change 704 ms (Flutter 674.4 ms); Chat list: CPU of the app 6.798% (Flutter 4.204%); Chat list: PSS at the end 162.3 MiB (Flutter 130 MiB).
+<!-- /chat-android -->
+
 ## Android
 
 December 28, 2026 · Xiaomi 2107113SR · Android 14 · 120 Hz.

@@ -1,6 +1,6 @@
 # Measuring the chat app
 
-How the driver measures the Windows versions, and how the Android versions are to be measured.
+How the drivers measure the Windows and the Android versions.
 The app and the scenarios are in the [specification](spec.md). The older test has its own
 [method](../docs/method.md).
 
@@ -153,23 +153,51 @@ value that was never seen. No slow value is removed.
 
 ## Android
 
-There is no driver for Android yet. This is how the numbers are to be taken.
+`scripts/chat/android.py` plays the scenarios on the phone and writes raw values as JSON. The published run has
+scenarios 1a, 2, 3 and 10. The others are written, but there are no published numbers.
 
 | Number | How |
 | --- | --- |
-| Start of a time | Kernel time of the touch event, from `getevent -t`. It uses the same clock as SurfaceFlinger |
-| Frames in motion | Present times of the app layers from SurfaceFlinger, as today. Gaps while the finger or a fling moves count, also above 100 ms |
-| End of a time | First present after the input, and last present before 200 ms of quiet |
-| Video frames | Present times of the video layer, if the player has its own |
-| CPU | Process ticks as today. The CPU time of the whole device beside it, because decoding runs in other processes |
-| Memory | `dumpsys meminfo` total PSS, at fixed points only, since a reading can stop the app |
+| Input | Touches and keys from a `uinput` device on the phone, the same for every app |
+| Start of a time | Kernel time of the touch event, from `getevent -t`. For the cold start it is just before the start command. It uses the same clock as SurfaceFlinger |
+| Frames | Present times of the app layers, from SurfaceFlinger |
+| First frame | First present after the input |
+| Last change of the cold start | Last present before 500 ms without a frame |
+| Missed refreshes | Each gap between two frames in motion, rounded to refreshes, minus one. Also as a share of all refreshes |
+| Longest freeze | Longest gap between two frames in motion. In scenario 3 within one second after the tap |
+| CPU | Process ticks from `/proc`, divided by time and by all cores. The CPU of the whole phone beside it, because decoding runs in other processes |
+| Memory | PSS and private dirty from `dumpsys meminfo`, once at the end, since a reading can stop the app |
 
-SurfaceFlinger tells when a frame was shown, not what was in it. So "all photos are there" and
-"first video frame" may not be measurable. A screen recording shows both, but it loads the phone
-and has its own frame rate. It is used for check points, never for times.
-First step on the phone: run scenario 3 ten times per app and compare the present times with a
-recording. If the order of the frameworks changes between the two, the times are not ranked and
-only appear in the details, like today.
+Times and cost come from separate runs. The driver checks before every input that the app is in front, that no call is
+active and that nobody touches the screen. It starts a scenario only when the phone is cool enough and has thermal status 0. It changes no setting. Stable values and ties follow the rules above, with a refresh of 8.33 ms.
+
+SurfaceFlinger tells when a frame was shown, not what was in it. So "all photos are there" is not measured, and "last change"
+is only the last frame. A comparison with a screen recording (`--check`) is written but has not been run.
+
+**A value with one round** is marked ¹. It has no median and is left out of ranks and ties.
+
+**Two rules were looked at after the data was seen.**
+
+- *Missed refreshes.* At first they were counted over a whole scroll: its time divided by the reported refresh of 8.333 ms,
+  minus the frames. The screen really refreshes every 8.245 ms, so up to nine missed refreshes per run stayed hidden. Now each gap counts
+  on its own. The files were computed again from the raw frames for all apps. No other value changed.
+
+  | Missed refreshes per round | Before | Now |
+  | --- | --- | --- |
+  | Chat list, Minion | 0, 0, 0 | 1, 0, 1 |
+  | Chat list, Flutter | 0, 0, 0 | 3, 2, 2 |
+  | Chat list, React Native | 0, 0, 0 | 1, 1, 2 |
+  | Chat list, NitroUI | 0, 0, 0 | 5, 3, 2 |
+  | Chat list, Minion, series before and after | 0, 0, 2 and 0, 0, 0 | 3, 2, 5 and 2, 1, 2 |
+  | Message rain, Minion (one round) | 0 | 0 |
+  | Message rain, Flutter | 0, 0, 0 | 0, 0, 0 |
+  | Message rain, React Native | 3, 8, 4 | 7, 11, 8 |
+
+- *Last change of the cold start.* An earlier build of Minion drew its window once more 478 to 527 ms after its last frame.
+  With the limit of 500 ms its value jumped between about 950 and 1,440 ms. A limit of 400 ms was considered. It would have
+  helped only Minion, so the limit stays at 500 ms. In the published runs, 400 ms gives the same value for every run of
+  all four apps. In the earlier build it gives 1002, 988 and 994 ms instead of 1489, 1466 and 1473 ms. React Native
+  draws again about 1.4 s after the counted one. It is outside both limits.
 
 ## What could make it unfair
 
