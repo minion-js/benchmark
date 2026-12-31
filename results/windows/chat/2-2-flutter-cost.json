@@ -1,0 +1,33 @@
+{
+ "app": "flutter",
+ "scenario": "2",
+ "round": 2,
+ "place": 5,
+ "started": "2026-12-31T13:15:24",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "cost": {
+  "seconds": 9.495,
+  "cpuSeconds": 1.938,
+  "cpu": 1.02,
+  "pcCpu": 6.311,
+  "gpu": 2.22,
+  "videoDecode": 0.0,
+  "workingSetMax": 108.5,
+  "workingSetEnd": 88.4,
+  "privateBytesMax": 300.8,
+  "privateBytesEnd": 280.7,
+  "gpuDedicatedMax": 93.1,
+  "gpuDedicatedEnd": 93.0,
+  "gpuSharedMax": 26.7,
+  "gpuSharedEnd": 9.5,
+  "gpuCommittedMax": 115.5,
+  "gpuCommittedEnd": 108.4,
+  "requests": 188,
+  "videoRequests": 0
+ },
+ "failed": []
+}

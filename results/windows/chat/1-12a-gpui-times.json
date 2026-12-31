@@ -1,0 +1,23 @@
+{
+ "app": "gpui",
+ "scenario": "12a",
+ "round": 1,
+ "place": 5,
+ "started": "2026-12-31T13:08:37",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "first": [
+   48.98,
+   39.81
+  ],
+  "done": [
+   48.98,
+   39.81
+  ]
+ },
+ "failed": []
+}

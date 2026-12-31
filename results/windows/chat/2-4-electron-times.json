@@ -1,0 +1,26 @@
+{
+ "app": "electron",
+ "scenario": "4",
+ "round": 2,
+ "place": 5,
+ "started": "2026-12-31T13:17:47",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "refreshes": 1625,
+  "moved": 1379,
+  "merged": 0,
+  "missed": 246,
+  "blank": 0,
+  "missedShare": 15.14,
+  "freezeMs": 17.72,
+  "wheelLateMs": 1.21,
+  "distance": 20834,
+  "distanceShare": 100.0,
+  "images": 180.86
+ },
+ "failed": []
+}

@@ -1,0 +1,33 @@
+{
+ "app": "slint",
+ "scenario": "9",
+ "round": 1,
+ "place": 4,
+ "started": "2026-12-31T13:03:50",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "cost": {
+  "seconds": 6.788,
+  "cpuSeconds": 1.406,
+  "cpu": 1.036,
+  "pcCpu": 3.971,
+  "gpu": 2.6,
+  "videoDecode": 0.0,
+  "workingSetMax": 130.6,
+  "workingSetEnd": 130.6,
+  "privateBytesMax": 257.0,
+  "privateBytesEnd": 257.0,
+  "gpuDedicatedMax": 37.0,
+  "gpuDedicatedEnd": 36.7,
+  "gpuSharedMax": 24.9,
+  "gpuSharedEnd": 24.9,
+  "gpuCommittedMax": 61.9,
+  "gpuCommittedEnd": 61.6,
+  "requests": 20,
+  "videoRequests": 2
+ },
+ "failed": []
+}

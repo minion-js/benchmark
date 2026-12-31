@@ -1,0 +1,26 @@
+{
+ "app": "slint",
+ "scenario": "4",
+ "round": 1,
+ "place": 5,
+ "started": "2026-12-31T12:50:34",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "refreshes": 1625,
+  "moved": 1564,
+  "merged": 2,
+  "missed": 59,
+  "blank": 0,
+  "missedShare": 3.63,
+  "freezeMs": 12.15,
+  "wheelLateMs": 3.51,
+  "distance": 21016,
+  "distanceShare": 100.9,
+  "images": 179.0
+ },
+ "failed": []
+}

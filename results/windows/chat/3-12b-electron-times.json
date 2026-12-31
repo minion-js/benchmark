@@ -1,0 +1,30 @@
+{
+ "app": "electron",
+ "scenario": "12b",
+ "round": 3,
+ "place": 2,
+ "started": "2026-12-31T14:03:56",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "open": [
+   52.32,
+   39.24,
+   41.53
+  ],
+  "opened": [
+   191.68,
+   184.8,
+   187.0
+  ],
+  "closed": [
+   117.71,
+   108.14,
+   110.16
+  ]
+ },
+ "failed": []
+}

@@ -1,0 +1,25 @@
+{
+ "app": "flutter",
+ "scenario": "2",
+ "round": 1,
+ "place": 1,
+ "started": "2026-12-31T12:46:27",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "refreshes": 1270,
+  "moved": 1252,
+  "merged": 0,
+  "missed": 18,
+  "blank": 0,
+  "missedShare": 1.42,
+  "freezeMs": 21.43,
+  "wheelLateMs": 0.12,
+  "distance": 8333,
+  "distanceShare": 100.0
+ },
+ "failed": []
+}

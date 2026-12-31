@@ -1,0 +1,24 @@
+{
+ "app": "gpui",
+ "scenario": "8",
+ "round": 2,
+ "place": 1,
+ "started": "2026-12-31T13:27:08",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "refreshes": 872,
+  "moved": 873,
+  "merged": 0,
+  "missed": 0,
+  "blank": 0,
+  "missedShare": 0.0,
+  "freezeMs": 6.29,
+  "wheelLateMs": 1.0,
+  "wave": true
+ },
+ "failed": []
+}

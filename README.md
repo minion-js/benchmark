@@ -35,12 +35,45 @@ Dedicated GPU memory is the Windows counter `Dedicated Usage`. It can be too hig
 
 ## Chat app on Windows
 
-One chat app with the same specification in five versions, measured from outside with real input on the
-same PC. Three rounds, one for the long use. Minion runtime `91e9f3dd`, Flutter 3.50.0, the others as above.
-[All scenarios](docs/chat.md) · [Method](chat/measuring.md)
+December 31, 2026. One chat app with the same specification in five versions, measured from outside with
+real input on the same PC. Three rounds, one for the long use. Minion built from runtime `293df142`, Flutter 3.50.0, the others as above.
+Minion gives its working set back when it rests, so compare the highest value and private bytes
+([Memory](chat/measuring.md#memory)).
+[All scenarios](docs/chat.md) · [Data](results/windows/chat) · [Method](chat/measuring.md)
 
 <!-- chat -->
-The results follow.
+| | Minion | Electron | Flutter | GPUI | Slint |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cold start (ms) | 452.3 | 559.2 | 631.1 | 490.7 | 462 |
+| Chat list: missed refreshes (%) | 0.08 ≈ | — † | — † | 0.08 ≈ | 3.78 |
+| Open chat: last message (ms) | 75.65 | — † | 65.32 | — † | 57.77 |
+| Open chat: all images (ms) | 170.1 | — † | 150.8 | — † | 172.2 |
+| History: missed refreshes (%) | — † | 15.38 | 0.06 ≈ | 0 ≈ | 3.57 |
+| History: images after the last step (ms) | 127.8 | 180.9 | 888.8 | 10.94 | 182.8 |
+| History: CPU of the app (%) | 1.568 | 1.499 | 1.279 | 0.573 | 0.776 |
+| History: private working set, highest (MiB) | 103.5 | 204.8 | 185.9 | 133 | 127.5 |
+| History: private bytes, highest (MiB) | 298.9 | 326.1 | 441.7 | 304.2 | 253.3 |
+| History: committed GPU memory, highest (MiB) | 182.6 | 96.8 | 231.2 | 150.2 | 65.5 |
+| Video in the list: click to moving video (ms) | 382.3 | 301 | 677.9 | 650.5 | 264.8 |
+| Video in the list: rest to moving video (ms) | 294.6 | 188 | 561.6 | 175.9 | 234.8 |
+| Video in the list: CPU of the app (%) | 1.011 ≈ | 1.027 ≈ | 1.479 | 1.068 ≈ | 1.035 ≈ |
+| Video in the list: committed GPU memory, highest (MiB) | 312.4 | 195.3 | 446.7 | 165.7 | 64.4 |
+| Full-screen video: click to full screen (ms) | 275.2 | 266 | 245.2 | — † | 233.5 |
+| Full-screen video: seek (ms) | 52 | 31.13 | 52.62 | 862.7 | 161.8 |
+| Full-screen video: dropped video frames | 0 ≈ | — † | 5 | 0 ≈ | 0 ≈ |
+| Photo viewer: page to photo in place (ms) | 259.9 ≈ | 277.8 | 259.8 ≈ | 258.4 ≈ | 253.9 ≈ |
+| Write and send: key to screen (ms) | 5.04 ≈ | 7.32 ≈ | 6.78 ≈ | 9.33 | 3.21 ≈ |
+| Message rain: missed refreshes (%) | 0.11 ≈ | 20.85 | — † | 0.11 ≈ | 3.72 |
+| Theme: click to new theme (ms) | 51.17 | 48.61 | 241 | 44.2 ≈ | 39.32 ≈ |
+| Long use: private bytes, last (MiB) | 313.2 | 453.6 | 404.1 | 469.8 | 400.6 |
+
+† Not stable: Electron, Chat list: missed refreshes; Flutter, Chat list: missed refreshes; Electron, Open chat: last message; GPUI, Open chat: last message; Electron, Open chat: all images; GPUI, Open chat: all images; Minion, History: missed refreshes; GPUI, Full-screen video: click to full screen; Electron, Full-screen video: dropped video frames; Flutter, Message rain: missed refreshes.
+
+≈ is a tie with the lowest value of the line. † is a value that was not stable between rounds two and three.
+
+- Minion has the lowest value (next one in brackets): Cold start 452.3 ms (Slint 462 ms); History: private working set, highest 103.5 MiB (Slint 127.5 MiB); Long use: private bytes, last 313.2 MiB (Slint 400.6 MiB).
+- Minion ties with the lowest value: Chat list: missed refreshes 0.08%, without Electron and Flutter; Video in the list: CPU of the app 1.011%; Full-screen video: dropped video frames 0, without Electron; Photo viewer: page to photo in place 259.9 ms; Write and send: key to screen 5.04 ms; Message rain: missed refreshes 0.11%, without Flutter.
+- Minion is behind (lowest value in brackets): Open chat: last message 75.65 ms, without Electron and GPUI (Slint 57.77 ms); Open chat: all images 170.1 ms, without Electron and GPUI (Flutter 150.8 ms); History: images after the last step 127.8 ms (GPUI 10.94 ms); History: CPU of the app 1.568% (GPUI 0.573%); History: private bytes, highest 298.9 MiB (Slint 253.3 MiB); History: committed GPU memory, highest 182.6 MiB (Slint 65.5 MiB); Video in the list: click to moving video 382.3 ms (Slint 264.8 ms); Video in the list: rest to moving video 294.6 ms (GPUI 175.9 ms); Video in the list: committed GPU memory, highest 312.4 MiB (Slint 64.4 MiB); Full-screen video: click to full screen 275.2 ms, without GPUI (Slint 233.5 ms); Full-screen video: seek 52 ms (Electron 31.13 ms); Theme: click to new theme 51.17 ms (Slint 39.32 ms).
 <!-- /chat -->
 
 ## Android
@@ -89,7 +122,7 @@ measurements appear only in [Android details](docs/android.md). [Data](results/a
 
 ## Scope and reproduction
 
-The two comparison tables cover one PC and one phone. The Android motion tests have one run each.
+The comparison tables cover one PC and one phone. The Android motion tests have one run each.
 Windows update callbacks can differ from displayed frames. Photo markers can
 precede image decoding. See [method and limitations](docs/method.md).
 
@@ -98,7 +131,7 @@ Configs use the current TypeScript API. The APK hashes match the Android measure
 Use the [Minion APKs and Windows package](https://github.com/minion-js/benchmark/releases/tag/bench-5a21197b)
 with their [SHA-256 checksums](results/SHA256SUMS). Build the other apps from source.
 
-1. Regenerate both tables with `python scripts/report.py` (Python 3.12+).
+1. Regenerate all tables with `python scripts/report.py` (Python 3.12+).
 2. Follow [Windows](docs/windows.md) or [Android](docs/android.md) for builds and drivers.
 
 [MIT license](LICENSE) · [Asset and template credits](docs/method.md#credits) · Contributors include hanzydev and SpongeBed81.

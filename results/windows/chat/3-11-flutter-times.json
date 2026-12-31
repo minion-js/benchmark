@@ -1,0 +1,24 @@
+{
+ "app": "flutter",
+ "scenario": "11",
+ "round": 3,
+ "place": 1,
+ "started": "2026-12-31T14:01:15",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "keys": [
+   9.11,
+   13.07,
+   11.34,
+   9.16,
+   6.45,
+   13.08,
+   9.66
+  ]
+ },
+ "failed": []
+}

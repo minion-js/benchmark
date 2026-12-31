@@ -1,0 +1,24 @@
+{
+ "app": "gpui",
+ "scenario": "12d",
+ "round": 2,
+ "place": 1,
+ "started": "2026-12-31T13:38:51",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "refreshes": 261,
+  "merged": 0,
+  "missed": 0,
+  "freezeMs": 6.68,
+  "quiet": 602.99,
+  "size": [
+   1200,
+   800
+  ]
+ },
+ "failed": []
+}

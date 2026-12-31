@@ -1,0 +1,24 @@
+{
+ "app": "electron",
+ "scenario": "12d",
+ "round": 1,
+ "place": 3,
+ "started": "2026-12-31T13:11:52",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "refreshes": 261,
+  "merged": 0,
+  "missed": 0,
+  "freezeMs": 7.03,
+  "quiet": 585.93,
+  "size": [
+   1200,
+   800
+  ]
+ },
+ "failed": []
+}

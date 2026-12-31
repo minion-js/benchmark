@@ -1,0 +1,16 @@
+{
+ "app": "slint",
+ "scenario": "1b",
+ "round": 3,
+ "place": 1,
+ "started": "2026-12-31T13:40:18",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "usable": 188.04
+ },
+ "failed": []
+}

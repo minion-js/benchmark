@@ -1,0 +1,24 @@
+{
+ "app": "slint",
+ "scenario": "8",
+ "round": 1,
+ "place": 3,
+ "started": "2026-12-31T13:00:23",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "refreshes": 897,
+  "moved": 865,
+  "merged": 2,
+  "missed": 30,
+  "blank": 0,
+  "missedShare": 3.34,
+  "freezeMs": 11.92,
+  "wheelLateMs": 3.58,
+  "wave": true
+ },
+ "failed": []
+}

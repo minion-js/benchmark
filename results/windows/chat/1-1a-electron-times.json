@@ -1,0 +1,16 @@
+{
+ "app": "electron",
+ "scenario": "1a",
+ "round": 1,
+ "place": 5,
+ "started": "2026-12-31T12:45:48",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "usable": 559.25
+ },
+ "failed": []
+}

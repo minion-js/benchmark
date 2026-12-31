@@ -1,0 +1,33 @@
+{
+ "app": "gpui",
+ "scenario": "6",
+ "round": 1,
+ "place": 3,
+ "started": "2026-12-31T12:56:18",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "cost": {
+  "seconds": 13.309,
+  "cpuSeconds": 3.094,
+  "cpu": 1.162,
+  "pcCpu": 5.653,
+  "gpu": 3.88,
+  "videoDecode": 3.17,
+  "workingSetMax": 200.3,
+  "workingSetEnd": 178.6,
+  "privateBytesMax": 397.4,
+  "privateBytesEnd": 369.6,
+  "gpuDedicatedMax": 226.0,
+  "gpuDedicatedEnd": 177.8,
+  "gpuSharedMax": 121.6,
+  "gpuSharedEnd": 106.7,
+  "gpuCommittedMax": 355.5,
+  "gpuCommittedEnd": 292.3,
+  "requests": 19,
+  "videoRequests": 4
+ },
+ "failed": []
+}

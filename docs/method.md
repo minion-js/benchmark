@@ -62,7 +62,7 @@ boundaries. No cross-framework timing ranking is inferred.
 ## Chat app
 
 A real-world test with one chat app in every framework has a [specification](../chat/spec.md), the
-apps and a [driver for Windows](../chat/measuring.md). There are no results yet.
+apps and a [driver for Windows](../chat/measuring.md). The results for Windows are in [Chat app on Windows](chat.md).
 
 ## Credits
 
