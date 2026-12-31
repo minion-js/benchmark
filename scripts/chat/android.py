@@ -269,13 +269,15 @@ def cost(folder, log, cores, refresh):
 
 def at_end(picture, layout):
     """The last message of the stream is short and from another person. So at the end of the list
-    the 12 dp below it and the place of the new-messages button show nothing but the canvas"""
+    the 12 dp below it, the place of the new-messages button and the place beside it show nothing
+    but the canvas. The last message from before the stream is longer and reaches that place"""
     scale = layout["density"] / 160
     bottom = layout["height"] - layout["bottom"] - 58 * scale
     right = layout["width"]
     areas = [
         (10 * scale, bottom - 10 * scale, right - 20 * scale, 8 * scale),
         (right - 56 * scale, bottom - 56 * scale, 40 * scale, 40 * scale),
+        (225 * scale, bottom - 50 * scale, 15 * scale, 20 * scale),
     ]
     for x, y, width, height in areas:
         crop = f"crop={width:.0f}:{height:.0f}:{x:.0f}:{y:.0f}"
@@ -351,7 +353,7 @@ class Driver:
             if name in ("1a", "2") and not images:
                 raise Broken("no image was requested, so the app has them from an earlier run")
             if name == "10" and not at_end(folder / "picture.png", self.phone.layout):
-                raise Broken("the list is not at its end")
+                raise Broken("the list does not end with the last message of the stream")
             if name in CLIP and not videos:
                 raise Broken("the visible clip was never requested")
             if name in ("10", "13") and " 202 " not in read(folder, "stream"):
