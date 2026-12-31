@@ -76,7 +76,8 @@ Slint drops emoji that arrive this way, so all Windows versions get the text of 
 The PC must be free during a run. The driver only sends input while a window of the app is in front, the
 pointer is where the driver put it, and the app lies under it. Otherwise the scenario is repeated
 up to twice, and the reason is saved in `failed`. The same happens when an app ends by itself or loses its
-window, with the exit code. A low-level hook sees every mouse and keyboard event that is not injected.
+window, with the exit code, and when a clip is in view at the start (3 to 6, 9 to 11, 12a, 12b, 12d) but the
+app never requested a video. A low-level hook sees every mouse and keyboard event that is not injected.
 At the first one the driver releases all keys and buttons, closes the app and ends. `--test-guard`
 checks this with an event of its own. Finished files stay, so the same command goes on later.
 

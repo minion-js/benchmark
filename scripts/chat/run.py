@@ -25,6 +25,8 @@ from session import ORIGIN, SIZE, ForeignInput, Input, Lost, Session
 ATTEMPTS = 3
 # time from the window to the first step, the same for every app
 READY = 1.5
+# a clip is in view when the chat opens, so every app has to load it
+CLIP = {"3", "4", "5", "6", "9", "10", "11", "12a", "12b", "12d"}
 
 
 def server_log():
@@ -63,15 +65,14 @@ def steps(s, name, capture, picture):
     s.park()
     if capture and picture:
         capture.picture(picture, *ORIGIN, *SIZE)
-    if capture:
-        return times
-    cost, s.cost = s.cost, None
-    used, log = cost.stop(), server_log()
-    return dict(
-        **used,
-        requests=len(log),
-        videoRequests=sum(x["name"].endswith(".mp4") for x in log),
-    )
+    if not capture:
+        cost, s.cost = s.cost, None
+        used = cost.stop()
+    log = server_log()
+    videos = sum(x["name"].endswith(".mp4") for x in log)
+    if name in CLIP and not videos:
+        raise Lost("the visible clip was never requested")
+    return times if capture else dict(**used, requests=len(log), videoRequests=videos)
 
 
 def attempts(run, failed):
