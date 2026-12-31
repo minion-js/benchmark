@@ -2,10 +2,9 @@ import { useAnimatedStyle, useSharedValue, withTiming } from 'minion-js/motion';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Anchor, Image, ScrollView, Text, View, VirtualizedList, Zoomable, measureInWindow, useAnchor,
-    useSystemMetrics, useWindowDimensions, useZoomController,
+    useMinionApp, useZoomController,
     type WindowRect,
 } from 'minion-js';
-import { useBackHandler } from 'minion-js/back-handler';
 import { getPlugin } from 'minion-js/plugins';
 
 type Photo = { id: string; thumb: string; full: string; label: string };
@@ -94,7 +93,7 @@ function Viewer({ photo, tile, width, height, top, bottom, bench, done, started 
             done();
         });
     };
-    useBackHandler(true, close);
+    useMinionApp().onBack(close);
 
     const toggleZoom = () => {
         const time = performance.now();
@@ -149,8 +148,8 @@ function Viewer({ photo, tile, width, height, top, bottom, bench, done, started 
 }
 
 export function Album({ bench = false }: { bench?: boolean }) {
-    const { width, height } = useWindowDimensions();
-    const { safeAreaInsets: insets } = useSystemMetrics();
+    const { safeArea: insets, window } = useMinionApp();
+    const { width, height } = window;
     const root = useAnchor();
     const [photos, setPhotos] = useState<Photo[]>([]);
     const [localPhotos, setLocalPhotos] = useState<Photo[]>([]);
