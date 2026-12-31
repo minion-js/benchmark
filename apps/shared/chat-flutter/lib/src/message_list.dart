@@ -47,6 +47,9 @@ class MessageListState extends State<MessageList> {
 
   /// Index of the first message below the fixed point.
   late int _start = _messages.length;
+
+  /// Where the fixed point is at offset 0: 1 is the bottom of the list, 0.5 its middle.
+  double _anchor = 1;
   var _scroll = ScrollController(initialScrollOffset: _endPadding);
   int _newCount = 0;
 
@@ -95,20 +98,29 @@ class MessageListState extends State<MessageList> {
   }
 
   void showMessage(int index) {
-    _restartAt(index, _scroll.position.viewportDimension / 2);
-    // the height of the row is known after it was laid out
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => Scrollable.ensureVisible(_firstNewer.currentContext!, alignment: 0.5),
-    );
+    // anchored in the middle, the message stays there when the keyboard closes
+    _restartAt(index, anchor: 0.5);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final center = _firstNewer.currentContext!.size!.height / 2;
+
+      if (center >= _scroll.position.maxScrollExtent) {
+        _showEnd();
+      } else if (_scroll.position.minScrollExtent == 0) {
+        _restartAt(0, anchor: 0);
+      } else {
+        _scroll.jumpTo(center);
+      }
+    });
   }
 
-  void _showEnd() => _restartAt(_messages.length, _endPadding);
+  void _showEnd() => _restartAt(_messages.length, anchor: 1, offset: _endPadding);
 
-  void _restartAt(int start, double offset) {
+  void _restartAt(int start, {required double anchor, double offset = 0}) {
     final previous = _scroll;
     WidgetsBinding.instance.addPostFrameCallback((_) => previous.dispose());
     setState(() {
       _start = start;
+      _anchor = anchor;
       _scroll = ScrollController(initialScrollOffset: offset);
     });
   }
@@ -184,7 +196,7 @@ class MessageListState extends State<MessageList> {
           key: ValueKey(_scroll),
           controller: _scroll,
           physics: const _StayAtEnd(),
-          anchor: 1,
+          anchor: _anchor,
           center: _newer,
           slivers: [
             SliverList.builder(
