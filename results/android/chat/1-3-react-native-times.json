@@ -25,7 +25,10 @@
   "guardMs": 43,
   "requests": 26,
   "imageRequests": 20,
-  "videoRequests": 6
+  "videoRequests": 6,
+  "refreshes": 37,
+  "missed": 21,
+  "missedShare": 56.76
  },
  "failed": []
 }

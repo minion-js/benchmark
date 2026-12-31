@@ -16,7 +16,7 @@
  },
  "times": {
   "first": 59.73,
-  "freezeMs": 181.4,
+  "freezeMs": 24.75,
   "refreshHz": 120.0,
   "inputLateMs": 0,
   "layers": {
@@ -27,7 +27,10 @@
   "guardMs": 40,
   "requests": 31,
   "imageRequests": 25,
-  "videoRequests": 6
+  "videoRequests": 6,
+  "refreshes": 37,
+  "missed": 5,
+  "missedShare": 13.51
  },
  "failed": []
 }
