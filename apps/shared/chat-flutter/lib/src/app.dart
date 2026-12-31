@@ -23,18 +23,18 @@ class _ChatAppState extends State<ChatApp> {
   ThemeMode _mode = ThemeMode.light;
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'Chats',
-    debugShowCheckedModeBanner: false,
-    theme: themeOf(ChatColors.light, Brightness.light),
-    darkTheme: themeOf(ChatColors.dark, Brightness.dark),
-    themeMode: _mode,
-    themeAnimationStyle: AnimationStyle.noAnimation,
-    builder: (context, child) => MediaQuery.withNoTextScaling(child: child!),
-    home: ThemeChoice(
-      mode: _mode,
-      onChanged: (mode) => setState(() => _mode = mode),
-      child: isAndroid ? const PhoneHome() : const _WindowsHome(),
+  Widget build(BuildContext context) => ThemeChoice(
+    mode: _mode,
+    onChanged: (mode) => setState(() => _mode = mode),
+    child: MaterialApp(
+      title: 'Chats',
+      debugShowCheckedModeBanner: false,
+      theme: themeOf(ChatColors.light, Brightness.light),
+      darkTheme: themeOf(ChatColors.dark, Brightness.dark),
+      themeMode: _mode,
+      themeAnimationStyle: AnimationStyle.noAnimation,
+      builder: (context, child) => MediaQuery.withNoTextScaling(child: child!),
+      home: isAndroid ? const PhoneHome() : const _WindowsHome(),
     ),
   );
 }
