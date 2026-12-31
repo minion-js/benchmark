@@ -203,6 +203,8 @@ only appear in the details, like today.
 - **Real use differs.** The server is on the same PC. It polls for exact delays, so it can keep one
   processor busy while it sends. It is part of the CPU of the PC, not of the app. One PC and one
   phone do not stand for others.
+- **A fault in the video package of Flutter.** media_kit_video 2.0.1 with media_kit 1.2.6 can end the
+  app when a player is released while it starts, so the Flutter app releases it after its first frame.
 - **Generated video is easy to decode.** Numbers count only with the parts of Big Buck Bunny from
   `scripts/chat/bunny.mjs`. The manifest says which kind a folder holds. The short videos are the
   parts with the most motion, so they are harder to decode than an average minute.
