@@ -40,6 +40,7 @@ type MessageListProps = {
     group: boolean;
     voice: VoicePlayer;
     mounted: Map<number, MountedMessage>;
+    // something lies over the messages, so their video rests
     covered: boolean;
     // a new object scrolls to this message and centres it
     target: JumpTarget | undefined;
@@ -66,7 +67,11 @@ export const MessageList = ({
     const [unseenCount, setUnseenCount] = useState(0);
     const [reachedTarget, setReachedTarget] = useState<JumpTarget>();
     const [videoPositions] = useState(() => new Map<number, number>());
-    const { playingId, loadedIds, handleMove, expand, collapse } = useVisibleVideo(area, mounted);
+    const { playingId, loadedIds, handleMove, expand, collapse } = useVisibleVideo(
+        area,
+        mounted,
+        covered,
+    );
     const isAtEnd = useRef(true);
     const appendedAt = useRef(-Infinity);
     const offset = useRef(0);

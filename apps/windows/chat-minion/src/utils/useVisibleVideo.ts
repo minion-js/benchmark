@@ -1,8 +1,7 @@
 import { type AnchorHandle, AppState, type WindowRect } from 'minion-js';
-import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { MountedMessage } from '../components/MessageRow.tsx';
-import { CoveredContext } from './covered.ts';
 
 const REST_DELAY = 100;
 const VISIBLE_SHARE = 0.6;
@@ -20,10 +19,13 @@ const isNear = (video: WindowRect, area: WindowRect) =>
     video.y + video.height > area.y - LOADED_MARGIN &&
     video.y < area.y + area.height + LOADED_MARGIN;
 
-export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, MountedMessage>) => {
+export const useVisibleVideo = (
+    area: AnchorHandle,
+    mounted: Map<number, MountedMessage>,
+    covered: boolean,
+) => {
     const [playingId, setPlayingId] = useState<number>();
     const [loadedIds, setLoadedIds] = useState<number[]>([]);
-    const isCovered = useContext(CoveredContext);
     const expandedId = useRef<number>(undefined);
     // the video that came back from full screen plays on until it is out of view
     const keptId = useRef<number>(undefined);
@@ -104,7 +106,7 @@ export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, Mounted
 
     useEffect(() => {
         const update = (state = AppState.currentState) => {
-            canPlay.current = state === 'active' && !isCovered;
+            canPlay.current = state === 'active' && !covered;
 
             if (canPlay.current) restart();
             else setPlayingId(undefined);
@@ -118,7 +120,7 @@ export const useVisibleVideo = (area: AnchorHandle, mounted: Map<number, Mounted
             subscription.remove();
             clearTimeout(restTimer.current);
         };
-    }, [isCovered, restart]);
+    }, [covered, restart]);
 
     const expand = useCallback((id: number) => {
         expandedId.current = id;
