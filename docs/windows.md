@@ -10,6 +10,8 @@ All measurements use Minion `5a21197b` with the Windows x64 Hermes minion.5 buil
 (ThinLTO and PGO). All five frameworks ran in the same session.
 [Timing](../results/windows/secondary.json) · [Resources](../results/windows/raw)
 
+Dedicated GPU memory is the Windows counter `Dedicated Usage`. It can be too high for apps that share textures, see [Memory](../chat/measuring.md#memory).
+
 <!-- windows -->
 ## Windows results
 
