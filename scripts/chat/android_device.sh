@@ -119,7 +119,7 @@ snapshot() {
 poll() {
     while [ ! -e $D/done ]; do
         dumpsys SurfaceFlinger --list |
-            sed -nE 's/^RequestedLayerState\{(.*#[0-9]+)[ }].*/\1/p' |
+            sed -E 's/^RequestedLayerState\{(.*#[0-9]+)[ }].*/\1/' |
             grep -E "$PKG|^(MinionImpeller|ImpellerSurface)" |
             grep -vE '^(Background|Bounds|ActivityRecord|Splash|Task|WindowToken)|InputSink' > $D/layers
         while read -r layer; do

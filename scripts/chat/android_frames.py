@@ -140,13 +140,13 @@ class Take:
                 return ms(a - start)
         return None
 
-    def last(self, start):
-        """Time to the last frame, if the recording ends quietly"""
+    def usable(self, start):
+        """Time to the last frame before half a second without one. An app may draw again later,
+        for example to hide its scroll bar"""
         shown = self.every(start, float("inf"))
-        polls = [stamp for _, periods in self.layers.values() for stamp, _ in periods]
-        if not shown or max(polls) + self.offset - shown[-1] < 1000:
-            return None
-        return ms(shown[-1] - start)
+        return next((ms(a - start) for a, b in zip(shown, shown[1:]) if b - a >= 500), None) or (
+            ms(shown[-1] - start) if shown else None
+        )
 
 
 def cpu(log, cores):

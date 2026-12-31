@@ -93,6 +93,8 @@ class Steps:
             self.pause_here()
             self.run("begin", 300)
             self.base()
+            # room for the first check
+            self.wait(200)
         self.begun = True
 
     def pause_here(self):
@@ -201,7 +203,7 @@ def cold(s):
 
 def cold_values(take):
     begun = take.at("launch")
-    return dict(firstFrame=take.first(begun, quiet=False), usable=take.last(begun))
+    return dict(firstFrame=take.first(begun, quiet=False), usable=take.usable(begun))
 
 
 def back(s):
@@ -221,8 +223,10 @@ def chat_list(s):
 
 
 def chat_list_values(take):
-    downs = take.all("down") + take.all("up")
-    return dict(**take.motion([(downs[0], downs[-1] + FLING_EVERY)]), fingerDp=2000)
+    down, up = take.all("down"), take.all("up")
+    # the last fling down can reach the end of the list, and a list at rest is no freeze
+    phases = [(down[0], up[0]), (up[0], up[-1] + FLING_EVERY)]
+    return dict(**take.motion(phases), fingerDp=2000)
 
 
 def open_chat(s):

@@ -89,7 +89,7 @@ def touch_screens(text, own="Chat Bench"):
 class Phone:
     def __init__(self, serial, port):
         self.serial, self.port = serial, port
-        self.prepared = self.reversed = False
+        self.reversed = False
 
     def adb(self, *args, text=True):
         done = subprocess.run([ADB, "-s", self.serial, *args], capture_output=True)
@@ -110,7 +110,6 @@ class Phone:
 
     def prepare(self):
         self.shell(f"mkdir -p {FOLDER}")
-        self.prepared = True
         width, height = find(r"(\d+)x(\d+)\s*$", self.shell("wm size").strip(), "size").groups()
         density = find(r"(\d+)\s*$", self.shell("wm density").strip(), "density")[1]
         top, bottom = bars(self.shell("dumpsys window displays"))
@@ -199,7 +198,8 @@ class Phone:
         return local
 
     def close(self):
-        if not self.prepared:
+        # without the port another driver has the phone
+        if not self.reversed:
             return
         for package in APPS.values():
             self.end(package)
@@ -209,8 +209,7 @@ class Phone:
         )
         files = " ".join(f"{FOLDER}/{name}" for name in names.split())
         self.shell(f"rm -f {files}; rmdir {FOLDER}")
-        if self.reversed:
-            self.adb("reverse", "--remove", f"tcp:{PORT}")
+        self.adb("reverse", "--remove", f"tcp:{PORT}")
 
 
 def read(folder, name):
@@ -461,9 +460,9 @@ def main():
     server = None
     try:
         phone.ready()
-        phone.prepare()
         server = Server(options.data, options.port)
         phone.connect()
+        phone.prepare()
         device = dict(
             model=phone.shell("getprop ro.product.model").strip(),
             android=phone.shell("getprop ro.build.version.release").strip(),
