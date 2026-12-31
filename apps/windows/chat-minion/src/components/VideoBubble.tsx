@@ -1,11 +1,4 @@
-import {
-    type AnchorHandle,
-    Iconify,
-    Image,
-    Pressable,
-    useWindowDimensions,
-    type WindowRect,
-} from 'minion-js';
+import { type AnchorHandle, Iconify, Image, Pressable, type WindowRect } from 'minion-js';
 import { createVideoPlayer, type VideoPlayer } from 'minion-js/video';
 import { useEffect, useState } from 'react';
 
@@ -42,11 +35,10 @@ export const VideoBubble = ({
 }: VideoBubbleProps) => {
     const { colors } = useTheme();
     const { id, video, time } = message;
-    const window = useWindowDimensions();
     const [player, setPlayer] = useState<VideoPlayer>();
+    const [isPressed, setIsPressed] = useState(false);
     const [isExpanded, setIsExpanded] = useState(false);
     const [origin, setOrigin] = useState<WindowRect | null>();
-    const [isPosterReady, setIsPosterReady] = useState(false);
 
     useEffect(() => {
         if (!loaded) return;
@@ -83,10 +75,10 @@ export const VideoBubble = ({
     }, [player, playing]);
 
     useEffect(() => {
-        if (!isExpanded || !player || !isPosterReady) return;
+        if (!isExpanded || !player) return;
 
         void setFullscreen(true).then(() => setOrigin(anchor.measureInWindow()));
-    }, [isExpanded, player, isPosterReady, anchor]);
+    }, [isExpanded, player, anchor]);
 
     const handlePress = () => {
         onExpand(id);
@@ -105,6 +97,8 @@ export const VideoBubble = ({
     return (
         <Pressable
             accessibilityLabel='Video'
+            onPressIn={() => setIsPressed(true)}
+            onPressOut={() => setIsPressed(false)}
             onPress={handlePress}
             style={{
                 ...fit(video, MEDIA_SIZE),
@@ -119,14 +113,12 @@ export const VideoBubble = ({
                 </MediaPill>
                 <MediaPill side='right' text={formatTime(time)} />
             </VideoSurface>
-            {/* full screen opens with the poster in its own size, before the first video frame */}
-            {isExpanded && !isFullscreen && (
+            {/* the poster of the full screen, so that it is sharp before it has grown */}
+            {(isPressed || isExpanded) && !isFullscreen && (
                 <Image
                     source={mediaUrl(video.poster)}
                     prepareOnly
-                    onLoad={() => setIsPosterReady(true)}
-                    onError={() => setIsPosterReady(true)}
-                    style={{ position: 'absolute', ...fit(video, window) }}
+                    style={{ position: 'absolute', width: video.width, height: video.height }}
                 />
             )}
             {player && isFullscreen && (

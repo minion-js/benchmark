@@ -1,15 +1,23 @@
-import { useKeyboardShortcut, View, type WindowRect } from 'minion-js';
+import {
+    Image,
+    useKeyboardShortcut,
+    useWindowDimensions,
+    VideoView,
+    View,
+    type WindowRect,
+} from 'minion-js';
 import type { VideoPlayer } from 'minion-js/video';
 import { useEffect, useRef, useState } from 'react';
 
-import type { Video } from '../utils/data.ts';
+import { mediaUrl, type Video } from '../utils/data.ts';
+import { fit } from '../utils/fit.ts';
 import { formatDuration } from '../utils/format.ts';
+import { MEDIA_SIZE } from '../utils/metrics.ts';
 import { MAX_VOLUME } from '../utils/sound.ts';
 import { AppText } from './AppText.tsx';
 import { ExpandingMedia } from './ExpandingMedia.tsx';
 import { IconButton } from './IconButton.tsx';
 import { Track } from './Track.tsx';
-import { VideoSurface } from './VideoSurface.tsx';
 
 const FILL = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 } as const;
 const CONTROLS_DELAY = 2000;
@@ -24,6 +32,7 @@ type FullscreenVideoProps = {
 };
 
 export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenVideoProps) => {
+    const window = useWindowDimensions();
     const [isOpen, setIsOpen] = useState(true);
     const [areControlsShown, setAreControlsShown] = useState(false);
     const [state, setState] = useState(player.state);
@@ -130,7 +139,28 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
                 </View>
             }
         >
-            <VideoSurface video={video} player={player} fit='contain' />
+            {/* the poster of the message is decoded, the one in full size can still come */}
+            {[fit(video, MEDIA_SIZE), video].map(({ width, height }) => (
+                <Image
+                    key={width}
+                    source={mediaUrl(video.poster)}
+                    style={{
+                        position: 'absolute',
+                        left: (window.width - width) / 2,
+                        top: (window.height - height) / 2,
+                        width,
+                        height,
+                        transform: [{ scale: fit(video, window).width / width }],
+                    }}
+                />
+            ))}
+            <VideoView
+                player={player}
+                nativeControls={false}
+                contentFit='contain'
+                pointerEvents='none'
+                style={FILL}
+            />
         </ExpandingMedia>
     );
 };
