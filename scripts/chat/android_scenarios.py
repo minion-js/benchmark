@@ -237,8 +237,7 @@ def open_chat(s):
 
 def open_values(take):
     pressed = take.at("open")
-    moved = take.motion([(pressed, pressed + 1000)])
-    return dict(first=take.first(pressed), freezeMs=moved["freezeMs"])
+    return dict(first=take.first(pressed), **take.transition(pressed))
 
 
 def history(s):

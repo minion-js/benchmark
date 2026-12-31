@@ -32,12 +32,12 @@ def frame_text(presents, every=400):
     return "".join(out)
 
 
-def take(presents, downs=(10000,), label="up", every=400):
+def take(presents, downs=(10000,), label="up", every=400, more=""):
     log = [f"S 1 {4000}", f"S 2 {4100}"]
     log += [f"A {label} {t - OFFSET - 1} 0" for t in downs]
     text = "[ 9.001000] 0004 0004 00000001\n[ 9.100000] 0004 0004 00000002\n"
     text += "".join(f"[ {t / 1000:.6f}] 0001 014a 00000001\n" for t in downs)
-    return Take("\n".join(log), text, frame_text(presents, every))
+    return Take("\n".join(log), text, frame_text(presents, every) + more)
 
 
 class Frames(unittest.TestCase):
@@ -61,6 +61,30 @@ class Frames(unittest.TestCase):
         # the phone reports 8.333 ms and shows a frame every 8.245 ms
         shown = [10010 + 8.245 * i for i in range(400) if i not in (100, 200)]
         self.assertEqual(take(shown).motion([(10000, 14000)])["missed"], 2)
+
+    def test_transition_standstill(self):
+        # 300 ms of motion, then nothing until the video starts on the same layer
+        moved = [10050 + PERIOD * i for i in range(38)]
+        video = [moved[-1] + 165 + 2 * PERIOD * i for i in range(60)]
+        found = take(moved + video).transition(10000)
+        self.assertEqual(found["missed"], 0)
+        self.assertAlmostEqual(found["freezeMs"], PERIOD, 1)
+
+    def test_transition_freeze(self):
+        # a gap that begins within the transition counts in full, also beyond its end
+        moved = [10050 + PERIOD * i for i in range(60) if not 30 <= i < 45]
+        found = take(moved).transition(10000)
+        self.assertEqual(found["missed"], 15)
+        self.assertAlmostEqual(found["freezeMs"], 16 * PERIOD, 1)
+
+    def test_transition_layer(self):
+        # another layer has more frames in the first second, but does not draw the transition
+        moved = [10050 + PERIOD * i for i in range(40) if i != 10]
+        window = [10100, 10306, *(10400 + PERIOD * i for i in range(60))]
+        more = frame_text(window).replace("SurfaceView[app]#7", "MainActivity#8")
+        found = take(moved, more=more).transition(10000)
+        self.assertEqual(found["missed"], 1)
+        self.assertAlmostEqual(found["freezeMs"], 2 * PERIOD, 1)
 
     def test_lost(self):
         with self.assertRaises(Broken):

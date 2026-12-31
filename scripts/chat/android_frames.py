@@ -7,6 +7,8 @@ import struct
 # the last 128 frames of a layer, the oldest first
 RING = 127
 QUIET = 200
+# chat/spec.md, "Open a screen"
+TRANSITION = 300
 TICKS = 100
 
 
@@ -108,9 +110,24 @@ class Take:
 
     def motion(self, phases):
         """Refreshes without a new frame, between the first and the last frame of each phase"""
+        return self.gaps([(start, end, self.presents(start, end)) for start, end in phases])
+
+    def transition(self, start):
+        """Like motion, for a new screen: the gaps that begin within the transition, on the layer
+        that draws it. Then the picture can stand still until a video starts, which is no freeze"""
+        shown = self.every(start, start + 2000)
+        if not shown:
+            raise Broken("no frames while the app should move")
+        end = shown[0] + TRANSITION
+        layers = [[t for t in p if t > start] for p, _ in self.layers.values()]
+        drawn = max(layers, key=lambda layer: sum(t <= end for t in layer))
+        # with the frame that ends the last gap
+        count = sum(t <= end for t in drawn) + 1
+        return self.gaps([(start, end, drawn[:count])])
+
+    def gaps(self, phases):
         refreshes = missed = longest = 0
-        for start, end in phases:
-            shown = self.presents(start, end)
+        for start, end, shown in phases:
             period = self.period(start, end)
             if len(shown) < 2 or not period:
                 raise Broken("no frames while the app should move")
