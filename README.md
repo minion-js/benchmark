@@ -36,7 +36,7 @@ Dedicated GPU memory is the Windows counter `Dedicated Usage`. It can be too hig
 ## Chat app on Windows
 
 One chat app with the same specification in five versions, measured from outside with real input on the
-same PC. Three rounds, one for the long use. Minion runtime `91e9f3dd`, other frameworks as above.
+same PC. Three rounds, one for the long use. Minion runtime `91e9f3dd`, Flutter 3.50.0, the others as above.
 [All scenarios](docs/chat.md) · [Method](chat/measuring.md)
 
 <!-- chat -->
