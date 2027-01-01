@@ -35,8 +35,12 @@ Dedicated GPU memory is the Windows counter `Dedicated Usage`. It can be too hig
 
 ## Chat app on Windows
 
-December 31, 2026. One chat app with the same specification in five versions, measured from outside with
-real input on the same PC. Three rounds, one for the long use. Minion built from runtime `293df142`, Flutter 3.50.0, the others as above.
+One chat app with the same specification in five versions, measured from outside with
+real input on the same PC. Three rounds, one for the long use. Minion built from runtime `7c7f19e6`, Flutter 3.50.0, the others as above.
+
+**Two days.** Minion was measured on January 1, 2027, the other apps on December 31, 2026. Small differences
+can come from that. [What does not compare](docs/chat.md#chat-app-on-windows)
+
 Minion gives its working set back when it rests, so compare the highest value and private bytes
 ([Memory](chat/measuring.md#memory)).
 [All scenarios](docs/chat.md) · [Data](results/windows/chat) · [Method](chat/measuring.md)
@@ -44,44 +48,45 @@ Minion gives its working set back when it rests, so compare the highest value an
 <!-- chat -->
 | | Minion | Electron | Flutter | GPUI | Slint |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Cold start (ms) | 452.3 | 559.2 | 631.1 | 490.7 | 462 |
-| Chat list: missed refreshes (%) | 0.08 ≈ | — † | — † | 0.08 ≈ | 3.78 |
-| Open chat: last message (ms) | 75.65 | — † | 65.32 | — † | 57.77 |
-| Open chat: all images (ms) | 170.1 | — † | 150.8 | — † | 172.2 |
+| Cold start (ms) | 477.8 | 559.2 | 631.1 | 490.7 | 462 |
+| Chat list: missed refreshes (%) | — † | — † | — † | 0.08 | 3.78 |
+| Open chat: last message (ms) | 72.99 | — † | 65.32 | — † | 57.77 |
+| Open chat: all images (ms) | 167.6 | — † | 150.8 | — † | 172.2 |
 | History: missed refreshes (%) | — † | 15.38 | 0.06 ≈ | 0 ≈ | 3.57 |
-| History: images after the last step (ms) | 127.8 | 180.9 | 888.8 | 10.94 | 182.8 |
-| History: CPU of the app (%) | 1.568 | 1.499 | 1.279 | 0.573 | 0.776 |
-| History: private working set, highest (MiB) | 103.5 | 204.8 | 185.9 | 133 | 127.5 |
-| History: private bytes, highest (MiB) | 298.9 | 326.1 | 441.7 | 304.2 | 253.3 |
-| History: committed GPU memory, highest (MiB) | 182.6 | 96.8 | 231.2 | 150.2 | 65.5 |
-| Video in the list: click to moving video (ms) | 382.3 | 301 | 677.9 | 650.5 | 264.8 |
-| Video in the list: rest to moving video (ms) | 294.6 | 188 | 561.6 | 175.9 | 234.8 |
-| Video in the list: CPU of the app (%) | 1.011 ≈ | 1.027 ≈ | 1.479 | 1.068 ≈ | 1.035 ≈ |
-| Video in the list: committed GPU memory, highest (MiB) | 312.4 | 195.3 | 446.7 | 165.7 | 64.4 |
-| Full-screen video: click to full screen (ms) | 275.2 | 266 | 245.2 | — † | 233.5 |
-| Full-screen video: seek (ms) | 52 | 31.13 | 52.62 | 862.7 | 161.8 |
+| History: images after the last step (ms) | 30.96 | 180.9 | 888.8 | 10.94 | 182.8 |
+| History: CPU of the app (%) | 1.661 | 1.499 | 1.279 | 0.573 | 0.776 |
+| History: private working set, highest (MiB) | 94.5 | 204.8 | 185.9 | 133 | 127.5 |
+| History: private bytes, highest (MiB) | 290.9 | 326.1 | 441.7 | 304.2 | 253.3 |
+| History: committed GPU memory, highest (MiB) | 180.6 | 96.8 | 231.2 | 150.2 | 65.5 |
+| Video in the list: click to moving video (ms) | 360.6 | 301 | 677.9 | 650.5 | 264.8 |
+| Video in the list: rest to moving video (ms) | 248.1 | 188 | 561.6 | 175.9 | 234.8 |
+| Video in the list: CPU of the app (%) | 1.126 ≈ | 1.027 ≈ | 1.479 | 1.068 ≈ | 1.035 ≈ |
+| Video in the list: committed GPU memory, highest (MiB) | 276.7 | 195.3 | 446.7 | 165.7 | 64.4 |
+| Full-screen video: click to full screen (ms) | 276.8 | 266 | 245.2 | — † | 233.5 |
+| Full-screen video: seek (ms) | 34.51 ≈ | 31.13 ≈ | 52.62 | 862.7 | 161.8 |
 | Full-screen video: dropped video frames | 0 ≈ | — † | 5 | 0 ≈ | 0 ≈ |
-| Photo viewer: page to photo in place (ms) | 259.9 ≈ | 277.8 | 259.8 ≈ | 258.4 ≈ | 253.9 ≈ |
-| Write and send: key to screen (ms) | 5.04 ≈ | 7.32 ≈ | 6.78 ≈ | 9.33 | 3.21 ≈ |
-| Message rain: missed refreshes (%) | 0.11 ≈ | 20.85 | — † | 0.11 ≈ | 3.72 |
-| Theme: click to new theme (ms) | 51.17 | 48.61 | 241 | 44.2 ≈ | 39.32 ≈ |
-| Long use: private bytes, last (MiB) | 313.2 | 453.6 | 404.1 | 469.8 | 400.6 |
+| Photo viewer: page to photo in place (ms) | 259.7 ≈ | 277.8 | 259.8 ≈ | 258.4 ≈ | 253.9 ≈ |
+| Write and send: key to screen (ms) | 5.11 ≈ | 7.32 ≈ | 6.78 ≈ | 9.33 | 3.21 ≈ |
+| Message rain: missed refreshes (%) | — † | 20.85 | — † | 0.11 | 3.72 |
+| Theme: click to new theme (ms) | 51.25 | 48.61 | 241 | 44.2 ≈ | 39.32 ≈ |
+| Long use: private bytes, last (MiB) | 314.9 | 453.6 | 404.1 | 469.8 | 400.6 |
 
-† Not stable: Electron, Chat list: missed refreshes; Flutter, Chat list: missed refreshes; Electron, Open chat: last message; GPUI, Open chat: last message; Electron, Open chat: all images; GPUI, Open chat: all images; Minion, History: missed refreshes; GPUI, Full-screen video: click to full screen; Electron, Full-screen video: dropped video frames; Flutter, Message rain: missed refreshes.
+† Not stable: Minion, Chat list: missed refreshes; Electron, Chat list: missed refreshes; Flutter, Chat list: missed refreshes; Electron, Open chat: last message; GPUI, Open chat: last message; Electron, Open chat: all images; GPUI, Open chat: all images; Minion, History: missed refreshes; GPUI, Full-screen video: click to full screen; Electron, Full-screen video: dropped video frames; Minion, Message rain: missed refreshes; Flutter, Message rain: missed refreshes.
 
 ≈ is a tie with the lowest value of the line. † is a value that was not stable between rounds two and three.
 
-- Minion has the lowest value (next one in brackets): Cold start 452.3 ms (Slint 462 ms); History: private working set, highest 103.5 MiB (Slint 127.5 MiB); Long use: private bytes, last 313.2 MiB (Slint 400.6 MiB).
-- Minion ties with the lowest value: Chat list: missed refreshes 0.08%, without Electron and Flutter; Video in the list: CPU of the app 1.011%; Full-screen video: dropped video frames 0, without Electron; Photo viewer: page to photo in place 259.9 ms; Write and send: key to screen 5.04 ms; Message rain: missed refreshes 0.11%, without Flutter.
-- Minion is behind (lowest value in brackets): Open chat: last message 75.65 ms, without Electron and GPUI (Slint 57.77 ms); Open chat: all images 170.1 ms, without Electron and GPUI (Flutter 150.8 ms); History: images after the last step 127.8 ms (GPUI 10.94 ms); History: CPU of the app 1.568% (GPUI 0.573%); History: private bytes, highest 298.9 MiB (Slint 253.3 MiB); History: committed GPU memory, highest 182.6 MiB (Slint 65.5 MiB); Video in the list: click to moving video 382.3 ms (Slint 264.8 ms); Video in the list: rest to moving video 294.6 ms (GPUI 175.9 ms); Video in the list: committed GPU memory, highest 312.4 MiB (Slint 64.4 MiB); Full-screen video: click to full screen 275.2 ms, without GPUI (Slint 233.5 ms); Full-screen video: seek 52 ms (Electron 31.13 ms); Theme: click to new theme 51.17 ms (Slint 39.32 ms).
+- Minion has the lowest value (next one in brackets): History: private working set, highest 94.5 MiB (Slint 127.5 MiB); Long use: private bytes, last 314.9 MiB (Slint 400.6 MiB).
+- Minion ties with the lowest value: Video in the list: CPU of the app 1.126%; Full-screen video: seek 34.51 ms; Full-screen video: dropped video frames 0, without Electron; Photo viewer: page to photo in place 259.7 ms; Write and send: key to screen 5.11 ms.
+- Minion is behind (lowest value in brackets): Cold start 477.8 ms (Slint 462 ms); Open chat: last message 72.99 ms, without Electron and GPUI (Slint 57.77 ms); Open chat: all images 167.6 ms, without Electron and GPUI (Flutter 150.8 ms); History: images after the last step 30.96 ms (GPUI 10.94 ms); History: CPU of the app 1.661% (GPUI 0.573%); History: private bytes, highest 290.9 MiB (Slint 253.3 MiB); History: committed GPU memory, highest 180.6 MiB (Slint 65.5 MiB); Video in the list: click to moving video 360.6 ms (Slint 264.8 ms); Video in the list: rest to moving video 248.1 ms (GPUI 175.9 ms); Video in the list: committed GPU memory, highest 276.7 MiB (Slint 64.4 MiB); Full-screen video: click to full screen 276.8 ms, without GPUI (Slint 233.5 ms); Theme: click to new theme 51.25 ms (Slint 39.32 ms).
 <!-- /chat -->
 
 ## Chat app on Android
 
-December 31, 2026 · Xiaomi 2107113SR · Android 14 · 120 Hz. The same chat app in four versions, driven with real touches.
+December 31, 2026 and January 1, 2027 · Xiaomi 2107113SR · Android 14 · 120 Hz. The same chat app in four versions, driven with real touches.
 Only cold start, chat list, open chat and message rain were measured. Three rounds, values marked ¹ have one.
 
-**Minion was measured about two hours after the others**, on the same phone with the same driver. Small
+**Minion was not measured together with the others**, but on the same phone with the same driver. Its cold start and chat
+list ran about two hours later, its open chat and message rain are from a newer build on January 1, 2027. Small
 differences between Minion and the others can come from that. Its chat list ran in three series and the table has the best one; over all
 nine runs the middle value is 0.23%, the same as Flutter. Minion uses more CPU and memory than Flutter in the chat list.
 React Native and NitroUI scroll a shorter distance with the same swipes.
@@ -96,15 +101,15 @@ React Native and NitroUI scroll a shorter distance with the same swipes.
 | Chat list: longest freeze (ms) | 16.49 ≈ | 24.74 ≈ | 16.5 ≈ | 16.55 ≈ |
 | Chat list: CPU of the app (%) | 6.798 | 4.204 | 10.99 | 7.455 |
 | Chat list: PSS at the end (MiB) | 162.3 | 130 | 227.7 | 207.2 |
-| Open chat: tap to first frame (ms) | 56.62 ¹ | 59.72 ≈ | 56.34 ≈ | 77.7 |
-| Open chat: missed refreshes while it opens | 8 ¹ | — † | 21 | 6 |
-| Open chat: longest freeze while it opens (ms) | 33.01 ¹ | — † | 74.22 | 32.99 |
-| Open chat: CPU of the app (%) | 3.641 ¹ | 5.688 | 6.783 | 5.144 |
-| Open chat: PSS at the end (MiB) | 221.7 ¹ | 198.2 | 247.3 | 186.8 |
-| Message rain: missed refreshes (%) | 0 ¹ | 0 | — † | — |
-| Message rain: longest freeze (ms) | 8.66 ¹ | 8.42 | — † | — |
-| Message rain: CPU of the app (%) | 15.21 ¹ | 5.574 | 19.1 | — |
-| Message rain: PSS at the end (MiB) | 254.4 ¹ | 147.5 | 515.7 | — |
+| Open chat: tap to first frame (ms) | 54.48 ¹ | 59.72 ≈ | 56.34 ≈ | 77.7 |
+| Open chat: missed refreshes while it opens | 5 ¹ | — † | 21 | 6 |
+| Open chat: longest freeze while it opens (ms) | 24.79 ¹ | — † | 74.22 | 32.99 |
+| Open chat: CPU of the app (%) | 3.604 ¹ | 5.688 | 6.783 | 5.144 |
+| Open chat: PSS at the end (MiB) | 189.9 ¹ | 198.2 | 247.3 | 186.8 |
+| Message rain: missed refreshes (%) | 0.92 | 0 | — † | — |
+| Message rain: longest freeze (ms) | 24.74 | 8.42 | — † | — |
+| Message rain: CPU of the app (%) | 12.04 | 5.574 | 19.1 | — |
+| Message rain: PSS at the end (MiB) | 241.3 | 147.5 | 515.7 | — |
 
 † Not stable: Flutter, Open chat: missed refreshes while it opens; Flutter, Open chat: longest freeze while it opens; React Native, Message rain: missed refreshes; React Native, Message rain: longest freeze.
 
@@ -115,7 +120,7 @@ React Native and NitroUI scroll a shorter distance with the same swipes.
 ≈ is a tie with the lowest value of the line. † is a value that was not stable between rounds two and three.
 
 - Minion ties with the lowest value: Chat list: missed refreshes 0.12%; Chat list: longest freeze 16.49 ms.
-- Minion is behind (lowest value in brackets): Cold start: first frame 333 ms (NitroUI 321.6 ms); Cold start: last change 704 ms (Flutter 674.4 ms); Chat list: CPU of the app 6.798% (Flutter 4.204%); Chat list: PSS at the end 162.3 MiB (Flutter 130 MiB).
+- Minion is behind (lowest value in brackets): Cold start: first frame 333 ms (NitroUI 321.6 ms); Cold start: last change 704 ms (Flutter 674.4 ms); Chat list: CPU of the app 6.798% (Flutter 4.204%); Chat list: PSS at the end 162.3 MiB (Flutter 130 MiB); Message rain: missed refreshes 0.92%, without React Native and NitroUI (Flutter 0%); Message rain: longest freeze 24.74 ms, without React Native and NitroUI (Flutter 8.42 ms); Message rain: CPU of the app 12.04%, without NitroUI (Flutter 5.574%); Message rain: PSS at the end 241.3 MiB, without NitroUI (Flutter 147.5 MiB).
 <!-- /chat-android -->
 
 ## Android

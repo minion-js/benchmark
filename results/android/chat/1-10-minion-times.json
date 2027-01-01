@@ -3,33 +3,33 @@
  "scenario": "10",
  "round": 1,
  "place": 1,
- "started": "2026-12-31T21:37:01",
+ "started": "2027-01-01T02:54:56",
  "before": {
-  "level": 14,
-  "battery": 36.0,
+  "level": 77,
+  "battery": 34.0,
   "thermal": 0
  },
  "after": {
-  "level": 14,
-  "battery": 36.0,
+  "level": 77,
+  "battery": 34.0,
   "thermal": 0
  },
  "times": {
-  "refreshes": 328,
-  "missed": 0,
-  "missedShare": 0.0,
-  "freezeMs": 8.66,
+  "refreshes": 326,
+  "missed": 5,
+  "missedShare": 1.53,
+  "freezeMs": 41.31,
   "refreshHz": 120.0,
-  "inputLateMs": 6,
+  "inputLateMs": 2,
   "layers": {
-   "SurfaceView[dev.minionbench.chat/dev.minionbench.chat.MainActivity](BLAST)#316488": 118,
-   "ImpellerSurface#316483": 1301,
-   "dev.minionbench.chat/dev.minionbench.chat.MainActivity#316476": 53
+   "SurfaceView[dev.minionbench.chat/dev.minionbench.chat.MainActivity](BLAST)#320871": 361,
+   "ImpellerSurface#320866": 1297,
+   "dev.minionbench.chat/dev.minionbench.chat.MainActivity#320859": 74
   },
-  "guardMs": 74,
-  "requests": 49,
-  "imageRequests": 46,
-  "videoRequests": 3
+  "guardMs": 56,
+  "requests": 86,
+  "imageRequests": 80,
+  "videoRequests": 6
  },
  "failed": []
 }

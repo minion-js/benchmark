@@ -186,6 +186,10 @@ ANDROID_SUMMARY = [
     ("10", "cost", "cpu"),
     ("10", "cost", "pssEnd"),
 ]
+# Minion was measured again on January 1. Electron showed that these values of the two days
+# do not compare, so the tables keep those of December 31
+KEPT = ("pcCpu", "gpu", "videoDecode")
+KEPT_FOLDER = root / "results/windows/chat/other/minion-2026-12-31"
 MIN_DISTANCE = 95
 REFRESH = 6.06
 # below this a difference is a tie, and a middle value that moves less is stable
@@ -426,6 +430,14 @@ def load(folder):
     return data, [app for app in NAMES if any(row["app"] == app for row in data)]
 
 
+def keep_older(data):
+    for row in data:
+        if row["app"] == "minion" and "cost" in row:
+            name = f"{row['round']}-{row['scenario']}-minion-cost.json"
+            older = json.loads((KEPT_FOLDER / name).read_text())["cost"]
+            row["cost"] |= {key: older[key] for key in KEPT}
+
+
 def main():
     if len(sys.argv) > 1:
         print(details(*load(Path(sys.argv[1]))))
@@ -435,6 +447,8 @@ def main():
         ("chat-android", "results/android/chat"),
     ]:
         data = load(root / folder)
+        if marker == "chat":
+            keep_older(data[0])
         update(marker, summary(*data), details(*data), "chat")
 
 

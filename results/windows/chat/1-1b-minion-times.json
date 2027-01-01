@@ -2,15 +2,15 @@
  "app": "minion",
  "scenario": "1b",
  "round": 1,
- "place": 2,
- "started": "2026-12-31T12:45:59",
+ "place": 1,
+ "started": "2027-01-01T02:05:58",
  "calibration": {
   "sent": 165,
   "seen": 165,
   "refreshMs": 6.06
  },
  "times": {
-  "usable": 184.07
+  "usable": 191.65
  },
  "failed": []
 }

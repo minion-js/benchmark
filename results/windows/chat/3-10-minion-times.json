@@ -2,8 +2,8 @@
  "app": "minion",
  "scenario": "10",
  "round": 3,
- "place": 4,
- "started": "2026-12-31T13:59:26",
+ "place": 1,
+ "started": "2027-01-01T02:20:23",
  "calibration": {
   "sent": 165,
   "seen": 165,
@@ -11,14 +11,14 @@
  },
  "times": {
   "refreshes": 940,
-  "moved": 939,
+  "moved": 934,
   "merged": 0,
-  "missed": 1,
+  "missed": 6,
   "blank": 0,
-  "missedShare": 0.11,
-  "freezeMs": 12.22,
-  "wheelLateMs": 0.34,
-  "rainGapMs": 11.8
+  "missedShare": 0.64,
+  "freezeMs": 12.2,
+  "wheelLateMs": 0.09,
+  "rainGapMs": 12.6
  },
  "failed": []
 }

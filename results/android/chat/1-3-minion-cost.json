@@ -3,26 +3,26 @@
  "scenario": "3",
  "round": 1,
  "place": 1,
- "started": "2026-12-31T21:36:40",
+ "started": "2027-01-01T02:51:20",
  "before": {
-  "level": 14,
-  "battery": 36.0,
+  "level": 77,
+  "battery": 34.0,
   "thermal": 0
  },
  "after": {
-  "level": 14,
-  "battery": 36.0,
+  "level": 77,
+  "battery": 34.0,
   "thermal": 0
  },
  "cost": {
-  "seconds": 4.6,
-  "cpuSeconds": 1.34,
-  "cpu": 3.641,
-  "pcCpu": 28.207,
-  "pssEnd": 221.7,
-  "privateDirtyEnd": 177.8,
+  "seconds": 4.578,
+  "cpuSeconds": 1.32,
+  "cpu": 3.604,
+  "pcCpu": 18.758,
+  "pssEnd": 189.9,
+  "privateDirtyEnd": 147.4,
   "refreshHz": 120.0,
-  "guardMs": 44,
+  "guardMs": 36,
   "requests": 31,
   "imageRequests": 25,
   "videoRequests": 6

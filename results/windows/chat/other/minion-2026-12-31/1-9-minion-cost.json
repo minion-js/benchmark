@@ -1,0 +1,33 @@
+{
+ "app": "minion",
+ "scenario": "9",
+ "round": 1,
+ "place": 3,
+ "started": "2026-12-31T13:03:39",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "cost": {
+  "seconds": 6.787,
+  "cpuSeconds": 1.562,
+  "cpu": 1.151,
+  "pcCpu": 4.547,
+  "gpu": 3.86,
+  "videoDecode": 2.49,
+  "workingSetMax": 107.2,
+  "workingSetEnd": 101.7,
+  "privateBytesMax": 302.6,
+  "privateBytesEnd": 301.0,
+  "gpuDedicatedMax": 189.0,
+  "gpuDedicatedEnd": 160.4,
+  "gpuSharedMax": 28.0,
+  "gpuSharedEnd": 27.8,
+  "gpuCommittedMax": 191.4,
+  "gpuCommittedEnd": 162.6,
+  "requests": 24,
+  "videoRequests": 1
+ },
+ "failed": []
+}

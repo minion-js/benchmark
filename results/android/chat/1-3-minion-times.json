@@ -3,34 +3,34 @@
  "scenario": "3",
  "round": 1,
  "place": 1,
- "started": "2026-12-31T21:36:20",
+ "started": "2027-01-01T02:51:03",
  "before": {
-  "level": 14,
-  "battery": 36.0,
+  "level": 77,
+  "battery": 35.0,
   "thermal": 0
  },
  "after": {
-  "level": 14,
-  "battery": 36.0,
+  "level": 77,
+  "battery": 35.0,
   "thermal": 0
  },
  "times": {
-  "first": 56.62,
-  "freezeMs": 33.01,
+  "first": 54.48,
+  "refreshes": 37,
+  "missed": 5,
+  "missedShare": 13.51,
+  "freezeMs": 24.79,
   "refreshHz": 120.0,
   "inputLateMs": 0,
   "layers": {
-   "ImpellerSurface#316421": 48,
-   "dev.minionbench.chat/dev.minionbench.chat.MainActivity#316414": 67,
-   "SurfaceView[dev.minionbench.chat/dev.minionbench.chat.MainActivity](BLAST)#316426": 221
+   "ImpellerSurface#320539": 50,
+   "dev.minionbench.chat/dev.minionbench.chat.MainActivity#320532": 41,
+   "SurfaceView[dev.minionbench.chat/dev.minionbench.chat.MainActivity](BLAST)#320544": 227
   },
-  "guardMs": 39,
+  "guardMs": 35,
   "requests": 31,
   "imageRequests": 25,
-  "videoRequests": 6,
-  "refreshes": 37,
-  "missed": 8,
-  "missedShare": 21.62
+  "videoRequests": 6
  },
  "failed": []
 }

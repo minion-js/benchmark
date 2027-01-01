@@ -3,7 +3,7 @@
  "scenario": "12d",
  "round": 1,
  "place": 1,
- "started": "2026-12-31T13:11:38",
+ "started": "2027-01-01T02:11:05",
  "calibration": {
   "sent": 165,
   "seen": 165,
@@ -12,9 +12,9 @@
  "times": {
   "refreshes": 262,
   "merged": 0,
-  "missed": 3,
-  "freezeMs": 12.62,
-  "quiet": 619.15,
+  "missed": 1,
+  "freezeMs": 9.49,
+  "quiet": 652.59,
   "size": [
    1200,
    800

@@ -3,7 +3,7 @@
  "scenario": "4",
  "round": 2,
  "place": 1,
- "started": "2026-12-31T13:16:37",
+ "started": "2027-01-01T02:12:03",
  "calibration": {
   "sent": 165,
   "seen": 165,
@@ -11,16 +11,16 @@
  },
  "times": {
   "refreshes": 1625,
-  "moved": 1621,
+  "moved": 1619,
   "merged": 0,
-  "missed": 4,
+  "missed": 6,
   "blank": 0,
-  "missedShare": 0.25,
+  "missedShare": 0.37,
   "freezeMs": 12.29,
-  "wheelLateMs": 0.14,
+  "wheelLateMs": 0.27,
   "distance": 20848,
   "distanceShare": 100.1,
-  "images": 129.07
+  "images": 30.96
  },
  "failed": []
 }

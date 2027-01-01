@@ -2,19 +2,19 @@
  "app": "minion",
  "scenario": "12d",
  "round": 2,
- "place": 2,
- "started": "2026-12-31T13:38:58",
+ "place": 1,
+ "started": "2027-01-01T02:16:28",
  "calibration": {
   "sent": 165,
   "seen": 165,
   "refreshMs": 6.06
  },
  "times": {
-  "refreshes": 261,
+  "refreshes": 262,
   "merged": 0,
-  "missed": 1,
-  "freezeMs": 12.2,
-  "quiet": 661.45,
+  "missed": 2,
+  "freezeMs": 11.88,
+  "quiet": 590.92,
   "size": [
    1200,
    800

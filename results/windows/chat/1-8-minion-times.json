@@ -3,7 +3,7 @@
  "scenario": "8",
  "round": 1,
  "place": 1,
- "started": "2026-12-31T12:59:55",
+ "started": "2027-01-01T02:08:45",
  "calibration": {
   "sent": 165,
   "seen": 165,
@@ -11,13 +11,13 @@
  },
  "times": {
   "refreshes": 873,
-  "moved": 869,
+  "moved": 872,
   "merged": 0,
-  "missed": 4,
+  "missed": 1,
   "blank": 0,
-  "missedShare": 0.46,
-  "freezeMs": 12.28,
-  "wheelLateMs": 0.21,
+  "missedShare": 0.11,
+  "freezeMs": 12.09,
+  "wheelLateMs": 0.29,
   "wave": true
  },
  "failed": []

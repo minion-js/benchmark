@@ -94,7 +94,8 @@ python scripts/chat/report.py D:/bench/runs > D:/bench/tables.md
 ```
 
 The JSON files of the published run are in `results/windows/chat`. Without a folder `report.py` reads those and
-writes the tables in [docs/chat.md](../docs/chat.md) and in the README.
+writes the tables in [docs/chat.md](../docs/chat.md) and in the README. Minion was measured one day after the other apps. Three of its
+cost values do not compare between the days, so `report.py` takes them from `other/minion-2026-12-31`.
 
 The paths are in `chat/apps.local.json`, which Git ignores, or in the file given with `--config`:
 
@@ -154,7 +155,7 @@ value that was never seen. No slow value is removed.
 ## Android
 
 `scripts/chat/android.py` plays the scenarios on the phone and writes raw values as JSON. The published run has
-scenarios 1a, 2, 3 and 10. The others are written, but there are no published numbers.
+scenarios 1a, 2, 3 and 10. Minion alone also ran 4, 5, 8, 9 and 12a once. The others are written, but there are no published numbers.
 
 | Number | How |
 | --- | --- |
@@ -177,7 +178,7 @@ is only the last frame. A comparison with a screen recording (`--check`) is writ
 
 **A value with one round** is marked ¹. It has no median and is left out of ranks and ties.
 
-**Three rules were looked at after the data was seen.**
+**Three rules were looked at after the data was seen.** The numbers below are from the runs of December 31.
 
 - *Missed refreshes.* At first they were counted over a whole scroll: its time divided by the reported refresh of 8.333 ms,
   minus the frames. The screen really refreshes every 8.245 ms, so up to nine missed refreshes per run stayed hidden. Now each gap counts

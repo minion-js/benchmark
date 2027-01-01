@@ -1,0 +1,31 @@
+{
+ "app": "minion",
+ "scenario": "12a",
+ "round": 1,
+ "place": 1,
+ "started": "2027-01-01T02:56:05",
+ "before": {
+  "level": 77,
+  "battery": 34.0,
+  "thermal": 0
+ },
+ "after": {
+  "level": 77,
+  "battery": 34.0,
+  "thermal": 0
+ },
+ "cost": {
+  "seconds": 2.318,
+  "cpuSeconds": 0.05,
+  "cpu": 0.27,
+  "pcCpu": 10.731,
+  "pssEnd": 140.5,
+  "privateDirtyEnd": 107.5,
+  "refreshHz": 120.0,
+  "guardMs": 32,
+  "requests": 17,
+  "imageRequests": 17,
+  "videoRequests": 0
+ },
+ "failed": []
+}

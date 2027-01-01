@@ -1,0 +1,30 @@
+{
+ "app": "minion",
+ "scenario": "12b",
+ "round": 2,
+ "place": 4,
+ "started": "2026-12-31T13:36:58",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "open": [
+   49.7,
+   52.2,
+   48.56
+  ],
+  "opened": [
+   191.49,
+   193.32,
+   187.92
+  ],
+  "closed": [
+   142.13,
+   135.78,
+   136.94
+  ]
+ },
+ "failed": []
+}

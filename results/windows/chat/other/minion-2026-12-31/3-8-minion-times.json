@@ -1,0 +1,24 @@
+{
+ "app": "minion",
+ "scenario": "8",
+ "round": 3,
+ "place": 1,
+ "started": "2026-12-31T13:54:20",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "times": {
+  "refreshes": 873,
+  "moved": 866,
+  "merged": 0,
+  "missed": 7,
+  "blank": 0,
+  "missedShare": 0.8,
+  "freezeMs": 12.26,
+  "wheelLateMs": 0.11,
+  "wave": true
+ },
+ "failed": []
+}

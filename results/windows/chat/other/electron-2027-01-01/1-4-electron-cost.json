@@ -1,0 +1,33 @@
+{
+ "app": "electron",
+ "scenario": "4",
+ "round": 1,
+ "place": 1,
+ "started": "2027-01-01T02:26:13",
+ "calibration": {
+  "sent": 165,
+  "seen": 165,
+  "refreshMs": 6.06
+ },
+ "cost": {
+  "seconds": 13.499,
+  "cpuSeconds": 5.031,
+  "cpu": 1.864,
+  "pcCpu": 6.65,
+  "gpu": 1.23,
+  "videoDecode": 0.03,
+  "workingSetMax": 198.5,
+  "workingSetEnd": 195.9,
+  "privateBytesMax": 317.2,
+  "privateBytesEnd": 313.8,
+  "gpuDedicatedMax": 77.0,
+  "gpuDedicatedEnd": 76.2,
+  "gpuSharedMax": 19.4,
+  "gpuSharedEnd": 9.3,
+  "gpuCommittedMax": 92.9,
+  "gpuCommittedEnd": 87.0,
+  "requests": 47,
+  "videoRequests": 1
+ },
+ "failed": []
+}

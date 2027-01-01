@@ -3,16 +3,16 @@
  "scenario": "3",
  "round": 2,
  "place": 1,
- "started": "2026-12-31T13:15:36",
+ "started": "2027-01-01T02:11:51",
  "calibration": {
   "sent": 165,
   "seen": 165,
   "refreshMs": 6.06
  },
  "times": {
-  "first": 48.93,
-  "lastMessage": 77.47,
-  "images": 172.23
+  "first": 44.3,
+  "lastMessage": 72.99,
+  "images": 167.55
  },
  "failed": []
 }

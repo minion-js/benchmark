@@ -2,8 +2,8 @@
  "app": "minion",
  "scenario": "12a",
  "round": 2,
- "place": 5,
- "started": "2026-12-31T13:35:50",
+ "place": 1,
+ "started": "2027-01-01T02:15:46",
  "calibration": {
   "sent": 165,
   "seen": 165,
@@ -11,12 +11,12 @@
  },
  "times": {
   "first": [
-   48.54,
-   44.24
+   51.02,
+   43.34
   ],
   "done": [
-   58.09,
-   44.24
+   59.16,
+   43.34
   ]
  },
  "failed": []
