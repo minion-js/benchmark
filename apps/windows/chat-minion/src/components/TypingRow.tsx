@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 
 import { getName } from '../utils/data.ts';
 import { useTheme } from '../utils/theme.ts';
+import { useBarInsets } from '../utils/useBarInsets.ts';
 import { AppText } from './AppText.tsx';
 
 const DOT_DELAYS = [0, 150, 300];
@@ -33,6 +34,7 @@ const Dot = ({ delay }: { delay: number }) => {
 
 export const TypingRow = ({ author }: { author: number }) => {
     const { colors } = useTheme();
+    const { left, right } = useBarInsets();
 
     return (
         <View
@@ -40,7 +42,8 @@ export const TypingRow = ({ author }: { author: number }) => {
                 height: 24,
                 flexDirection: 'row',
                 alignItems: 'center',
-                paddingHorizontal: 16,
+                paddingLeft: 16 + left,
+                paddingRight: 16 + right,
                 gap: 6,
                 backgroundColor: colors.canvas,
             }}

@@ -21,6 +21,7 @@ import {
 import type { Message } from '../utils/data.ts';
 import { EASING, MESSAGE_DURATION } from '../utils/motion.ts';
 import { useTheme } from '../utils/theme.ts';
+import { useBarInsets } from '../utils/useBarInsets.ts';
 import { useVisibleVideo } from '../utils/useVisibleVideo.ts';
 import type { VoicePlayer } from '../utils/useVoicePlayer.ts';
 import { WHEEL_STEP } from '../utils/wheel.ts';
@@ -59,6 +60,7 @@ export const MessageList = ({
     onPhotoPress,
 }: MessageListProps) => {
     const { colors } = useTheme();
+    const { left, right } = useBarInsets();
     const area = useAnchor();
     const [scrollTo, setScrollTo] = useState<ComponentProps<typeof ScrollView>['scrollTo']>({
         offset: END,
@@ -225,7 +227,7 @@ export const MessageList = ({
             >
                 <View
                     onLayout={({ nativeEvent }) => handleContentLayout(nativeEvent.layout.height)}
-                    style={{ paddingBottom: 12 }}
+                    style={{ paddingLeft: left, paddingRight: right, paddingBottom: 12 }}
                 >
                     <VirtualizedList
                         itemKeys={itemKeys}
@@ -244,7 +246,7 @@ export const MessageList = ({
                     }}
                     style={{
                         position: 'absolute',
-                        right: 16,
+                        right: 16 + right,
                         bottom: 16,
                         width: 40,
                         height: 40,

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { getName, type Message } from '../utils/data.ts';
 import { formatDate } from '../utils/format.ts';
 import { useTheme } from '../utils/theme.ts';
+import { useBarInsets } from '../utils/useBarInsets.ts';
 import { WHEEL_STEP } from '../utils/wheel.ts';
 import { AppText } from './AppText.tsx';
 
@@ -61,6 +62,7 @@ type SearchResultsProps = {
 
 export const SearchResults = ({ results, query, onSelect }: SearchResultsProps) => {
     const { colors } = useTheme();
+    const { left, right } = useBarInsets();
 
     return (
         <ScrollView
@@ -85,7 +87,9 @@ export const SearchResults = ({ results, query, onSelect }: SearchResultsProps) 
                             onPress={() => onSelect(message.id)}
                             style={({ hovered, pressed }) => ({
                                 height: ROW_HEIGHT,
-                                padding: 12,
+                                paddingLeft: 12 + left,
+                                paddingRight: 12 + right,
+                                paddingVertical: 12,
                                 justifyContent: 'center',
                                 backgroundColor: hovered || pressed ? colors.hover : undefined,
                             })}

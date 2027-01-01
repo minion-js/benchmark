@@ -7,6 +7,7 @@ import { fit } from '../utils/fit.ts';
 import { formatDuration } from '../utils/format.ts';
 import { MAX_VOLUME } from '../utils/sound.ts';
 import { useDismiss } from '../utils/useDismiss.ts';
+import { useMediaArea } from '../utils/useMediaArea.ts';
 import { AppText } from './AppText.tsx';
 import { ExpandingMedia } from './ExpandingMedia.tsx';
 import { IconButton } from './IconButton.tsx';
@@ -26,7 +27,8 @@ type FullscreenVideoProps = {
 };
 
 export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenVideoProps) => {
-    const { window } = useMinionApp();
+    const { safeArea, window } = useMinionApp();
+    const area = useMediaArea();
     const [isOpen, setIsOpen] = useState(true);
     const [areControlsShown, setAreControlsShown] = useState(false);
     const [state, setState] = useState(player.state);
@@ -86,7 +88,8 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
                                 height: 72,
                                 flexDirection: 'row',
                                 alignItems: 'center',
-                                paddingHorizontal: 8,
+                                paddingLeft: 8 + safeArea.left,
+                                paddingRight: 8 + safeArea.right,
                                 gap: 8,
                                 backgroundColor: '#00000099',
                             }}
@@ -122,7 +125,7 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
             <StatusBar hidden />
             <NavigationBar hidden />
             <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                <View style={fit(video, window)}>
+                <View style={fit(video, area)}>
                     <VideoSurface video={video} player={player} fit='contain' />
                 </View>
             </View>

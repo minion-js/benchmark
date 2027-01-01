@@ -21,8 +21,14 @@ const HEIGHT = 872;
 const STATUS_BAR = 36;
 const NAVIGATION_BAR = 20;
 const KEYBOARD = 300;
+const CUTOUT = 30;
+const SIDE_BAR = 48;
+// a 16:9 video in full height would reach under the side bar
+const LANDSCAPE_WIDTH = 760;
+const CONTENT = /(?:text|image|input|video) (-?[\d.]+),-?[\d.]+ ([\d.]+)x/g;
+const SURFACE = /scroll (-?[\d.]+),-?[\d.]+ ([\d.]+)x/g;
 
-const setMetrics = (keyboardHeight = 0) =>
+const setMetrics = (keyboardHeight = 0, left = 0, right = 0) =>
     act(() =>
         (globalThis as any).__minionSystemMetrics(
             JSON.stringify({
@@ -30,7 +36,7 @@ const setMetrics = (keyboardHeight = 0) =>
                 navigationBarVisible: true,
                 statusBarVisible: true,
                 keyboardHeight,
-                safeAreaInsets: { top: STATUS_BAR, right: 0, bottom: NAVIGATION_BAR, left: 0 },
+                safeAreaInsets: { top: STATUS_BAR, right, bottom: NAVIGATION_BAR, left },
             }),
         ),
     );
@@ -121,6 +127,75 @@ test('the composer stands on the navigation bar and on the keyboard', async () =
 
     await setMetrics(KEYBOARD);
     assert.equal(getBottom(), HEIGHT - KEYBOARD - gap);
+});
+
+test('landscape keeps the content of every screen out of the safe area at the sides', async () => {
+    await cleanup();
+    router.reset('/');
+
+    const { debug } = render(<App />, { width: LANDSCAPE_WIDTH, height: WIDTH });
+
+    mockPlugin('Media3', {
+        create: () => ({ id: 1, state: { position: 0 } }),
+        state: () => ({ position: 0 }),
+        command: () => ({ position: 0 }),
+        release: () => {},
+    });
+
+    await setMetrics(0, CUTOUT, SIDE_BAR);
+
+    const assertInside = () => {
+        const content = [...debug().matchAll(CONTENT)]
+            .map(([, x, width]) => ({ start: Number(x), end: Number(x) + Number(width) }))
+            // the photos beside the open one wait outside the window
+            .filter(({ start, end }) => end > 0 && start < LANDSCAPE_WIDTH);
+
+        assert.ok(content.length > 0);
+
+        for (const { start, end } of content) {
+            assert.ok(start >= CUTOUT && end <= LANDSCAPE_WIDTH - SIDE_BAR, `${start} to ${end}`);
+        }
+
+        // the surfaces still reach both edges
+        for (const [, x, width] of debug().matchAll(SURFACE)) {
+            assert.deepEqual([Number(x), Number(width)], [0, LANDSCAPE_WIDTH]);
+        }
+    };
+
+    assertInside();
+    await fireEvent.press(screen.getByRole('button', { name: 'Settings' }));
+    await advanceTimers(500);
+    assertInside();
+    await goBack();
+
+    await openChat('Everything');
+    assertInside();
+
+    const list = screen.getByRole('scrollview');
+    const end = list.node.scroll!;
+
+    await fireEvent.scroll(list, { y: end - 650 });
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Photo' }).at(-1)!);
+    await advanceTimers(600);
+    assert.equal(has('horizontalscrollview'), true);
+    assertInside();
+    await goBack();
+
+    await act(() => (globalThis as any).__minionAppState('active'));
+    await fireEvent.scroll(list, { y: end - 250 });
+    await advanceTimers(500);
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Video' }).at(-1)!);
+    await advanceTimers(600);
+    await fireEvent.pressAt(LANDSCAPE_WIDTH / 2, WIDTH / 2);
+    assert.equal(has('button', 'Leave full screen'), true);
+    assertInside();
+    await goBack();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Search' }));
+    await advanceTimers(300);
+    await fireEvent.changeText(screen.getByLabel('Search'), 'the');
+    await advanceTimers(300);
+    assertInside();
 });
 
 test('a video gives its player back out of view and goes on when it returns', async () => {

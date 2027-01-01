@@ -1,6 +1,7 @@
 import { Pressable, View } from 'minion-js';
 
 import { type ThemeMode, useTheme } from '../utils/theme.ts';
+import { useBarInsets } from '../utils/useBarInsets.ts';
 import { AppText } from './AppText.tsx';
 import { Header } from './Header.tsx';
 import { IconButton } from './IconButton.tsx';
@@ -13,6 +14,7 @@ const MODES: { mode: ThemeMode; label: string }[] = [
 
 export const Settings = ({ onClose }: { onClose: () => void }) => {
     const { colors, mode: currentMode, setMode } = useTheme();
+    const { left, right } = useBarInsets();
 
     return (
         <>
@@ -30,7 +32,8 @@ export const Settings = ({ onClose }: { onClose: () => void }) => {
                         height: 56,
                         flexDirection: 'row',
                         alignItems: 'center',
-                        paddingHorizontal: 16,
+                        paddingLeft: 16 + left,
+                        paddingRight: 16 + right,
                         gap: 12,
                         backgroundColor: hovered || pressed ? colors.hover : undefined,
                     })}

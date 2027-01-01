@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { ENTER_SENDS, TEXT_STYLES } from '../utils/metrics.ts';
 import { useTheme } from '../utils/theme.ts';
+import { useBarInsets } from '../utils/useBarInsets.ts';
 import { IconButton } from './IconButton.tsx';
 
 const PADDING_X = 16;
@@ -12,6 +13,7 @@ const TEXT_STYLE = TEXT_STYLES.body;
 
 export const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
     const { colors } = useTheme();
+    const { left, right } = useBarInsets();
     const [text, setText] = useState('');
     const [width, setWidth] = useState(0);
     // the space gives an empty last line its height
@@ -35,8 +37,8 @@ export const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
             style={{
                 flexDirection: 'row',
                 alignItems: 'flex-end',
-                paddingLeft: 12,
-                paddingRight: 8,
+                paddingLeft: 12 + left,
+                paddingRight: 8 + right,
                 paddingVertical: 8,
                 backgroundColor: colors.background,
             }}

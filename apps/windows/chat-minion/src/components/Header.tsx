@@ -6,7 +6,7 @@ import { useBarInsets } from '../utils/useBarInsets.ts';
 
 export const Header = ({ children }: { children: ReactNode }) => {
     const { colors } = useTheme();
-    const { top } = useBarInsets();
+    const { top, left, right } = useBarInsets();
 
     return (
         <View
@@ -15,8 +15,8 @@ export const Header = ({ children }: { children: ReactNode }) => {
                 paddingTop: top,
                 flexDirection: 'row',
                 alignItems: 'center',
-                paddingLeft: 12,
-                paddingRight: 8,
+                paddingLeft: 12 + left,
+                paddingRight: 8 + right,
                 gap: 12,
                 backgroundColor: colors.background,
                 borderBottomWidth: 1,

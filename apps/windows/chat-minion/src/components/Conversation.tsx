@@ -112,6 +112,7 @@ export const Conversation = ({ chatId, onBack }: ConversationProps) => {
                     {isSearching ? (
                         <>
                             <TextInput
+                                accessibilityLabel='Search'
                                 autoFocus
                                 value={query}
                                 placeholder='Search'

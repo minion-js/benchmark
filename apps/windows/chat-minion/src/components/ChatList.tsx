@@ -4,6 +4,7 @@ import { memo } from 'react';
 import { type Chat, chats } from '../utils/data.ts';
 import { formatTime } from '../utils/format.ts';
 import { useTheme } from '../utils/theme.ts';
+import { useBarInsets } from '../utils/useBarInsets.ts';
 import { WHEEL_STEP } from '../utils/wheel.ts';
 import { AppText } from './AppText.tsx';
 import { Avatar } from './Avatar.tsx';
@@ -15,10 +16,12 @@ type ChatRowProps = {
     chat: Chat;
     selected: boolean;
     unread: number;
+    left: number;
+    right: number;
     onOpen: (id: number) => void;
 };
 
-const ChatRow = memo(({ chat, selected, unread, onOpen }: ChatRowProps) => {
+const ChatRow = memo(({ chat, selected, unread, left, right, onOpen }: ChatRowProps) => {
     const { colors } = useTheme();
 
     const getBackground = (isActive: boolean) => {
@@ -34,7 +37,7 @@ const ChatRow = memo(({ chat, selected, unread, onOpen }: ChatRowProps) => {
                 height: ROW_HEIGHT,
                 flexDirection: 'row',
                 alignItems: 'center',
-                paddingLeft: 12,
+                paddingLeft: 12 + left,
                 gap: 12,
                 backgroundColor: getBackground(hovered || pressed),
             })}
@@ -45,7 +48,7 @@ const ChatRow = memo(({ chat, selected, unread, onOpen }: ChatRowProps) => {
                     flex: 1,
                     height: ROW_HEIGHT,
                     justifyContent: 'center',
-                    paddingRight: 12,
+                    paddingRight: 12 + right,
                     borderBottomWidth: 1,
                     borderColor: colors.line,
                 }}
@@ -91,23 +94,29 @@ type ChatListProps = {
     onOpen: (id: number) => void;
 };
 
-export const ChatList = ({ selectedId, openedIds, onOpen }: ChatListProps) => (
-    <ScrollView wheelStep={WHEEL_STEP} style={{ flex: 1 }}>
-        <VirtualizedList
-            itemKeys={chatIds}
-            itemSize={ROW_HEIGHT}
-            renderItem={(index) => {
-                const chat = chats[index];
+export const ChatList = ({ selectedId, openedIds, onOpen }: ChatListProps) => {
+    const { left, right } = useBarInsets();
 
-                return (
-                    <ChatRow
-                        chat={chat}
-                        selected={chat.id === selectedId}
-                        unread={openedIds.has(chat.id) ? 0 : chat.unread}
-                        onOpen={onOpen}
-                    />
-                );
-            }}
-        />
-    </ScrollView>
-);
+    return (
+        <ScrollView wheelStep={WHEEL_STEP} style={{ flex: 1 }}>
+            <VirtualizedList
+                itemKeys={chatIds}
+                itemSize={ROW_HEIGHT}
+                renderItem={(index) => {
+                    const chat = chats[index];
+
+                    return (
+                        <ChatRow
+                            chat={chat}
+                            selected={chat.id === selectedId}
+                            unread={openedIds.has(chat.id) ? 0 : chat.unread}
+                            left={left}
+                            right={right}
+                            onOpen={onOpen}
+                        />
+                    );
+                }}
+            />
+        </ScrollView>
+    );
+};

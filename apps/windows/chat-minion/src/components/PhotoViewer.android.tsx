@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import { mediaUrl, type Photo, type PhotoMessage } from '../utils/data.ts';
 import { fit } from '../utils/fit.ts';
 import { useDismiss } from '../utils/useDismiss.ts';
+import { useMediaArea } from '../utils/useMediaArea.ts';
 import { ExpandingMedia } from './ExpandingMedia.tsx';
 
 const ZOOM_DURATION = 250;
@@ -21,7 +22,7 @@ const DOUBLE_TAP_SCALE = 2.5;
 const MAX_SCALE = 5;
 
 const PhotoPage = ({ photo, current }: { photo: Photo; current: boolean }) => {
-    const { window } = useMinionApp();
+    const area = useMediaArea();
     const zoom = useZoomController();
 
     useEffect(() => {
@@ -43,7 +44,7 @@ const PhotoPage = ({ photo, current }: { photo: Photo; current: boolean }) => {
             style={{ flex: 1 }}
         >
             <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                <Image source={mediaUrl(photo.file)} style={fit(photo, window)} />
+                <Image source={mediaUrl(photo.file)} style={fit(photo, area)} />
             </View>
         </Zoomable>
     );

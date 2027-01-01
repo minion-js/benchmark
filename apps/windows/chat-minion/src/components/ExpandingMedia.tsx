@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 
 import { fit } from '../utils/fit.ts';
 import { EASING, EXPAND_DURATION } from '../utils/motion.ts';
+import { useMediaArea } from '../utils/useMediaArea.ts';
 
 type ExpandingMediaProps = {
     // null: the media has no place on screen, it only fades
@@ -27,7 +28,7 @@ export const ExpandingMedia = ({
 }: ExpandingMediaProps) => {
     const { window } = useMinionApp();
     const progress = useSharedValue(0);
-    const { width, height } = fit(media, window);
+    const { width, height } = fit(media, useMediaArea());
     const left = (window.width - width) / 2;
     const top = (window.height - height) / 2;
     const [hasArrived, setHasArrived] = useState(false);
