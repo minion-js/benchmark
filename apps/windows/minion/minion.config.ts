@@ -1,11 +1,11 @@
-import { defineMinionConfig } from 'minion-js/config';
+import { defineConfig } from 'minion-js/config';
 
-export default defineMinionConfig({
+export default defineConfig({
     framework: 'react',
     entry: 'src/main.tsx',
-    applicationId: 'dev.minionbench.desktop',
-    windowsConfig: {
-        displayName: 'Benchmark',
+    id: 'dev.minionbench.desktop',
+    name: 'Benchmark',
+    windows: {
         version: '1.0.0',
         architectures: ['x64'],
         identity: {

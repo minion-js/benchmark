@@ -1,11 +1,11 @@
-import { defineMinionConfig } from 'minion-js/config';
+import { defineConfig } from 'minion-js/config';
 
-export default defineMinionConfig({
+export default defineConfig({
     framework: 'react',
     entry: 'src/main.tsx',
-    applicationId: 'dev.minionbench.minion',
-    activity: 'dev.minionbench.minion.MainActivity',
-    androidConfig: {
+    id: 'dev.minionbench.minion',
+    android: {
+        activity: 'dev.minionbench.minion.MainActivity',
         minSdk: 24,
         targetSdk: 35,
         versionCode: 1,

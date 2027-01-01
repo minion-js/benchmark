@@ -1,13 +1,13 @@
-import { defineMinionConfig } from 'minion-js/config';
+import { defineConfig } from 'minion-js/config';
 
-export default defineMinionConfig({
+export default defineConfig({
     framework: 'react',
     entry: 'src/main.tsx',
-    applicationId: 'dev.minionbench.chat',
+    id: 'dev.minionbench.chat',
+    name: 'Chat Minion',
     routing: true,
     plugins: { audio: true, window: true },
-    windowsConfig: {
-        displayName: 'Chat Minion',
+    windows: {
         version: '1.0.0',
         architectures: ['x64'],
         window: { width: 1200, height: 800, minWidth: 720, minHeight: 480 },

@@ -1,11 +1,10 @@
-import { defineMinionConfig } from 'minion-js/config';
+import { defineConfig } from 'minion-js/config';
 
-export default defineMinionConfig({
+export default defineConfig({
     framework: 'react',
     entry: '../../windows/chat-minion/src/main.tsx',
-    applicationId: 'dev.minionbench.chat',
-    screenOrientation: 'portrait',
+    id: 'dev.minionbench.chat',
     routing: true,
     plugins: { audio: true, haptics: true },
-    androidConfig: { versionName: '1.0.0', abiFilters: ['arm64-v8a'] },
+    android: { versionName: '1.0.0', abiFilters: ['arm64-v8a'], screenOrientation: 'portrait' },
 });
