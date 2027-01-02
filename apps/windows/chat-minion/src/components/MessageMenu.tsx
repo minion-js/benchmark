@@ -1,12 +1,7 @@
-import {
-    computeAnchoredPosition,
-    ContextMenu,
-    MenuItem,
-    type PopoverMotion,
-    View,
-} from 'minion-js';
-import * as Clipboard from 'minion-js/clipboard';
-import { animatedStyle, expression } from 'minion-js/motion';
+import { ContextMenu, MenuItem, type PopoverMotion, View } from 'minion-js';
+import { clipboard } from 'minion-js/clipboard';
+import { computeAnchoredPosition } from 'minion-js/headless';
+import { animatedStyle, interpolate } from 'minion-js/motion';
 import { type ReactNode, useState } from 'react';
 
 import type { Message } from '../utils/data.ts';
@@ -38,7 +33,7 @@ export const MessageMenu = ({ message, children }: { message: Message; children:
     const [isOpen, setIsOpen] = useState(false);
 
     const handleSelect = (label: string) => {
-        if (label === 'Copy' && 'text' in message) void Clipboard.setStringAsync(message.text);
+        if (label === 'Copy' && 'text' in message) void clipboard.writeText(message.text);
     };
 
     return (
@@ -65,7 +60,7 @@ export const MessageMenu = ({ message, children }: { message: Message; children:
                         },
                         animatedStyle({
                             opacity: progress,
-                            scale: open ? expression.interpolate(progress, [0, 1], [0.9, 1]) : 1,
+                            scale: open ? interpolate(progress, [0, 1], [0.9, 1]) : 1,
                         }),
                     ]}
                 >

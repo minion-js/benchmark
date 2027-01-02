@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, test } from 'node:test';
 
-import { getSystemMetrics, useMinionApp } from 'minion-js';
+import { useMinionApp } from 'minion-js';
+import { systemMetrics } from 'minion-js/system-metrics';
 import {
     act,
     advanceTimers,
@@ -32,7 +33,7 @@ const setMetrics = (keyboardHeight = 0, left = 0, right = 0) =>
     act(() =>
         (globalThis as any).__minionSystemMetrics(
             JSON.stringify({
-                ...getSystemMetrics(),
+                ...systemMetrics.current,
                 navigationBarVisible: true,
                 statusBarVisible: true,
                 keyboardHeight,

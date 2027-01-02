@@ -15,11 +15,11 @@ type VideoSurfaceProps = {
 
 export const VideoSurface = ({ video, player, fit, children }: VideoSurfaceProps) => (
     <>
-        <Image source={mediaUrl(video.poster)} resizeMode={fit} style={FILL} />
+        <Image source={mediaUrl(video.poster)} contentFit={fit} style={FILL} />
         {player && (
             <VideoView
                 player={player}
-                nativeControls={false}
+                controls={false}
                 contentFit={fit}
                 pointerEvents='none'
                 style={FILL}

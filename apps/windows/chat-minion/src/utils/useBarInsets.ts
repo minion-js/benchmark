@@ -1,4 +1,5 @@
-import { useMinionApp, useSystemMetrics } from 'minion-js';
+import { useMinionApp } from 'minion-js';
+import { useSystemMetrics } from 'minion-js/system-metrics';
 import { useRef } from 'react';
 
 // the system bars hide during a full-screen video, the conversation below keeps its place

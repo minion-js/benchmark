@@ -1,5 +1,8 @@
-import { NavigationBar, StatusBar, useMinionApp, View, type WindowRect } from 'minion-js';
+import { useMinionApp, View } from 'minion-js';
+import { NavigationBar } from 'minion-js/navigation-bar';
+import { StatusBar } from 'minion-js/status-bar';
 import type { VideoPlayer } from 'minion-js/video';
+import type { WindowRect } from 'minion-js/window';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Video } from '../utils/data.ts';
@@ -34,7 +37,7 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
     const [state, setState] = useState(player.state);
     const hideTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-    useEffect(() => player.subscribe(setState), [player]);
+    useEffect(() => player.on('state', setState), [player]);
     useEffect(() => () => clearTimeout(hideTimer.current), []);
 
     useEffect(() => {

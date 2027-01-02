@@ -1,14 +1,7 @@
-import {
-    Image,
-    NavigationBar,
-    ScrollView,
-    StatusBar,
-    useMinionApp,
-    useZoomController,
-    View,
-    type WindowRect,
-    Zoomable,
-} from 'minion-js';
+import { Image, ScrollView, useMinionApp, useZoomController, View, Zoomable } from 'minion-js';
+import { NavigationBar } from 'minion-js/navigation-bar';
+import { StatusBar } from 'minion-js/status-bar';
+import type { WindowRect } from 'minion-js/window';
 import { useEffect, useState } from 'react';
 
 import { mediaUrl, type Photo, type PhotoMessage } from '../utils/data.ts';
@@ -82,8 +75,8 @@ export const PhotoViewer = ({ photos, initialId, getPlace, onClosed }: PhotoView
             <NavigationBar style='light' />
             <ScrollView
                 horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
+                paging
+                showHorizontalIndicator={false}
                 scrollTo={start}
                 onScroll={({ offsetX }) => setIndex(Math.round(offsetX / width))}
                 style={{ flex: 1 }}

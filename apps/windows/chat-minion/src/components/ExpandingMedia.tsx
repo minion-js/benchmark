@@ -1,5 +1,6 @@
-import { Overlay, useMinionApp, View, type WindowRect } from 'minion-js';
-import { animatedStyle, expression, useSharedValue, withTiming } from 'minion-js/motion';
+import { Overlay, useMinionApp, View } from 'minion-js';
+import { animatedStyle, interpolate, useSharedValue, withTiming } from 'minion-js/motion';
+import type { WindowRect } from 'minion-js/window';
 import { type ReactNode, useEffect, useState } from 'react';
 
 import { fit } from '../utils/fit.ts';
@@ -34,20 +35,19 @@ export const ExpandingMedia = ({
     const [hasArrived, setHasArrived] = useState(false);
 
     useEffect(() => {
-        progress.value = withTiming(
-            open ? 1 : 0,
-            { duration: EXPAND_DURATION, easing: EASING },
-            (finished) => {
+        progress.value = withTiming(open ? 1 : 0, {
+            duration: EXPAND_DURATION,
+            easing: EASING,
+            onEnd: (finished) => {
                 if (!finished) return;
 
                 if (open) setHasArrived(true);
                 else onClosed();
             },
-        );
+        });
     }, [open]);
 
-    const between = (start: number, end: number) =>
-        expression.interpolate(progress, [0, 1], [start, end]);
+    const between = (start: number, end: number) => interpolate(progress, [0, 1], [start, end]);
 
     // lets views of Android, such as a video, move with it
     const options = { inputSafe: true };

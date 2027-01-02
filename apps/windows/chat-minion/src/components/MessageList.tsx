@@ -1,6 +1,5 @@
 import {
     Anchor,
-    getSystemMetrics,
     Iconify,
     Pressable,
     ScrollView,
@@ -8,6 +7,7 @@ import {
     View,
     VirtualizedList,
 } from 'minion-js';
+import { systemMetrics } from 'minion-js/system-metrics';
 import {
     type ComponentProps,
     useCallback,
@@ -162,7 +162,7 @@ export const MessageList = ({
 
         heights.current.area = height;
 
-        if (!getSystemMetrics().keyboardHeight) heights.current.full = height;
+        if (!systemMetrics.current.keyboardHeight) heights.current.full = height;
         if (change > 0) keepsTop.current = false;
 
         if (isAtEnd.current) scrollToEnd();
@@ -222,16 +222,16 @@ export const MessageList = ({
                 wheelStep={WHEEL_STEP}
                 scrollTo={scrollTo}
                 onScroll={handleScroll}
-                onLayout={({ nativeEvent }) => handleAreaLayout(nativeEvent.layout.height)}
+                onLayout={({ layout }) => handleAreaLayout(layout.height)}
                 style={{ flex: 1 }}
             >
                 <View
-                    onLayout={({ nativeEvent }) => handleContentLayout(nativeEvent.layout.height)}
+                    onLayout={({ layout }) => handleContentLayout(layout.height)}
                     style={{ paddingLeft: left, paddingRight: right, paddingBottom: 12 }}
                 >
                     <VirtualizedList
                         itemKeys={itemKeys}
-                        estimatedRowHeight={ESTIMATED_ROW_HEIGHT}
+                        estimatedItemSize={ESTIMATED_ROW_HEIGHT}
                         retainedItemKey={jump?.id}
                         renderItem={renderItem}
                     />

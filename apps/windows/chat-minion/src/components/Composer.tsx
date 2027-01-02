@@ -1,4 +1,5 @@
-import { measureText, TextInput, View } from 'minion-js';
+import { TextInput, View } from 'minion-js';
+import { measure } from 'minion-js/measure';
 import { useState } from 'react';
 
 import { ENTER_SENDS, TEXT_STYLES } from '../utils/metrics.ts';
@@ -17,7 +18,7 @@ export const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
     const [text, setText] = useState('');
     const [width, setWidth] = useState(0);
     // the space gives an empty last line its height
-    const { lineCount } = measureText(`${text} `, TEXT_STYLE, {
+    const { lineCount } = measure.text(`${text} `, TEXT_STYLE, {
         maxWidth: Math.max(1, width - 2 * PADDING_X),
         allowFontScaling: false,
     });
@@ -50,8 +51,8 @@ export const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
                 placeholderTextColor={colors.muted}
                 cursorColor={colors.accent}
                 allowFontScaling={false}
-                onChangeText={setText}
-                onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
+                onValueChange={setText}
+                onLayout={({ layout }) => setWidth(layout.width)}
                 onKeyDown={(event) => {
                     if (!ENTER_SENDS || event.key !== 'Enter' || event.shiftKey) return;
 

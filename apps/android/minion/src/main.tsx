@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Image, registerRootComponent, ScrollView, Text, View, VirtualizedList } from 'minion-js';
-import * as Linking from 'minion-js/linking';
-import { Router } from 'minion-js/react/router';
+import { linking } from 'minion-js/linking';
+import { Router } from 'minion-js/router';
 import { router } from './router.ts';
 import { CenterButton, color, mark, shown, SmallRow, SUBTITLES } from './shared.tsx';
 import { MarketStress, RanksStress } from './stress.tsx';
@@ -166,7 +166,7 @@ function App() {
     const [scenario, setScenario] = useState<string | null>(null);
 
     useEffect(() => {
-        void Linking.getInitialURL().then((url) => {
+        void linking.getInitialURL().then((url) => {
             const name = url?.replace('bench://', '') ?? 'album';
 
             setScenario(name in scenarios ? name : 'list');

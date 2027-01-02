@@ -119,7 +119,7 @@ export const Conversation = ({ chatId, onBack }: ConversationProps) => {
                                 placeholderTextColor={colors.muted}
                                 cursorColor={colors.accent}
                                 allowFontScaling={false}
-                                onChangeText={setQuery}
+                                onValueChange={setQuery}
                                 style={{
                                     ...TEXT_STYLES.body,
                                     flex: 1,

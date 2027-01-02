@@ -1,4 +1,4 @@
-import { type AudioPlayer, createAudioPlayer } from 'minion-js/audio';
+import { audio, type AudioPlayer } from 'minion-js/audio';
 import { cancelAnimation, type SharedValue, useSharedValue, withTiming } from 'minion-js/motion';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -20,7 +20,7 @@ export const useVoicePlayer = (): VoicePlayer => {
     const current = useRef<{ id: number; player: AudioPlayer }>(undefined);
 
     const stop = useCallback(() => {
-        current.current?.player.remove();
+        current.current?.player.close();
         current.current = undefined;
     }, []);
 
@@ -28,7 +28,7 @@ export const useVoicePlayer = (): VoicePlayer => {
 
     const start = useCallback(
         ({ id, voice }: VoiceMessage) => {
-            const player = createAudioPlayer(mediaUrl(voice.file));
+            const player = audio.createPlayer(mediaUrl(voice.file));
             let wasPlaying = false;
 
             player.volume = MAX_VOLUME;
@@ -39,7 +39,7 @@ export const useVoicePlayer = (): VoicePlayer => {
             setMessageId(id);
             setIsPlaying(true);
 
-            player.addListener('playbackStatusUpdate', (status) => {
+            player.on('status', (status) => {
                 if (current.current?.player !== player) return;
 
                 if (status.didJustFinish) {

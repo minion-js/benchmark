@@ -1,5 +1,6 @@
-import { type AnchorHandle, Iconify, Image, Pressable, type WindowRect } from 'minion-js';
-import { createVideoPlayer, type VideoPlayer } from 'minion-js/video';
+import { type AnchorHandle, Iconify, Image, Pressable } from 'minion-js';
+import { video as videoModule, type VideoPlayer } from 'minion-js/video';
+import type { WindowRect } from 'minion-js/window';
 import { useEffect, useState } from 'react';
 
 import { mediaUrl, type VideoMessage } from '../utils/data.ts';
@@ -43,20 +44,22 @@ export const VideoBubble = ({
     useEffect(() => {
         if (!loaded) return;
 
-        const created = createVideoPlayer({
-            items: [{ uri: mediaUrl(video.file) }],
-            loop: true,
-            volume: 0,
-            audioFocus: false,
-            mediaSession: false,
-            progressInterval: 250,
-        }).then(async (value) => {
-            const position = positions.get(id);
+        const created = videoModule
+            .createPlayer({
+                items: [{ uri: mediaUrl(video.file) }],
+                loop: true,
+                volume: 0,
+                audioFocus: false,
+                mediaSession: false,
+                progressInterval: 250,
+            })
+            .then(async (value) => {
+                const position = positions.get(id);
 
-            if (position) await value.seekTo(position);
+                if (position) await value.seekTo(position);
 
-            return value;
-        });
+                return value;
+            });
 
         void created.then(setPlayer);
 
@@ -65,7 +68,7 @@ export const VideoBubble = ({
                 setPlayer(undefined);
                 positions.set(id, value.state.position);
 
-                return value.release();
+                return value.close();
             });
         };
     }, [loaded, video.file, positions, id]);

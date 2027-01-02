@@ -1,4 +1,5 @@
-import { NavigationBar, StatusBar } from 'minion-js';
+import { NavigationBar } from 'minion-js/navigation-bar';
+import { StatusBar } from 'minion-js/status-bar';
 import type { ReactNode } from 'react';
 
 import { useTheme } from '../../../../windows/chat-minion/src/utils/theme.ts';

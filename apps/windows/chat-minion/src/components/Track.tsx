@@ -18,7 +18,7 @@ export const Track = ({ label, value, width, onChange }: TrackProps) => {
         <Pressable
             accessibilityRole='adjustable'
             accessibilityLabel={label}
-            onLayout={({ nativeEvent }) => setTrackWidth(nativeEvent.layout.width)}
+            onLayout={({ layout }) => setTrackWidth(layout.width)}
             onPress={({ x }) => onChange(x / trackWidth)}
             style={[{ height: 40, justifyContent: 'center' }, width ? { width } : { flex: 1 }]}
         >

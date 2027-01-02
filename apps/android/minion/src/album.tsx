@@ -1,10 +1,11 @@
 import { useAnimatedStyle, useSharedValue, withTiming } from 'minion-js/motion';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-    Anchor, Image, ScrollView, Text, View, VirtualizedList, Zoomable, measureInWindow, useAnchor,
-    useMinionApp, useZoomController,
-    type WindowRect,
+    Anchor, Image, ScrollView, Text, View, VirtualizedList, Zoomable, useAnchor, useMinionApp,
+    useZoomController,
 } from 'minion-js';
+import { measure } from 'minion-js/measure';
+import type { WindowRect } from 'minion-js/window';
 import { getPlugin } from 'minion-js/plugins';
 
 type Photo = { id: string; thumb: string; full: string; label: string };
@@ -39,12 +40,12 @@ function Tile({ photo, side, open }: {
             accessibilityRole="button"
             accessibilityLabel={photo.label}
             onPress={() => {
-                const box = measureInWindow(anchor);
+                const box = measure.view(anchor);
                 if (box) open(photo, box);
             }}
             style={{ width: side, height: side, backgroundColor: '#dce6e3', overflow: 'hidden' }}
         >
-            <Image source={photo.thumb} loading="lazy" fadeIn={false} resizeMode="cover"
+            <Image source={photo.thumb} loading="lazy" fadeIn={false} contentFit="cover"
                 style={{ width: side, height: side }} />
         </Anchor>
     );
@@ -73,10 +74,13 @@ function Viewer({ photo, tile, width, height, top, bottom, bench, done, started 
     }));
 
     useEffect(() => {
-        progress.value = withTiming(1, timing, (finished) => {
-            if (!finished || closing.current) return;
-            setInteractive(true);
-            mark(bench, 'OPEN_END ms=' + elapsed(started));
+        progress.value = withTiming(1, {
+            ...timing,
+            onEnd: (finished) => {
+                if (!finished || closing.current) return;
+                setInteractive(true);
+                mark(bench, 'OPEN_END ms=' + elapsed(started));
+            },
         });
     }, [bench, progress, started]);
 
@@ -87,10 +91,13 @@ function Viewer({ photo, tile, width, height, top, bottom, bench, done, started 
         mark(bench, 'CLOSE_BEGIN');
         zoom.reset({ duration: 0 });
         setInteractive(false);
-        progress.value = withTiming(0, timing, (finished) => {
-            if (!finished) return;
-            mark(bench, 'CLOSE_END ms=' + elapsed(time));
-            done();
+        progress.value = withTiming(0, {
+            ...timing,
+            onEnd: (finished) => {
+                if (!finished) return;
+                mark(bench, 'CLOSE_END ms=' + elapsed(time));
+                done();
+            },
         });
     };
     useMinionApp().onBack(close);
@@ -120,7 +127,7 @@ function Viewer({ photo, tile, width, height, top, bottom, bench, done, started 
                 position: 'absolute', left: (width - full) / 2, top: (height - full) / 2,
                 width: full, height: full,
             }, hero]}>
-                {!interactive && <Image source={photo.thumb} fadeIn={false} resizeMode="cover"
+                {!interactive && <Image source={photo.thumb} fadeIn={false} contentFit="cover"
                     style={{ width: full, height: full }} />}
             </View>
             {interactive && (
@@ -128,8 +135,8 @@ function Viewer({ photo, tile, width, height, top, bottom, bench, done, started 
                     controller={zoom} minScale={1} maxScale={4}
                     onInteractionEnd={({ scale }) => setZoomed(scale >= 1.25)} style={overlay}
                 >
-                    <Image source={photo.thumb} fadeIn={false} resizeMode="contain" style={overlay} />
-                    <Image source={photo.full} fadeIn={false} resizeMode="contain" style={overlay} />
+                    <Image source={photo.thumb} fadeIn={false} contentFit="contain" style={overlay} />
+                    <Image source={photo.full} fadeIn={false} contentFit="contain" style={overlay} />
                 </Zoomable>
             )}
             <View style={[{ position: 'absolute', top: top + 8, left: padding, right: padding,
@@ -215,7 +222,7 @@ export function Album({ bench = false }: { bench?: boolean }) {
         }
     };
     const open = useCallback((photo: Photo, tile: WindowRect) => {
-        const box = measureInWindow(root);
+        const box = measure.view(root);
         if (!box) return;
         mark(bench, 'OPEN_BEGIN id=' + photo.id);
         setSelected({ photo, tile: { ...tile, x: tile.x - box.x, y: tile.y - box.y }, started: performance.now() });
@@ -233,7 +240,7 @@ export function Album({ bench = false }: { bench?: boolean }) {
 
     useEffect(() => {
         if (!bench || !photos.length || width <= 0) return;
-        const point = measureInWindow(root);
+        const point = measure.view(root);
         if (!point) return;
         mark(bench, 'LAYOUT x=' + (point.x + padding + side / 2) + ' y=' + (point.y + header + side / 2)
             + ' closeY=' + (point.y + insets.top + 28) + ' width=' + width + ' height=' + height);

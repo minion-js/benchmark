@@ -1,12 +1,7 @@
-import {
-    Image,
-    useKeyboardShortcut,
-    useMinionApp,
-    VideoView,
-    View,
-    type WindowRect,
-} from 'minion-js';
+import { Image, useMinionApp, VideoView, View } from 'minion-js';
+import { useKeyboardShortcut } from 'minion-js/keyboard';
 import type { VideoPlayer } from 'minion-js/video';
+import type { WindowRect } from 'minion-js/window';
 import { useEffect, useRef, useState } from 'react';
 
 import { mediaUrl, type Video } from '../utils/data.ts';
@@ -40,7 +35,7 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
     const [isMuted, setIsMuted] = useState(false);
     const hideTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-    useEffect(() => player.subscribe(setState), [player]);
+    useEffect(() => player.on('state', setState), [player]);
     useEffect(() => () => clearTimeout(hideTimer.current), []);
 
     useEffect(() => {
@@ -156,7 +151,7 @@ export const FullscreenVideo = ({ video, player, origin, onClosed }: FullscreenV
             ))}
             <VideoView
                 player={player}
-                nativeControls={false}
+                controls={false}
                 contentFit='contain'
                 pointerEvents='none'
                 style={FILL}

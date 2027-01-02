@@ -1,5 +1,5 @@
 import { Image, VideoView } from 'minion-js';
-import type { VideoPlayer } from 'minion-js/video';
+import type { VideoPlayer, VideoState } from 'minion-js/video';
 import { type ReactNode, useEffect, useState } from 'react';
 
 import { mediaUrl, type Video } from '../utils/data.ts';
@@ -18,19 +18,23 @@ type VideoSurfaceProps = {
 
 export const VideoSurface = ({ video, player, fit, children }: VideoSurfaceProps) => {
     const [, setHasStarted] = useState(false);
-    const poster = <Image source={mediaUrl(video.poster)} resizeMode={fit} style={FILL} />;
+    const poster = <Image source={mediaUrl(video.poster)} contentFit={fit} style={FILL} />;
 
-    useEffect(
-        () =>
-            player?.subscribe(({ width }) => {
-                // the size comes with the first frame, playing starts before it
-                if (!width) return;
+    useEffect(() => {
+        if (!player) return;
 
-                startedPlayers.add(player);
-                setHasStarted(true);
-            }),
-        [player],
-    );
+        const handleState = ({ width }: VideoState) => {
+            // the size comes with the first frame, playing starts before it
+            if (!width) return;
+
+            startedPlayers.add(player);
+            setHasStarted(true);
+        };
+
+        handleState(player.state);
+
+        return player.on('state', handleState);
+    }, [player]);
 
     if (!player) {
         return (

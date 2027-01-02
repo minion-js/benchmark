@@ -1,4 +1,6 @@
-import { type AnchorHandle, AppState, type WindowRect } from 'minion-js';
+import type { AnchorHandle } from 'minion-js';
+import { appState, AppStatus } from 'minion-js/app-state';
+import type { WindowRect } from 'minion-js/window';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { MountedMessage } from '../components/MessageRow.tsx';
@@ -105,19 +107,19 @@ export const useVisibleVideo = (
     }, [area, mounted, restart]);
 
     useEffect(() => {
-        const update = (state = AppState.currentState) => {
-            canPlay.current = state === 'active' && !covered;
+        const update = (state = appState.status) => {
+            canPlay.current = state === AppStatus.Active && !covered;
 
             if (canPlay.current) restart();
             else setPlayingId(undefined);
         };
 
-        const subscription = AppState.addEventListener('change', update);
+        const stopListening = appState.on('change', update);
 
         update();
 
         return () => {
-            subscription.remove();
+            stopListening();
             clearTimeout(restTimer.current);
         };
     }, [covered, restart]);

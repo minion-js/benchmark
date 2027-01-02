@@ -33,7 +33,7 @@ const EnteringRow = ({ children }: { children: ReactNode }) => {
     };
 
     return (
-        <View onLayout={({ nativeEvent }) => startMotion(nativeEvent.layout.height)} style={style}>
+        <View onLayout={({ layout }) => startMotion(layout.height)} style={style}>
             {children}
         </View>
     );
@@ -133,7 +133,7 @@ export const MessageRow = memo(
                         anchor={anchor}
                         onLayout={
                             onBubbleLayout &&
-                            (({ nativeEvent: { contentLayout } }) =>
+                            (({ contentLayout }) =>
                                 onBubbleLayout(contentLayout.y, contentLayout.height))
                         }
                         style={{ flexShrink: 1, maxWidth: MAX_BUBBLE_WIDTH }}

@@ -22,7 +22,10 @@ const Dot = ({ delay }: { delay: number }) => {
     const style = useAnimatedStyle(() => ({ transform: [{ translateY: offset.value }] }));
 
     useEffect(() => {
-        offset.value = withDelay(delay, withRepeat(withTiming(-4, HALF_LOOP), -1, true));
+        offset.value = withDelay(
+            delay,
+            withRepeat(withTiming(-4, HALF_LOOP), { count: Infinity, reverse: true }),
+        );
     }, [offset, delay]);
 
     return (

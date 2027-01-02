@@ -1,13 +1,7 @@
-import {
-    Image,
-    useKeyboardShortcut,
-    useMinionApp,
-    useZoomController,
-    View,
-    type WindowRect,
-    Zoomable,
-} from 'minion-js';
+import { Image, useMinionApp, useZoomController, View, Zoomable } from 'minion-js';
+import { useKeyboardShortcut } from 'minion-js/keyboard';
 import { useAnimatedStyle, useSharedValue, withTiming } from 'minion-js/motion';
+import type { WindowRect } from 'minion-js/window';
 import { useEffect, useState } from 'react';
 
 import { mediaUrl, type Photo, type PhotoMessage } from '../utils/data.ts';

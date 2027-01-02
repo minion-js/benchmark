@@ -1,4 +1,5 @@
-import { type AnchorHandle, Image, measureText, Pressable, View } from 'minion-js';
+import { type AnchorHandle, Image, Pressable, View } from 'minion-js';
+import { measure } from 'minion-js/measure';
 import type { ReactNode } from 'react';
 
 import { getName, type LinkPreview, mediaUrl, type Message } from '../utils/data.ts';
@@ -20,7 +21,7 @@ const QUOTE_LABELS = {
 };
 
 const MessageText = ({ text }: { text: string }) => {
-    const { width } = measureText(text, TEXT_STYLES.body, { allowFontScaling: false });
+    const { width } = measure.text(text, TEXT_STYLES.body, { allowFontScaling: false });
 
     // text that wraps shrinks to its longest line, but its bubble stays as wide as it may be
     return <AppText style={{ width, maxWidth: '100%' }}>{text}</AppText>;

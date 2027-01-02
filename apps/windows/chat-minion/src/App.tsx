@@ -1,5 +1,5 @@
 import { useMinionApp } from 'minion-js';
-import { Router } from 'minion-js/react/router';
+import { Router } from 'minion-js/router';
 import { useMemo, useState } from 'react';
 
 import { router } from './router.ts';
